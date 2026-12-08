@@ -61,3 +61,6 @@ label.ck{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14
 .wk ul{list-style:none;padding:0;margin:6px 0 0}.wk li{margin:3px 0;font-size:14px}.wk li i{font-style:normal;color:var(--mu2);display:inline-block;width:38px}
 .out{white-space:pre-wrap;font:13px ui-monospace,Menlo,monospace;background:#071118;border:1px solid var(--ln);border-radius:12px;padding:12px;display:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.lang,.lg{font:600 12px/1 "Space Grotesk",sans-serif;letter-spacing:.1em;color:#9fd8ff!important;border:1px solid rgba(159,216,255,.4);border-radius:20px;padding:6px 10px;text-decoration:none}
+.lang{position:absolute;top:18px;right:18px;z-index:9;background:rgba(4,7,12,.6)}
