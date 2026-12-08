@@ -47,7 +47,7 @@ details{border-bottom:1px solid var(--ln);padding:13px 0}summary{cursor:pointer;
 .price{display:flex;align-items:baseline;gap:10px;margin:4px 0 14px}.price b{font:600 44px Unb,sans-serif;color:var(--bl);letter-spacing:-.03em}.price span{color:var(--mu2);font-size:14px}
 label{display:block;font-size:14px;color:var(--mu);margin:12px 0 4px}
 input,select,textarea{width:100%;font:16px SG,system-ui,sans-serif;color:var(--tx);background:#071118;border:1px solid var(--ln);border-radius:12px;padding:11px 12px}textarea{min-height:76px}
-.ck2,.ck{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14px}.ck input{width:auto;margin-top:3px}
+label.ck{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14px}label.ck input{width:auto;margin-top:3px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wk{border-top:1px solid var(--ln);padding:10px 0}.wk:first-of-type{border-top:0}.wk b{color:var(--bl)}.wk .ph{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--vi)}
 .wk ul{list-style:none;padding:0;margin:6px 0 0}.wk li{margin:3px 0;font-size:14px}.wk li i{font-style:normal;color:var(--mu2);display:inline-block;width:38px}
