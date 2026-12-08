@@ -36,7 +36,7 @@
 </div>
 <p class="foot"><a href="plan.html">Race plans</a> · <a href="terms.html">Terms &amp; refunds</a></p>
 </div>
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script>
 let txt='';
 function go(e){e.preventDefault();const d=new FormData(e.target);txt=(location.search.indexOf('beta=1')>-1?'2:47 Lab TEST RUNNER application\n':'2:47 Lab race plan intake\n');for(const[k,v]of d.entries()){if(v&&v!=='on')txt+=k+': '+v+'\n'}txt+='Health + terms: agreed\n';
