@@ -253,7 +253,7 @@ body{font-family:"Space Grotesk",-apple-system,system-ui,sans-serif}h1,.cc b,.ch
 <svg id="paceSvg" viewBox="0 0 300 110" class="pace"></svg>
 <div class="logs" id="logs"></div>
 <a class="go alt" id="sendBtn" href="#">Send this week to your coach</a>
-<p class="tip">Opens Messages with your week already written. Free option: in the Fitness app, share your Activity with your coach so he sees every workout too.</p></div>
+<p class="tip">Opens Messages with your week already written. Free option: in the Fitness app, share your Activity with your coach so they see every workout too.</p></div>
 
 <div class="pn" id="plan"><span class="crn a"></span><span class="crn b"></span>
 <h2><svg><use href="#i-road"/></svg>17 weeks to race day</h2>
@@ -420,8 +420,8 @@ function clearForm(){['fKm','fTime','fHr','fNote','pKm','pPace','fRec'].forEach(
 function lsGet(){try{const o=JSON.parse(localStorage.getItem('demoRuns')||'{}');Object.keys(o).forEach(k=>{if(k<'2026-12-10')delete o[k]});return o}catch(e){return{}}}
 function lsSet(){try{localStorage.setItem('demoRuns',JSON.stringify(RUNS));return true}catch(e){return false}}
 async function save(r){r.pending=true;RUNS[r.date]=r;lsSet();clearForm();renderAll();
- if(db&&mode==='db'){try{const c=Object.assign({},r);delete c.pending;await db.collection('runs').doc(r.date).set(c);delete r.pending;lsSet();setSync('Synced ✓ your coach can see it.')}catch(e){mode='local';setSync('Saved on this phone. Tap "Send this week to your coach" below so he sees it.')}}
- else setSync('Saved on this phone. Tap "Send this week to your coach" below so he sees it.')}
+ if(db&&mode==='db'){try{const c=Object.assign({},r);delete c.pending;await db.collection('runs').doc(r.date).set(c);delete r.pending;lsSet();setSync('Synced ✓ your coach can see it.')}catch(e){mode='local';setSync('Saved on this phone. Tap "Send this week to your coach" below so they see it.')}}
+ else setSync('Saved on this phone. Tap "Send this week to your coach" below so they see it.')}
 async function del(k){delete RUNS[k];lsSet();renderAll();if(db&&mode==='db'){try{await db.collection('runs').doc(k).delete()}catch(e){}}}
 function setSync(t){$('sync').textContent=t}
 /* ---------- progress ---------- */
@@ -573,17 +573,17 @@ document.getElementById('mode').onclick=e=>{const b=e.target.closest('button');i
 function setMode(m){document.body.classList.toggle('fuel',m==='fuel');[...document.querySelectorAll('#mode button')].forEach(x=>x.classList.toggle('on',x.dataset.m===m));try{localStorage.setItem('demoMode',m)}catch(e){}window.scrollTo(0,0)}
 function renderAll(){renderPlan();renderWeek();renderSel();renderProgress();renderChk();renderFuel()}
 /* ---------- boot ---------- */
-function sampleRuns(){const o={};let z=7;const rnd=()=>((z=z*9301+49297)%233280)/233280;for(let d=new Date(PSTART);d<mid(now);d=new Date(d.getTime()+DAY)){const ss=session(d);if(!ss||ss.run===false)continue;const k=dkey(d);const r=rnd();o[k]={date:k,week:wOf(d)+1,status:r<.88?'done':(r<.96?'partial':'skipped'),planned:ss.text,plannedKm:estKm(d),km:estKm(d),calf:false,ham:false,at:d.toISOString()}}return o}
+function sampleRuns(){const o={};let z=7;const rnd=()=>((z=z*9301+49297)%233280)/233280;for(let d=new Date(PSTART);d<mid(now);d=new Date(d.getTime()+DAY)){const ss=session(d);if(!ss||ss.run===false)continue;const k=dkey(d);const r=rnd();o[k]={date:k,week:wOf(d)+1,status:r<.88?'done':(r<.96?'partial':'skipped'),planned:ss.text,plannedKm:estKm(d),km:estKm(d),calf:false,ham:false,at:d.toISOString()};const q=/×|pace|5K|Tempo|test|last/i.test(ss.text),pg=(d-PSTART)/(86400000*120),sec=Math.round(q&&isKey(ss.text)&&tgt(ss.text)?tgt(ss.text)-3-pg*4+(rnd()-.5)*4:326-pg*8+(rnd()-.5)*6);if(o[k].status!=='skipped')o[k].pace=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}return o}
 RUNS=Object.assign(sampleRuns(),lsGet());CHK=ckGet();renderAll();try{if(localStorage.getItem('demoMode')==='fuel')setMode('fuel')}catch(e){}setSync('Connecting…');
-(async()=>{let done=false;const t=setTimeout(()=>{if(!done){done=true;setSync('Saved on this phone. Tap "Send this week to your coach" below so he sees it.')}},10000);
+(async()=>{let done=false;const t=setTimeout(()=>{if(!done){done=true;setSync('Saved on this phone. Tap "Send this week to your coach" below so they see it.')}},10000);
  try{throw 0;db=await claude.use('db');}catch(e){db=null}
- if(!db){if(!done){done=true;clearTimeout(t);setSync('Saved on this phone. Tap "Send this week to your coach" below so he sees it.')}return}
+ if(!db){if(!done){done=true;clearTimeout(t);setSync('Saved on this phone. Tap "Send this week to your coach" below so they see it.')}return}
  try{db.collection('checkins').onSnapshot(sn=>{const f={};(sn.docs||[]).forEach(d=>{const v=typeof d.data==='function'?d.data():d.data;if(v&&v.date)f[v.date]=v});const l=ckGet();Object.keys(l).forEach(k=>{if(!f[k]){f[k]=l[k];db.collection('checkins').doc(k).set(l[k]).catch(()=>{})}});CHK=f;ckSet();renderAll()},()=>{})}catch(e){}
  try{db.collection('runs').onSnapshot(snap=>{if(!done){done=true;clearTimeout(t)}mode='db';const fresh={};
   (snap.docs||[]).forEach(d=>{const v=typeof d.data==='function'?d.data():d.data;if(v&&v.date)fresh[v.date]=v});
   const local=lsGet();Object.keys(local).forEach(k=>{if(!fresh[k]&&local[k].pending){const c=Object.assign({},local[k]);delete c.pending;fresh[k]=c;db.collection('runs').doc(k).set(c).catch(()=>{mode='local'})}});Object.keys(fresh).forEach(k=>{if(fresh[k].date<dkey(PSTART))delete fresh[k]});
   RUNS=fresh;lsSet();renderAll();setSync(mode==='db'?'Synced ✓ your coach can see every run you log.':'Saved on this phone. Tap "Send this week to your coach" below.')},
-  err=>{if(!done){done=true;clearTimeout(t)}mode='local';setSync('Saved on this phone. Tap "Send this week to your coach" below so he sees it.')})}catch(e){mode='local'}
+  err=>{if(!done){done=true;clearTimeout(t)}mode='local';setSync('Saved on this phone. Tap "Send this week to your coach" below so they see it.')})}catch(e){mode='local'}
 })();
 
 </script></body></html>

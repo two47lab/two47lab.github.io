@@ -27,7 +27,15 @@ ul.ck{padding-left:0;list-style:none;margin:8px 0 14px}ul.ck li{padding:5px 0 5p
 .pn ul,.pn ol{margin:0;padding-left:20px;color:var(--mu)}.pn li{margin:6px 0}.mu{color:var(--mu)}
 .phone{margin:30px auto 0;width:262px;height:470px;border-radius:40px;background:#0a0f18;border:1px solid rgba(180,210,255,.25);box-shadow:0 40px 90px rgba(70,110,230,.45),inset 0 0 0 6px #070b12;position:relative;overflow:hidden}
 .phone:before{content:"";position:absolute;z-index:2;top:10px;left:50%;width:70px;height:18px;margin-left:-35px;border-radius:12px;background:#000}
-.phone img{position:absolute;left:8px;top:8px;width:246px;border-radius:32px}
+.phone{display:block}
+.tour{position:absolute;left:8px;top:8px;width:246px;will-change:transform;animation:tour 28s ease-in-out infinite}
+.tour img{display:block;width:246px;height:auto}
+.phone:after{content:"";position:absolute;inset:0;border-radius:40px;box-shadow:inset 0 0 0 8px #0a0f18;pointer-events:none;z-index:1}
+.tap{position:absolute;left:68px;top:841px;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(159,216,255,.35);border:2px solid #9fd8ff;opacity:0;animation:tap 28s linear infinite}
+.live{position:absolute;z-index:3;right:14px;bottom:14px;font:600 9.5px/1 "Space Grotesk",sans-serif;letter-spacing:.12em;color:#04070c;background:#9fd8ff;padding:5px 8px;border-radius:20px;box-shadow:0 0 14px rgba(159,216,255,.6)}
+@keyframes tour{0%,9%{transform:translateY(0)}15%,23%{transform:translateY(-284px)}29%,37%{transform:translateY(-530px)}43%,56%{transform:translateY(-744px)}62%,70%{transform:translateY(-990px)}78%,87%{transform:translateY(-1528px)}95%,100%{transform:translateY(0)}}
+@keyframes tap{0%,46%{opacity:0;transform:scale(.4)}47.5%{opacity:1;transform:scale(1)}50%{opacity:0;transform:scale(1.9)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tour,.tap{animation:none}}
 .cap{font-size:12.5px;color:var(--mu2);text-align:center;margin-top:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{border:1px solid rgba(159,216,255,.3);border-radius:99px;padding:9px 15px;font-size:14px;color:var(--tx);text-decoration:none}.chips a:hover,.chips a:focus-visible{background:var(--bl);color:#04121f}
 .track{display:grid;grid-template-columns:52px 1fr;position:relative}
