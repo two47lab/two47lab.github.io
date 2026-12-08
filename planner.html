@@ -153,13 +153,14 @@ $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(
 ['dist','goal'].forEach(i=>$(i).addEventListener('input',()=>[...$('presets').children].forEach(x=>x.classList.toggle('on',x.dataset.d===$('dist').value&&x.dataset.t===$('goal').value))));
 $('units').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;U=b.dataset.u;[...$('units').children].forEach(x=>x.classList.toggle('on',x===b));calc()});
 calc();
-</script><script>
+</script><script src="config.js"></script>
+<script>
 // Formspree endpoint for the email list (Jorge creates a free form at formspree.io and pastes its URL here).
-const FORM_URL="";
+const FORM_URL=window.TWO47_FORM_URL||"";
 function drawCard(){const c=window._card;if(!c)return;const e=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 document.getElementById('card').innerHTML='<div class="pc"><div class="hd"><span>2:47 LAB · PACING CARD</span><span>'+e(c.race)+'</span></div><div class="g">'+e(c.goal)+'</div><div class="p">Goal pace '+e(c.pace)+'</div><table>'+c.splits.map(r=>'<tr><td>'+e(r[0])+'</td><td>'+e(r[1])+'</td></tr>').join('')+'</table>'+(c.gels.length?'<ul>'+c.gels.map(g=>'<li>'+e(g)+'</li>').join('')+'</ul>':'')+'</div><p class="small" style="text-align:center">Screenshot this card. Change your goal above and it updates.</p>'}
 document.getElementById('cf').addEventListener('submit',ev=>{ev.preventDefault();const em=document.getElementById('cfe').value.trim();
- if(FORM_URL){fetch(FORM_URL,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({email:em,source:'pacing-card',goal:(window._card||{}).goal,race:(window._card||{}).race})}).catch(()=>{})}
+ if(FORM_URL){fetch(FORM_URL,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({_subject:'Pacing card signup',email:em,source:'pacing-card',goal:(window._card||{}).goal,race:(window._card||{}).race})}).catch(()=>{})}
  document.getElementById('cf').hidden=true;const c=document.getElementById('card');c.hidden=false;drawCard();c.scrollIntoView({behavior:'smooth',block:'start'})});
 </script>
 </body></html>

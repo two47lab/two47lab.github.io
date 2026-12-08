@@ -27,6 +27,7 @@
 <button class="go" type="submit">Get my answers ready to send</button>
 </form>
 <div id="done" style="display:none">
+<div class="pn" id="sent" style="display:none;border-color:rgba(164,147,255,.5)"><h2>Got it ✓</h2><p class="mu" style="margin:0">Your answers reached us. We'll message you within a day. Sending them by DM too makes it even faster.</p></div>
 <div class="pn"><h2>Last step</h2><p class="mu" style="margin:0 0 12px">Copy your answers and send them to us by Instagram DM. We reply within a day to confirm your plan and send Zelle or Venmo details privately.</p>
 <button class="go" onclick="cp()">1 · Copy my answers</button>
 <a class="go alt" href="https://ig.me/m/two47lab">2 · Open DM to @two47lab</a>
@@ -35,9 +36,11 @@
 </div>
 <p class="foot"><a href="plan.html">Race plans</a> · <a href="terms.html">Terms &amp; refunds</a></p>
 </div>
+<script src="config.js"></script>
 <script>
 let txt='';
 function go(e){e.preventDefault();const d=new FormData(e.target);txt=(location.search.indexOf('beta=1')>-1?'2:47 Lab TEST RUNNER application\n':'2:47 Lab race plan intake\n');for(const[k,v]of d.entries()){if(v&&v!=='on')txt+=k+': '+v+'\n'}txt+='Health + terms: agreed\n';
+const beta=location.search.indexOf('beta=1')>-1;const F=window.TWO47_FORM_URL;if(F){const body={_subject:(beta?'TEST RUNNER application: ':'NEW PLAN RESERVATION: ')+(d.get('Name')||'')+' · '+(d.get('Race')||''),source:beta?'test-runner':'reserve',summary:txt};for(const[k,v]of d.entries()){if(v!=='on')body[k]=v}fetch(F,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(r.ok)document.getElementById('sent').style.display='block'}).catch(()=>{})}
 const o=document.getElementById('out');o.textContent=txt;o.style.display='block';e.target.style.display='none';document.getElementById('done').style.display='block';try{localStorage.setItem('two47-intake',txt)}catch(_){}scrollTo(0,0);return false}
 function cp(){navigator.clipboard.writeText(txt).then(()=>{document.getElementById('cpn').textContent='Copied. Now open the DM and paste.'},()=>{document.getElementById('cpn').textContent='Copy failed: press and hold the text below to copy it.'})}
 if(location.search.indexOf('beta=1')>-1){document.querySelector('h1').innerHTML='Test runner <em>application</em>';}
