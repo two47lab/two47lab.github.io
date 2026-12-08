@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your race plan · 2:47 Lab</title><meta name="claude:search" content="Offer page for a personalized running race plan at a launch price. Lists what is included, how it works and refund terms, with a reserve button. Dark cyan and lime style.">
+<meta name="description" content="A personalized 10K, half or marathon plan built around your goal, your week and your watch. Coached by a 2:47 marathoner.">
+<link rel="icon" href="logo.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="style.css">
+</head><body><div class="w">
+<a class="top" href="index.html"><img src="logo.svg" alt="">2:47 Lab</a>
+<h1>Your race plan, built for <span>your goal</span>.</h1>
+<p class="lead">Sub-40 10K, sub-1:25 half, sub-3 marathon, or your own number. A plan written for your race date, your current fitness and the days you can actually run.</p>
+<div class="pn">
+<div class="price"><b>$39</b><span>one time · launch price</span></div>
+<ul>
+<li>Week-by-week plan to your race date (8–20 weeks)</li>
+<li>Your paces for every session: easy, threshold, intervals, race pace</li>
+<li>A private plan page on your phone: today's session, one-tap logging, a predicted finish that updates as you train</li>
+<li>Key workouts ready for your watch (Apple Watch custom workouts; step-by-step for Garmin and others)</li>
+<li>Fueling and race-day plan: gels, timing, taper</li>
+<li>Delivered within 3 days of your intake</li>
+</ul></div>
+<a class="go" id="buy" href="intake.html">Reserve your plan</a>
+<a class="go alt" href="sample-plan.html">See a real sample plan</a>
+<p class="sm" id="buynote">Launch: fill in the intake, we confirm your plan and send a secure payment link. You only pay once we've said yes.</p>
+<div class="pn"><h2>How it works</h2><ol>
+<li>Fill in the 3-minute intake: race, date, goal, recent result, your week.</li>
+<li>We build your plan and send your private plan page.</li>
+<li>Train. Log runs with one tap; your predicted finish sharpens each week.</li>
+</ol></div>
+<div class="pn"><h2>Who builds it</h2><p class="mu" style="margin:0">Coach PRs: <b style="color:var(--tx)">2:47</b> marathon (New York), <b style="color:var(--tx)">1:16</b> half, <b style="color:var(--tx)">35:00</b> 10K. Plans use proven structure (easy volume, threshold, race-pace work, a real taper), sharpened with AI and checked by a human.</p></div>
+<div class="pn"><h2>Good to know</h2><ul class="mu">
+<li>Not happy within 7 days of delivery? Full refund. <a href="terms.html">Terms</a></li>
+<li>Training guidance, not medical advice. Check with your doctor before starting a new program.</li>
+<li>Questions: DM <a href="https://ig.me/m/two47lab">@two47lab</a> on Instagram.</li>
+</ul></div>
+<p class="foot"><a href="index.html">Home</a> · <a href="planner.html">Free planner</a> · <a href="terms.html">Terms &amp; refunds</a></p>
+</div>
+<script>
+// Set PAY_URL to the Stripe Payment Link once Jorge creates it (ship card). Blank = reserve-first flow.
+const PAY_URL="";
+if(PAY_URL){const b=document.getElementById('buy');b.href=PAY_URL;b.textContent='Buy your plan · $39';document.getElementById('buynote').textContent='Secure checkout by Stripe. After paying you land on the 3-minute intake.';}
+</script>
+</body></html>

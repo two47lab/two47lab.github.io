@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Race plan intake · 2:47 Lab</title><meta name="claude:search" content="Intake form for a personalized race plan: race, date, goal time, recent result, weekly training and injuries. On submit it prepares the answers to copy and send by direct message.">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"></head><body><div class="w">
+<a class="top" href="index.html"><img src="logo.svg" alt="">2:47 Lab</a>
+<h1>Your race plan <span>intake</span></h1>
+<p class="lead">3 minutes. The more honest the numbers, the better the plan.</p>
+<form id="f" class="pn" onsubmit="return go(event)">
+<h2>You</h2>
+<label>First name</label><input name="Name" required>
+<label>Instagram handle or email (where we send your plan)</label><input name="Contact" required>
+<h2 style="margin-top:20px">The race</h2>
+<label>Race name</label><input name="Race" placeholder="e.g. Miami Half" required>
+<div class="row"><div><label>Race date</label><input name="Date" type="date" required></div>
+<div><label>Distance</label><select name="Distance"><option>10K</option><option selected>Half marathon</option><option>Marathon</option><option>Other</option></select></div></div>
+<label>Goal time</label><input name="Goal" placeholder="e.g. 1:39:59" required>
+<h2 style="margin-top:20px">Where you are now</h2>
+<label>Most recent race or time trial (distance, time, when)</label><input name="Recent" placeholder="e.g. 10K in 47:10, October">
+<div class="row"><div><label>Km per week now</label><input name="Weekly km" inputmode="numeric"></div>
+<div><label>Longest run, last month (km)</label><input name="Longest run km" inputmode="numeric"></div></div>
+<label>Days you can run (and your long-run day)</label><input name="Days" placeholder="e.g. Tue Thu Sat Sun, long run Sun">
+<label>Injuries or niggles, now or last 6 months</label><textarea name="Injuries" placeholder="None, or where and how bad"></textarea>
+<div class="row"><div><label>Watch</label><select name="Watch"><option>Apple Watch</option><option>Garmin</option><option>Coros</option><option>Other</option><option>None</option></select></div>
+<div><label>Units</label><select name="Units"><option>km</option><option>miles</option></select></div></div>
+<label>Anything else (heat, treadmill, travel, strength work)</label><textarea name="Notes"></textarea>
+<label class="ck"><input type="checkbox" required> I'm healthy enough to train for this race, or have checked with my doctor, and I've read the <a href="terms.html">health notice and terms</a>.</label>
+<button class="go" type="submit">Get my answers ready to send</button>
+</form>
+<div id="done" style="display:none">
+<div class="pn"><h2>Last step</h2><p class="mu" style="margin:0 0 12px">Copy your answers and send them to us in an Instagram DM. We reply within a day to confirm your plan.</p>
+<button class="go" onclick="cp()">1 · Copy my answers</button>
+<a class="go alt" href="https://ig.me/m/two47lab">2 · Open DM to @two47lab</a>
+<p class="sm" id="cpn"></p></div>
+<div class="out" id="out"></div>
+</div>
+<p class="foot"><a href="plan.html">Race plans</a> · <a href="terms.html">Terms &amp; refunds</a></p>
+</div>
+<script>
+let txt='';
+function go(e){e.preventDefault();const d=new FormData(e.target);txt='2:47 Lab race plan intake\n';for(const[k,v]of d.entries()){if(v&&v!=='on')txt+=k+': '+v+'\n'}txt+='Health + terms: agreed\n';
+const o=document.getElementById('out');o.textContent=txt;o.style.display='block';e.target.style.display='none';document.getElementById('done').style.display='block';try{localStorage.setItem('two47-intake',txt)}catch(_){}scrollTo(0,0);return false}
+function cp(){navigator.clipboard.writeText(txt).then(()=>{document.getElementById('cpn').textContent='Copied. Now open the DM and paste.'},()=>{document.getElementById('cpn').textContent='Copy failed: press and hold the text below to copy it.'})}
+</script>
+</body></html>
