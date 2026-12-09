@@ -22,6 +22,9 @@
 <label>Lesiones o molestias, ahora o en los últimos 6 meses</label><textarea name="Injuries" placeholder="Ninguna, o dónde y qué tan fuerte"></textarea>
 <div class="row"><div><label>Reloj</label><select name="Watch"><option>Apple Watch</option><option>Garmin</option><option>Coros</option><option value="Other">Otro</option><option value="None">Ninguno</option></select></div>
 <div><label>Unidades</label><select name="Units"><option>km</option><option value="miles">millas</option></select></div></div>
+<h2 style="margin-top:20px">Cómo nos conociste</h2>
+<label>¿Quién te recomendó?</label><select name="Source"><option value="">Elige una opción</option><option>Un amigo</option><option>Instagram</option><option>Club o grupo de running</option><option>Tienda de running</option><option>Entrenador o pacer</option><option>Google o búsqueda</option><option>Otro</option></select>
+<label>Código de socio (opcional)</label><input name="Partner code" id="pc" autocapitalize="characters" autocomplete="off" placeholder="ej. DORAL">
 <input type="hidden" name="Language" value="Spanish"><label>País donde vives</label><input name="Country" placeholder="ej. EE. UU., México, España"><label>Algo más (calor, caminadora, viajes, fuerza)</label><textarea name="Notes"></textarea>
 <label class="ck"><input type="checkbox" required> Estoy en condiciones de entrenar para esta carrera, o lo consulté con mi médico, y leí el <a href="terms.html">aviso de salud y los términos</a>.</label>
 <button class="go" type="submit">Enviar mis respuestas</button>
@@ -36,13 +39,14 @@
 </div>
 <p class="foot"><a href="plan.html">Planes de carrera</a> · <a href="terms.html">Términos y reembolsos</a></p>
 </div>
-<script src="../config.js?v=2"></script>
+<script src="../config.js?v=3"></script>
 <script>
 let txt='';
 function go(e){e.preventDefault();const d=new FormData(e.target);txt=(location.search.indexOf('beta=1')>-1?'2:47 Lab TEST RUNNER application (ES)\n':'2:47 Lab race plan intake (ES)\n');for(const[k,v]of d.entries()){if(v&&v!=='on')txt+=k+': '+v+'\n'}txt+='Health + terms: agreed\n';
-const beta=location.search.indexOf('beta=1')>-1;const F=window.TWO47_FORM_URL;if(F){const body={_subject:(beta?'TEST RUNNER application (ES): ':'NEW PLAN RESERVATION (ES): ')+(d.get('Name')||'')+' · '+(d.get('Race')||''),source:beta?'test-runner-es':'reserve-es',summary:txt};for(const[k,v]of d.entries()){if(v!=='on')body[k]=v}fetch(F,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(r.ok)document.getElementById('sent').style.display='block'}).catch(()=>{})}
+const beta=location.search.indexOf('beta=1')>-1;const F=window.TWO47_FORM_URL;if(F){const body={_subject:(beta?'TEST RUNNER application (ES): ':'NEW PLAN RESERVATION (ES): ')+(d.get('Name')||'')+' · '+(d.get('Race')||'')+(d.get('Partner code')?' · code '+d.get('Partner code'):''),source:beta?'test-runner-es':'reserve-es',summary:txt};for(const[k,v]of d.entries()){if(v!=='on')body[k]=v}fetch(F,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(r.ok)document.getElementById('sent').style.display='block'}).catch(()=>{})}
 const o=document.getElementById('out');o.textContent=txt;o.style.display='block';e.target.style.display='none';document.getElementById('done').style.display='block';try{localStorage.setItem('two47-intake',txt)}catch(_){}scrollTo(0,0);return false}
 function cp(){navigator.clipboard.writeText(txt).then(()=>{document.getElementById('cpn').textContent='Copiado. Ahora abre el DM y pégalo.'},()=>{document.getElementById('cpn').textContent='No se pudo copiar: mantén presionado el texto de abajo para copiarlo.'})}
 if(location.search.indexOf('beta=1')>-1){document.querySelector('h1').innerHTML='Aplica como <em>corredor de prueba</em>';}
+try{var pc=document.getElementById('pc');if(window.TWO47_CODE&&pc&&!pc.value)pc.value=window.TWO47_CODE}catch(_){}
 </script>
 </body></html>

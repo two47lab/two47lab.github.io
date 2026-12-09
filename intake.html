@@ -22,6 +22,9 @@
 <label>Injuries or niggles, now or last 6 months</label><textarea name="Injuries" placeholder="None, or where and how bad"></textarea>
 <div class="row"><div><label>Watch</label><select name="Watch"><option>Apple Watch</option><option>Garmin</option><option>Coros</option><option>Other</option><option>None</option></select></div>
 <div><label>Units</label><select name="Units"><option>km</option><option>miles</option></select></div></div>
+<h2 style="margin-top:20px">How you found us</h2>
+<label>Who sent you?</label><select name="Source"><option value="">Choose one</option><option>A friend</option><option>Instagram</option><option>Run club or group run</option><option>Running store</option><option>Coach or pacer</option><option>Google or search</option><option>Other</option></select>
+<label>Partner code (optional)</label><input name="Partner code" id="pc" autocapitalize="characters" autocomplete="off" placeholder="e.g. BRICKELL">
 <label>Anything else (heat, treadmill, travel, strength work)</label><textarea name="Notes"></textarea>
 <label class="ck"><input type="checkbox" required> I'm healthy enough to train for this race, or have checked with my doctor, and I've read the <a href="terms.html">health notice and terms</a>.</label>
 <button class="go" type="submit">Get my answers ready to send</button>
@@ -36,13 +39,14 @@
 </div>
 <p class="foot"><a href="plan.html">Race plans</a> · <a href="terms.html">Terms &amp; refunds</a></p>
 </div>
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script>
 let txt='';
 function go(e){e.preventDefault();const d=new FormData(e.target);txt=(location.search.indexOf('beta=1')>-1?'2:47 Lab TEST RUNNER application\n':'2:47 Lab race plan intake\n');for(const[k,v]of d.entries()){if(v&&v!=='on')txt+=k+': '+v+'\n'}txt+='Health + terms: agreed\n';
-const beta=location.search.indexOf('beta=1')>-1;const F=window.TWO47_FORM_URL;if(F){const body={_subject:(beta?'TEST RUNNER application: ':'NEW PLAN RESERVATION: ')+(d.get('Name')||'')+' · '+(d.get('Race')||''),source:beta?'test-runner':'reserve',summary:txt};for(const[k,v]of d.entries()){if(v!=='on')body[k]=v}fetch(F,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(r.ok)document.getElementById('sent').style.display='block'}).catch(()=>{})}
+const beta=location.search.indexOf('beta=1')>-1;const F=window.TWO47_FORM_URL;if(F){const body={_subject:(beta?'TEST RUNNER application: ':'NEW PLAN RESERVATION: ')+(d.get('Name')||'')+' · '+(d.get('Race')||'')+(d.get('Partner code')?' · code '+d.get('Partner code'):''),source:beta?'test-runner':'reserve',summary:txt};for(const[k,v]of d.entries()){if(v!=='on')body[k]=v}fetch(F,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(r.ok)document.getElementById('sent').style.display='block'}).catch(()=>{})}
 const o=document.getElementById('out');o.textContent=txt;o.style.display='block';e.target.style.display='none';document.getElementById('done').style.display='block';try{localStorage.setItem('two47-intake',txt)}catch(_){}scrollTo(0,0);return false}
 function cp(){navigator.clipboard.writeText(txt).then(()=>{document.getElementById('cpn').textContent='Copied. Now open the DM and paste.'},()=>{document.getElementById('cpn').textContent='Copy failed: press and hold the text below to copy it.'})}
 if(location.search.indexOf('beta=1')>-1){document.querySelector('h1').innerHTML='Test runner <em>application</em>';}
+try{var pc=document.getElementById('pc');if(window.TWO47_CODE&&pc&&!pc.value)pc.value=window.TWO47_CODE}catch(_){}
 </script>
 </body></html>
