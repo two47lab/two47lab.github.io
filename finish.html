@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Race-day finish tile · 2:47 Lab</title>
+<meta name="description" content="Make your race-day finish tile: race, time and 'Trained with 2:47 Lab', ready for Instagram Stories.">
+<link rel="icon" href="apple-touch-icon.png"><link rel="stylesheet" href="style.css">
+<style>
+#tile{display:block;width:100%;max-width:300px;margin:18px auto 0;border-radius:18px;border:1px solid var(--ln);aspect-ratio:9/16;background:#04070c}
+.acts{display:flex;gap:10px;margin-top:14px}.acts .go{flex:1;margin:0}
+</style></head><body><a class="lang" id="lg" href="?lang=es">ES</a><div class="w">
+<a class="top" href="index.html"><svg class="logo" viewBox="0 0 132 30" role="img" aria-label="2:47 Lab"><text x="0" y="24" font-family="Unb,sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">2</text><rect x="19" y="8" width="3.2" height="5" rx="1.6" fill="#9fd8ff"/><rect x="19" y="17" width="3.2" height="5" rx="1.6" fill="#9fd8ff"/><text x="25" y="24" font-family="Unb,sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">47</text><line x1="66" y1="5" x2="66" y2="25" stroke="#9fd8ff" stroke-opacity=".5"/><text x="73" y="21" font-family="SG,sans-serif" font-weight="500" font-size="13" fill="#9fd8ff" letter-spacing="3.5">LAB</text></svg></a>
+<h1 id="h">Your <em>finish</em> tile</h1>
+<p class="lead" id="ld">You did the work. Fill in your race, then share it to your Story.</p>
+<form class="pn" oninput="draw()" onsubmit="return false">
+<label id="l1">Race</label><input id="race" placeholder="e.g. Miami Half Marathon">
+<div class="row"><div><label id="l2">Distance</label><select id="dist"><option value="10K">10K</option><option value="Half marathon" selected>Half marathon</option><option value="Marathon">Marathon</option><option value="">Other</option></select></div>
+<div><label id="l3">Finish time</label><input id="time" placeholder="1:44:52" inputmode="numeric"></div></div>
+<div class="row"><div><label id="l4">Goal (optional)</label><input id="goal" placeholder="1:45:00" inputmode="numeric"></div>
+<div><label id="l5">Date</label><input id="date" type="date"></div></div>
+<label class="ck"><input type="checkbox" id="pr"> <span id="l6">It's a PR</span></label>
+</form>
+<canvas id="tile" width="1080" height="1920" aria-label="Preview of your finish tile"></canvas>
+<div class="acts"><button class="go" id="sh" onclick="share()">Share</button><button class="go alt" id="sv" onclick="save()">Save image</button></div>
+<p class="sm" id="msg" style="text-align:center"></p>
+<p class="foot"><a href="plan.html" id="f1">Race plans</a> · <a href="planner.html" id="f2">Free planner</a></p>
+</div>
+<script>
+const $=id=>document.getElementById(id);const Q=new URLSearchParams(location.search),ES=Q.get('lang')==='es';
+const T=ES?{h:'Tu tarjeta de <em>meta</em>',ld:'Hiciste el trabajo. Escribe tu carrera y compártela en tu historia.',l1:'Carrera',l2:'Distancia',l3:'Tiempo final',l4:'Objetivo (opcional)',l5:'Fecha',l6:'Es mi mejor marca',sh:'Compartir',sv:'Guardar imagen',f1:'Planes',f2:'Planificador gratis',trained:'ENTRENADO CON',goal:'OBJETIVO',hit:'CUMPLIDO',pr:'MEJOR MARCA',other:'Carrera',saved:'Imagen guardada. Súbela a tu historia y etiqueta @two47lab.',race:'Mi carrera'}
+:{h:'Your <em>finish</em> tile',ld:'You did the work. Fill in your race, then share it to your Story.',l1:'Race',l2:'Distance',l3:'Finish time',l4:'Goal (optional)',l5:'Date',l6:"It's a PR",sh:'Share',sv:'Save image',f1:'Race plans',f2:'Free planner',trained:'TRAINED WITH',goal:'GOAL',hit:'HIT',pr:'PERSONAL BEST',other:'Race',saved:'Saved. Post it to your Story and tag @two47lab.',race:'My race'};
+if(ES){document.documentElement.lang='es';for(const k of['h','ld','l1','l2','l3','l4','l5','l6','sh','sv','f1','f2'])document.getElementById(k).innerHTML=T[k];const lg=document.getElementById('lg');lg.textContent='EN';lg.href='?';document.getElementById('f1').href='es/plan.html';document.getElementById('f2').href='es/planner.html';const o=$('dist').options;o[1].text='Media maratón';o[2].text='Maratón';o[3].text='Otra'}
+if(Q.get('race'))$('race').value=Q.get('race');if(Q.get('d'))$('dist').value=Q.get('d');if(Q.get('goal'))$('goal').value=Q.get('goal');if(Q.get('date'))$('date').value=Q.get('date');
+const sec=s=>{const p=(s||'').trim().split(':').map(Number);if(!p.length||p.some(isNaN))return null;return p.reduce((a,b)=>a*60+b,0)};
+const C=$('tile'),X=C.getContext('2d');
+function draw(){const W=1080,H=1920;X.clearRect(0,0,W,H);X.fillStyle='#04070c';X.fillRect(0,0,W,H);
+ let g=X.createRadialGradient(540,700,40,540,700,900);g.addColorStop(0,'rgba(120,200,255,.20)');g.addColorStop(1,'rgba(4,7,12,0)');X.fillStyle=g;X.fillRect(0,0,W,H);
+ g=X.createRadialGradient(860,1600,20,860,1600,700);g.addColorStop(0,'rgba(150,120,255,.20)');g.addColorStop(1,'rgba(4,7,12,0)');X.fillStyle=g;X.fillRect(0,0,W,H);
+ X.strokeStyle='rgba(159,216,255,.06)';X.lineWidth=2;for(let x=0;x<=W;x+=90){X.beginPath();X.moveTo(x,0);X.lineTo(x,H);X.stroke()}for(let y=0;y<=H;y+=90){X.beginPath();X.moveTo(0,y);X.lineTo(W,y);X.stroke()}
+ // ring
+ const cx=540,cy=760,r=330;X.lineWidth=6;X.strokeStyle='rgba(159,216,255,.15)';X.beginPath();X.arc(cx,cy,r,0,7);X.stroke();
+ const rg=X.createLinearGradient(cx-r,cy-r,cx+r,cy+r);rg.addColorStop(0,'#9fd8ff');rg.addColorStop(1,'#a493ff');X.strokeStyle=rg;X.lineWidth=16;X.lineCap='round';X.beginPath();X.arc(cx,cy,r,-Math.PI/2,Math.PI*1.5-.0001);X.stroke();
+ for(let i=0;i<60;i++){const a=i/60*Math.PI*2,l=i%5?14:30;X.strokeStyle=i%5?'rgba(159,216,255,.25)':'rgba(159,216,255,.6)';X.lineWidth=i%5?3:5;X.beginPath();X.moveTo(cx+Math.cos(a)*(r-40),cy+Math.sin(a)*(r-40));X.lineTo(cx+Math.cos(a)*(r-40-l),cy+Math.sin(a)*(r-40-l));X.stroke()}
+ const DV={'Half marathon':ES?'Media maratón':'Half marathon','Marathon':ES?'Maratón':'Marathon','10K':'10K'},d=DV[$('dist').value]||T.other,t=($('time').value||'0:00:00').trim();
+ X.textAlign='center';X.fillStyle='#9fd8ff';X.font='500 40px SG, sans-serif';X.letterSpacing='10px';X.fillText(d.toUpperCase(),cx,cy-120);X.letterSpacing='0px';
+ let fs=190;X.fillStyle='#fff';X.font='700 '+fs+'px Unb, sans-serif';while(X.measureText(t).width>540&&fs>80){fs-=6;X.font='700 '+fs+'px Unb, sans-serif'}X.fillText(t,cx,cy+fs*.35);
+ let y=cy+150;const gs=sec($('goal').value),ts=sec(t);
+ if($('pr').checked){pill(cx,y,T.pr,'#a493ff');y+=0}
+ else if(gs&&ts){pill(cx,y,(ts<=gs?T.goal+' '+$('goal').value.trim()+' · '+T.hit:T.goal+' '+$('goal').value.trim()),ts<=gs?'#9fd8ff':'#7f97ab')}
+ // race name
+ const race=($('race').value||T.race).trim();X.fillStyle='#eaf4ff';let rf=84;X.font='600 '+rf+'px Unb, sans-serif';while(X.measureText(race).width>940&&rf>44){rf-=4;X.font='600 '+rf+'px Unb, sans-serif'}X.fillText(race,cx,1260);
+ const dt=$('date').value;if(dt){const o=new Date(dt+'T12:00:00');X.fillStyle='#9fb6c9';X.font='400 42px SG, sans-serif';X.fillText(o.toLocaleDateString(ES?'es':'en-US',{day:'numeric',month:'long',year:'numeric'}),cx,1330)}
+ // divider + brand
+ X.strokeStyle='rgba(159,216,255,.25)';X.lineWidth=2;X.beginPath();X.moveTo(240,1480);X.lineTo(840,1480);X.stroke();
+ X.fillStyle='#9fb6c9';X.font='500 34px SG, sans-serif';X.letterSpacing='12px';X.fillText(T.trained,cx+6,1560);X.letterSpacing='0px';
+ logo(cx,1680);
+ X.fillStyle='#7f97ab';X.font='400 34px SG, sans-serif';X.fillText('two47lab.github.io · @two47lab',cx,1830)}
+function pill(cx,y,txt,col){X.font='600 36px SG, sans-serif';const w=X.measureText(txt).width+70;X.strokeStyle=col;X.lineWidth=3;rr(cx-w/2,y-50,w,72,36);X.stroke();X.fillStyle=col;X.fillText(txt,cx,y);}
+function rr(x,y,w,h,r){X.beginPath();X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.closePath()}
+function logo(cx,y){const s=3.6,w=132*s;X.save();X.translate(cx-w/2,y-24*s);X.scale(s,s);X.textAlign='left';X.fillStyle='#fff';X.font='700 24px Unb, sans-serif';X.letterSpacing='-1px';X.fillText('2',0,24);X.fillText('47',25,24);X.letterSpacing='0px';X.fillStyle='#9fd8ff';rr(19,8,3.2,5,1.6);X.fill();rr(19,17,3.2,5,1.6);X.fill();X.strokeStyle='rgba(159,216,255,.5)';X.lineWidth=1/s*3;X.beginPath();X.moveTo(66,5);X.lineTo(66,25);X.stroke();X.font='500 13px SG, sans-serif';X.letterSpacing='3.5px';X.fillText('LAB',73,21);X.letterSpacing='0px';X.restore()}
+function blob(){return new Promise(r=>C.toBlob(r,'image/png'))}
+async function share(){const b=await blob(),f=new File([b],'two47-finish.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}save()}
+async function save(){const b=await blob(),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='two47-finish.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),4000);$('msg').textContent=T.saved}
+Promise.all([document.fonts.load('700 40px Unb'),document.fonts.load('600 40px Unb'),document.fonts.load('500 40px SG'),document.fonts.load('400 40px SG')]).finally(draw);draw();
+</script>
+</body></html>
