@@ -39,6 +39,7 @@ h1 span{color:var(--li);text-shadow:0 0 14px rgba(164,147,255,.45)}
 .ftd{border:1px solid var(--z);border-radius:14px;padding:10px 12px;background:#020a0f;box-shadow:0 0 16px -8px var(--z);margin-bottom:10px}.ftd h4{margin:0 0 6px;color:var(--z);font-size:15px;display:flex;align-items:center;gap:8px}.ftd h4 svg{width:22px;height:22px;flex:0 0 22px}.ftd .fr{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:5px 0;border-top:1px solid rgba(159,216,255,.1);font-size:13.5px}.ftd .fr i{font-style:normal;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}.ftd .eve{margin-top:6px;font-size:13px;color:var(--am)}
 .mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--ln);border-radius:14px;background:#020a0f;margin:4px 0 10px}.mode button{font-family:inherit;font-weight:700;font-size:14px;letter-spacing:.04em;padding:9px 0;border:0;border-radius:10px;background:none;color:var(--mu)}.mode button.on{background:linear-gradient(90deg,rgba(159,216,255,.25),rgba(164,147,255,.25));color:var(--tx);box-shadow:0 0 14px -4px var(--cy)}
 body:not(.fuel) #fuel{display:none}body.fuel .w>*:not(.top):not(.mode):not(h1):not(svg):not(#fuel){display:none}
+.ckb button{color:var(--tx)}
 .flink{font-size:13.5px;margin:0 0 10px;padding:9px 12px;border-radius:12px;background:rgba(159,216,255,.06);border:1px solid var(--ln)}.flink b{color:var(--cy2)}
 .loc{display:inline-block;font-size:11px;border:1px solid var(--ln);border-radius:999px;padding:1px 8px;margin-left:4px;color:var(--cy2)}
 .bm{width:20px;height:20px;vertical-align:-5px;margin-right:6px;filter:drop-shadow(0 0 4px rgba(159,216,255,.6))}
@@ -234,7 +235,7 @@ body{font-family:"Space Grotesk",-apple-system,system-ui,sans-serif}h1,.cc b,.ch
 <label class="tog"><input type="checkbox" id="fCalf"><span></span>Calf feels tight</label><label class="tog"><input type="checkbox" id="fHam"><span></span>Hamstring feels tight</label>
 <div id="partBox" class="hide"><div class="g3"><div class="fg"><label>Km</label><input id="pKm" inputmode="decimal" placeholder="8"></div><div class="fg"><label>Pace /km</label><input id="pPace" inputmode="numeric" placeholder="5:05"></div><div class="fg"><label>&nbsp;</label><button type="button" class="go sm" id="pSave">Save</button></div></div></div>
 <details class="more"><summary>Add details (optional)</summary>
-<div class="g3"><div class="fg"><label>Km</label><input id="fKm" inputmode="decimal" placeholder="10.0"></div><div class="fg"><label>Time</label><input id="fTime" inputmode="numeric" placeholder="55:30"></div><div class="fg"><label>Avg HR</label><input id="fHr" inputmode="numeric" placeholder="138"></div></div><div class="fg"><label>Whoop recovery % (if you skipped the morning check-in)</label><input id="fRec" inputmode="numeric" maxlength="3" placeholder="72"></div>
+<div class="g3"><div class="fg"><label>Km</label><input id="fKm" inputmode="decimal" placeholder="10.0"></div><div class="fg"><label>Time</label><input id="fTime" inputmode="numeric" placeholder="55:30"></div><div class="fg"><label>Avg HR</label><input id="fHr" inputmode="numeric" placeholder="138"></div></div><input id="fRec" type="hidden">
 <div class="fg"><label>How did it feel?</label><div class="feel" id="fFeel"><button type="button" data-v="1">😫</button><button type="button" data-v="2">😕</button><button type="button" data-v="3">🙂</button><button type="button" data-v="4">💪</button><button type="button" data-v="5">🚀</button></div></div>
 <div class="fg"><label>Note</label><input id="fNote" maxlength="140" placeholder="Hot and humid, felt strong"></div>
 <p class="tip">Fill these in before tapping a button above, and they're saved with it. Distance, time and heart rate are in the Fitness app on your iPhone.</p></details>
@@ -466,7 +467,7 @@ function renderProgress(){
  renderTop(list,act,pred);
  // send
  const wi=Math.max(0,Math.min(16,cur)),wl=list.filter(r=>r.week===wi+1);
- const body='Two47 Lab check-in, week '+(wi+1)+'/17 ('+W[wi][0]+')\n'+(wl.length?wl.map(r=>DN[(new Date(r.date+'T12:00:00').getDay()+6)%7]+': '+(r.status==='done'?'✓':r.status==='partial'?'◐':'✕')+' '+r.planned+(r.km?' | '+r.km+' km':'')+(r.pace?' @ '+r.pace:'')+(r.hr?' | HR '+r.hr:'')+(r.feel?' | feel '+r.feel+'/5':'')+(r.rec!=null?' | Whoop '+r.rec+'%':r.zone?' | Whoop '+r.zone:'')+(r.calf?' | CALF TIGHT':'')+(r.ham?' | HAMSTRING TIGHT':'')+(r.note?' | '+r.note:'')).join('\n'):'No runs logged yet')+'\nTotal: '+Math.round(act[wi])+'/'+W[wi][2]+' km';
+ const body='Two47 Lab check-in, week '+(wi+1)+'/17 ('+W[wi][0]+')\n'+(wl.length?wl.map(r=>DN[(new Date(r.date+'T12:00:00').getDay()+6)%7]+': '+(r.status==='done'?'✓':r.status==='partial'?'◐':'✕')+' '+r.planned+(r.km?' | '+r.km+' km':'')+(r.pace?' @ '+r.pace:'')+(r.hr?' | HR '+r.hr:'')+(r.feel?' | feel '+r.feel+'/5':'')+(r.zone?' | morning: '+({green:'Good',yellow:'OK',red:'Tired'})[r.zone]:'')+(r.calf?' | CALF TIGHT':'')+(r.ham?' | HAMSTRING TIGHT':'')+(r.note?' | '+r.note:'')).join('\n'):'No runs logged yet')+'\nTotal: '+Math.round(act[wi])+'/'+W[wi][2]+' km';
  $('sendBtn').href='sms:&body='+encodeURIComponent(body);
 }
 $('logs').onclick=e=>{const b=e.target.closest('.x');if(b)del(b.dataset.k)};
@@ -491,7 +492,7 @@ function predict(list){
  let st,col;if(n<3&&!ts){st='Building';col='#9fd8ff'}else if(pred<=exp+20){st='On track';col='#a493ff'}else if(pred<=exp+60){st='Close';col='#ffb547'}else{st='Off course';col='#ff6b8a'}
  const calf=list.filter(r=>(r.calf||r.ham)&&(now-new Date(r.date+'T12:00:00'))<7*DAY).length;
  const reds=Object.values(CHK).filter(c=>c.zone==='red'&&(now-new Date(c.date+'T12:00:00'))<7*DAY).length;
- let tip;if(reds>=3)tip=reds+' red recovery days this week: prioritise sleep and keep runs easy until you see green.';else if(calf>=2)tip='Calf or hamstring flagged twice this week: easy running and the care routine first.';else if(dueN>=3&&cons<.7)tip='A few sessions missed. Get the next key session done, and don\'t try to make up the others.';else if(q.length&&qd>6)tip='Key sessions running a little slow. Hit the target paces, no faster.';else if(q.length&&qd<-8)tip='Key sessions faster than target. Stay in the range, there\'s no extra credit.';else if(ezAvg&&ezAvg<320)tip='Easy days are too fast. Slow them to 5:35 or slower so the hard days count.';else if(n===0)tip='Log your first run to start the prediction.';else tip='Consistency is strong. Keep easy days easy.';
+ let tip;if(reds>=3)tip=reds+' tired mornings this week: prioritise sleep and keep runs easy until you feel good again.';else if(calf>=2)tip='Calf or hamstring flagged twice this week: easy running and the care routine first.';else if(dueN>=3&&cons<.7)tip='A few sessions missed. Get the next key session done, and don\'t try to make up the others.';else if(q.length&&qd>6)tip='Key sessions running a little slow. Hit the target paces, no faster.';else if(q.length&&qd<-8)tip='Key sessions faster than target. Stay in the range, there\'s no extra credit.';else if(ezAvg&&ezAvg<320)tip='Easy days are too fast. Slow them to 5:35 or slower so the hard days count.';else if(n===0)tip='Log your first run to start the prediction.';else tip='Consistency is strong. Keep easy days easy.';
  return{pred,rng,st,col,tip,src,n}}
 
 const PH=['','Base','Build','Sharpen','Race'];
@@ -525,24 +526,24 @@ function renderTop(list,act,pred){
  $('blk').innerHTML='<p><b>'+PH[ph]+' phase</b> · week '+k+' of '+n+'. '+msg+'</p><div class="bl">'+bl+'</div>';
 }
 
-/* ---------- morning Whoop check-in ---------- */
+/* ---------- morning feel check-in ---------- */
 let CHK={};
 const zoneOf=p=>p>=67?'green':p>=34?'yellow':'red';
-const ZC={green:'#16ec06',yellow:'#ffde00',red:'#ff3b5c'};
+const ZC={green:'#9fd8ff',yellow:'#6a98bd',red:'#3d5a73'};
 function ckGet(){try{return JSON.parse(localStorage.getItem('demoChk')||'{}')}catch(e){return{}}}
 function ckSet(){try{localStorage.setItem('demoChk',JSON.stringify(CHK))}catch(e){}}
 function nextEasy(d){const wi=wOf(d);for(let i=1;i<=4;i++){const x=new Date(d.getTime()+i*DAY);if(wOf(x)!==wi)break;const s=session(x);if(s&&s.run&&!isKey(s.text))return DN[(x.getDay()+6)%7]}return null}
 function guidance(zone,s,d){
  if(!s||!s.run){return zone==='red'?'Rest day, perfect timing. Extra sleep tonight if you can.':'Rest day. Calf + hamstring routine and enjoy it.'}
  const key=isKey(s.text)&&!/^RACE/.test(s.text);
- if(/^RACE/.test(s.text))return zone==='green'?'Green on race day. Go get it.':'Recovery numbers dip before races from nerves. Trust the training and stick to the pacing plan.';
+ if(/^RACE/.test(s.text))return zone==='green'?'Feeling good on race day. Go get it.':'Feeling flat before a race is normal, it\'s nerves. Trust the training and stick to the pacing plan.';
  if(zone==='green')return 'Follow the plan as written: '+s.text+'.';
  if(zone==='yellow')return key?'Do it, but run the fast parts at the slow end of the pace range, and drop the last rep if it feels hard.':'Run it, stay in Zone 2, and cut 1–2 km if your legs feel heavy.';
  const ne=nextEasy(d);
  return key?'Swap today for an easy 30–40 min in Zone 2, or rest. '+(ne?'Do today\'s session on '+ne+' instead of that easy run.':'Skip this one; don\'t try to make it up.'):'Easy 30 min or rest. Sleep is today\'s training.'}
 function renderChk(){const k=dkey(now),c=CHK[k],s=session(now),el=$('chk');
- if(!c){el.innerHTML='<div class="ckh">Morning check-in · Whoop recovery <span>(optional)</span></div><div class="ckb"><button type="button" data-z="green" style="--z:'+ZC.green+'">Green<small>67–100%</small></button><button type="button" data-z="yellow" style="--z:'+ZC.yellow+'">Yellow<small>34–66%</small></button><button type="button" data-z="red" style="--z:'+ZC.red+'">Red<small>0–33%</small></button></div><div class="ckp"><input id="ckPct" inputmode="numeric" maxlength="3" placeholder="or type your %"><button type="button" class="go sm" id="ckSave">Save</button></div>';return}
- el.innerHTML='<div class="ckd" style="--z:'+ZC[c.zone]+'"><b>'+(c.pct!=null?esc(c.pct)+'% ':'')+c.zone.toUpperCase()+'</b><span>'+esc(guidance(c.zone,s,mid(now)))+'</span><button type="button" class="ckx" id="ckRedo">change</button></div>'}
+ if(!c){el.innerHTML='<div class="ckh">How do you feel today?</div><div class="ckb"><button type="button" data-z="green" style="--z:'+ZC.green+'">💪 Good</button><button type="button" data-z="yellow" style="--z:'+ZC.yellow+'">🙂 OK</button><button type="button" data-z="red" style="--z:'+ZC.red+'">😴 Tired</button></div>';return}
+ el.innerHTML='<div class="ckd" style="--z:'+ZC[c.zone]+'"><b>'+({green:'Good',yellow:'OK',red:'Tired'})[c.zone]+'</b><span>'+esc(guidance(c.zone,s,mid(now)))+'</span><button type="button" class="ckx" id="ckRedo">change</button></div>'}
 async function saveChk(zone,pct){const k=dkey(now),c={date:k,zone,at:new Date().toISOString()};if(pct!=null)c.pct=pct;CHK[k]=c;ckSet();renderAll();
  if(db&&mode==='db'){try{await db.collection('checkins').doc(k).set(c)}catch(e){}}}
 $('chk').onclick=e=>{const b=e.target.closest('button');if(!b)return;
@@ -567,7 +568,7 @@ function renderFuel(){const wi=Math.max(0,Math.min(16,cur)),a=new Date(start.get
  for(let i=0;i<7;i++){const d=new Date(a.getTime()+i*DAY),t=fuelType(d),f=FU[t];h+='<div class="'+(dkey(d)===tk?'t':'')+'" style="--z:'+f.c+'">'+DN[i]+'<b>'+f.n.split(' ')[0]+'</b></div>'}
  $('fStrip').innerHTML=h;
  const d=mid(now)<PSTART?PSTART:mid(now),ss=session(d),ck=CHK[dkey(now)],wi2=Math.max(0,Math.min(16,wOf(d)));
- $('fLink').innerHTML='<b>'+(mid(now)<PSTART?'Thu Dec 10':'Today')+':</b> '+esc(ss?ss.text:'Rest')+' <span class="loc">📍 '+locOf(d)+'</span><br>Week '+(wi2+1)+': '+W[wi2][2]+' km planned'+(ck?' · Recovery <b style="color:'+ZC[ck.zone]+'">'+ck.zone+'</b>'+(ck.zone==='red'?': easy day, so eat normally, prioritise protein, water and sleep.':ck.zone==='yellow'?': keep the carbs before and after your run.':'')+'':'')+(locOf(d)==='race city'?'<br>Hot days: drink more, electrolytes on any run over 45 min.':'<br>Cold days: you still sweat in the cold. Drink after every run.');
+ $('fLink').innerHTML='<b>'+(mid(now)<PSTART?'Thu Dec 10':'Today')+':</b> '+esc(ss?ss.text:'Rest')+' <span class="loc">📍 '+locOf(d)+'</span><br>Week '+(wi2+1)+': '+W[wi2][2]+' km planned'+(ck?' · Feeling <b style="color:'+ZC[ck.zone]+'">'+({green:'Good',yellow:'OK',red:'Tired'})[ck.zone]+'</b>'+(ck.zone==='red'?': easy day, so eat normally, prioritise protein, water and sleep.':ck.zone==='yellow'?': keep the carbs before and after your run.':'')+'':'')+(locOf(d)==='race city'?'<br>Hot days: drink more, electrolytes on any run over 45 min.':'<br>Cold days: you still sweat in the cold. Drink after every run.');
  $('fToday').innerHTML=(mid(now)<PSTART?'<p class="tip">First plan day, Thu Dec 10:</p>':'')+fuelCard(fuelType(d),d);
  $('fAll').innerHTML=Object.keys(FU).map(k=>fuelCard(k,new Date('2026-12-01T12:00:00'))).join('');}
 document.getElementById('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;setMode(b.dataset.m)};
