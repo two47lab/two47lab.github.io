@@ -552,7 +552,7 @@ function renderTop(list,act,pred){
 /* ---------- morning feel check-in ---------- */
 let CHK={};
 const zoneOf=p=>p>=67?'green':p>=34?'yellow':'red';
-const ZC={green:'#9fd8ff',yellow:'#6a98bd',red:'#3d5a73'};
+const ZC={green:'#a493ff',yellow:'#6a98bd',red:'#3d5a73'};
 function ckGet(){try{return JSON.parse(localStorage.getItem('demoChk')||'{}')}catch(e){return{}}}
 function ckSet(){try{localStorage.setItem('demoChk',JSON.stringify(CHK))}catch(e){}}
 function nextEasy(d){const wi=wOf(d);for(let i=1;i<=4;i++){const x=new Date(d.getTime()+i*DAY);if(wOf(x)!==wi)break;const s=session(x);if(s&&s.run&&!isKey(s.text))return DN[(x.getDay()+6)%7]}return null}
