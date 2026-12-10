@@ -40,6 +40,16 @@ h1 span{color:var(--li);text-shadow:0 0 14px rgba(164,147,255,.45)}
 .mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--ln);border-radius:14px;background:#020a0f;margin:4px 0 10px}.mode button{font-family:inherit;font-weight:700;font-size:14px;letter-spacing:.04em;padding:9px 0;border:0;border-radius:10px;background:none;color:var(--mu)}.mode button.on{background:linear-gradient(90deg,rgba(159,216,255,.25),rgba(164,147,255,.25));color:var(--tx);box-shadow:0 0 14px -4px var(--cy)}
 body:not(.fuel) #fuel{display:none}body.fuel .w>*:not(.top):not(.mode):not(h1):not(svg):not(#fuel){display:none}
 .ckb button{color:var(--tx)}
+/* ---------- recharge module (reusable: needs session, isKey, fuelType, RUNS, CHK, locOf, saveChk) ---------- */
+.mode{grid-template-columns:1fr 1fr 1fr}.mode button{font-size:13px}
+body:not(.rec) #rec{display:none}body.rec .w>*:not(.top):not(.mode):not(h1):not(svg):not(#rec){display:none}
+.rhero{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;margin-bottom:10px}.rhero svg{width:118px;height:118px;overflow:visible}
+.rverd b{display:block;font-size:19px;color:var(--z)}.rverd span{font-size:13.5px}.rverd small{display:block;color:var(--mu);font-size:11.5px;margin-top:4px}
+.rin{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:6px}.rin label{font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em}.rin input{padding:9px 8px;font-size:16px}
+.rlegs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.rlegs button{font-family:inherit;font-size:13px;padding:8px 0;border-radius:12px;border:1px solid var(--ln);background:#020a0f;color:var(--mu)}.rlegs button.on{color:var(--tx);border-color:var(--cy);box-shadow:0 0 12px -4px var(--cy)}
+.rsig{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.rsig span{font-size:12px;border-radius:999px;padding:3px 10px;border:1px solid var(--z);color:var(--tx);background:#020a0f}.rsig span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--z);margin-right:6px}
+.rtr svg{width:100%;height:auto;display:block}.rtr rect.b:hover{opacity:.8}
+.ckb button{color:var(--tx)}
 .flink{font-size:13.5px;margin:0 0 10px;padding:9px 12px;border-radius:12px;background:rgba(159,216,255,.06);border:1px solid var(--ln)}.flink b{color:var(--cy2)}
 .loc{display:inline-block;font-size:11px;border:1px solid var(--ln);border-radius:999px;padding:1px 8px;margin-left:4px;color:var(--cy2)}
 .bm{width:20px;height:20px;vertical-align:-5px;margin-right:6px;filter:drop-shadow(0 0 4px rgba(159,216,255,.6))}
@@ -180,7 +190,7 @@ body{font-family:"Space Grotesk",-apple-system,system-ui,sans-serif}h1,.cc b,.ch
 <symbol id="i-shoe" viewBox="0 0 24 24"><path d="M3 17h18v-2c0-1-1-2-3-2l-5-1-3-4-3 1-1 3-3 1z M3 17v2h18v-2" fill="none" stroke="#cfeaff" stroke-width="1.7" stroke-linejoin="round"/></symbol>
 </defs></svg>
 <div class="top mono"><span>2:47 | LAB · DEMO</span><span class="live"><i></i><span id="wkTag">WEEK –/17</span></span></div>
-<div class="mode" id="mode"><button type="button" data-m="run" class="on">⚡ AI Run</button><button type="button" data-m="fuel">🍽 AI Fuel</button></div>
+<div class="mode" id="mode"><button type="button" data-m="run" class="on">⚡ AI Run</button><button type="button" data-m="fuel">🍽 AI Fuel</button><button type="button" data-m="rec">🔋 AI Recharge</button></div>
 <h1>Your Half Marathon<br><span>Sub-1:45</span></h1>
 <p class="sub">Your plan from Thu Dec 10 to race day, Sun Apr 4. Log each run and watch your progress build.</p>
 
@@ -208,6 +218,19 @@ body{font-family:"Space Grotesk",-apple-system,system-ui,sans-serif}h1,.cc b,.ch
 <h2><svg><use href="#i-wave"/></svg>This week</h2>
 <div class="tl" id="tl"></div>
 <div class="focus" id="focus"></div></div>
+
+<div class="pn" id="rec"><span class="crn a"></span><span class="crn b"></span>
+<h2><svg><use href="#i-sleep"/></svg>Recharge · linked to your plan</h2>
+<div class="rhero"><svg viewBox="0 0 120 120" id="rRing"></svg><div class="rverd" id="rVerd"></div></div>
+<div class="chk" id="rChk"></div>
+<div class="rsig" id="rSig"></div>
+<div id="rCards"></div>
+<h3 class="h3">Last 7 days · how you felt</h3>
+<div class="rtr"><svg id="rTrend" viewBox="0 0 300 120" role="img" aria-label="How you felt each of the last 7 days"></svg></div>
+<p class="tip" id="rTrendTxt"></p>
+<h3 class="h3">Your recharge toolkit</h3>
+<div class="ccare" id="rKit"></div>
+</div>
 
 <div class="pn" id="fuel"><span class="crn a"></span><span class="crn b"></span>
 <h2><svg><use href="#i-flame"/></svg>Fuel · linked to your plan</h2>
@@ -541,15 +564,18 @@ function guidance(zone,s,d){
  if(zone==='yellow')return key?'Do it, but run the fast parts at the slow end of the pace range, and drop the last rep if it feels hard.':'Run it, stay in Zone 2, and cut 1–2 km if your legs feel heavy.';
  const ne=nextEasy(d);
  return key?'Swap today for an easy 30–40 min in Zone 2, or rest. '+(ne?'Do today\'s session on '+ne+' instead of that easy run.':'Skip this one; don\'t try to make it up.'):'Easy 30 min or rest. Sleep is today\'s training.'}
-function renderChk(){const k=dkey(now),c=CHK[k],s=session(now),el=$('chk');
- if(!c){el.innerHTML='<div class="ckh">How do you feel today?</div><div class="ckb"><button type="button" data-z="green" style="--z:'+ZC.green+'">💪 Good</button><button type="button" data-z="yellow" style="--z:'+ZC.yellow+'">🙂 OK</button><button type="button" data-z="red" style="--z:'+ZC.red+'">😴 Tired</button></div>';return}
- el.innerHTML='<div class="ckd" style="--z:'+ZC[c.zone]+'"><b>'+({green:'Good',yellow:'OK',red:'Tired'})[c.zone]+'</b><span>'+esc(guidance(c.zone,s,mid(now)))+'</span><button type="button" class="ckx" id="ckRedo">change</button></div>'}
+const FEEL={green:'Good',yellow:'OK',red:'Tired'};
+function renderChk(){const k=dkey(now),c=CHK[k],s=session(now);let h;
+ if(!c)h='<div class="ckh">How do you feel today?</div><div class="ckb"><button type="button" data-z="green" style="--z:'+ZC.green+'">💪 Good</button><button type="button" data-z="yellow" style="--z:'+ZC.yellow+'">🙂 OK</button><button type="button" data-z="red" style="--z:'+ZC.red+'">😴 Tired</button></div>';
+ else{const R=rScore(c),z=zoneOf(R.s);h='<div class="ckd" style="--z:'+ZC[z]+'"><b>'+FEEL[c.zone]+(z!==c.zone?' → take it easy':'')+'</b><span>'+esc(guidance(z,s,mid(now)))+'</span><button type="button" class="ckx ckRedo">change</button></div>'}
+ ['chk','rChk'].forEach(id=>{const el=$(id);if(el)el.innerHTML=h})}
 async function saveChk(zone,pct){const k=dkey(now),c={date:k,zone,at:new Date().toISOString()};if(pct!=null)c.pct=pct;CHK[k]=c;ckSet();renderAll();
  if(db&&mode==='db'){try{await db.collection('checkins').doc(k).set(c)}catch(e){}}}
-$('chk').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+['chk','rChk'].forEach(id=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;const el=$(id);
  if(b.dataset.z)saveChk(b.dataset.z,null);
- else if(b.id==='ckSave'){const p=parseInt($('ckPct').value,10);if(!isNaN(p)&&p>=0&&p<=100)saveChk(zoneOf(p),p)}
- else if(b.id==='ckRedo'){delete CHK[dkey(now)];ckSet();renderChk();if(db&&mode==='db')db.collection('checkins').doc(dkey(now)).delete().catch(()=>{})}};
+ else if(b.classList.contains('ckMore')){el.querySelector('.ckp').classList.remove('hide');b.remove();el.querySelector('.ckPct').focus()}
+ else if(b.classList.contains('ckSave')){const p=parseInt(el.querySelector('.ckPct').value,10);if(!isNaN(p)&&p>=0&&p<=100)saveChk(zoneOf(p),p)}
+ else if(b.classList.contains('ckRedo')){delete CHK[dkey(now)];ckSet();renderAll();if(db&&mode==='db')db.collection('checkins').doc(dkey(now)).delete().catch(()=>{})}}});
 
 /* ---------- fuel ---------- */
 const FU={
@@ -571,12 +597,60 @@ function renderFuel(){const wi=Math.max(0,Math.min(16,cur)),a=new Date(start.get
  $('fLink').innerHTML='<b>'+(mid(now)<PSTART?'Thu Dec 10':'Today')+':</b> '+esc(ss?ss.text:'Rest')+' <span class="loc">📍 '+locOf(d)+'</span><br>Week '+(wi2+1)+': '+W[wi2][2]+' km planned'+(ck?' · Feeling <b style="color:'+ZC[ck.zone]+'">'+({green:'Good',yellow:'OK',red:'Tired'})[ck.zone]+'</b>'+(ck.zone==='red'?': easy day, so eat normally, prioritise protein, water and sleep.':ck.zone==='yellow'?': keep the carbs before and after your run.':'')+'':'')+(locOf(d)==='race city'?'<br>Hot days: drink more, electrolytes on any run over 45 min.':'<br>Cold days: you still sweat in the cold. Drink after every run.');
  $('fToday').innerHTML=(mid(now)<PSTART?'<p class="tip">First plan day, Thu Dec 10:</p>':'')+fuelCard(fuelType(d),d);
  $('fAll').innerHTML=Object.keys(FU).map(k=>fuelCard(k,new Date('2026-12-01T12:00:00'))).join('');}
+/* ---------- recharge module ---------- */
+const RC={
+ after:{
+  long:{n:'After a long run',c:'#ffb547',i:'road',r:[['0–30 min','Chocolate milk or a shake, then a real meal with protein and carbs.'],['Legs','10 min walk, then legs up the wall for 5–10 min. Gentle calf stretch, no hard foam rolling on the calves.'],['Rest of day','Stay on your feet lightly, no second workout. Drink until pale yellow.'],['Tonight','Aim for 8 h+ in bed. This is when the long run pays off.']]},
+  key:{n:'After a key session',c:'#a493ff',i:'bolt',r:[['0–30 min','Carbs + protein: yogurt, granola and fruit, or chocolate milk.'],['Legs','5 min easy walk, then the calf + hamstring stretch. Light foam roll on quads and glutes only.'],['Tonight','7.5–8.5 h sleep. Hard sessions need a full night.'],['Tomorrow','Easy only, even if you feel great.']]},
+  easy:{n:'After an easy run',c:'#9fd8ff',i:'easy',r:[['After','Normal breakfast within an hour.'],['Legs','2 min calf raises and a short stretch.'],['Note','Easy days are recovery days. Zone 2 means they are doing their job.']]},
+  rest:{n:'Rest day',c:'#7fb6ff',i:'moon',r:[['Move','A 20–30 min walk keeps legs loose.'],['Care','Calf + hamstring routine if it is Mon or Fri.'],['Sleep','Bank sleep tonight, rest days are when you get fitter.']]},
+  carb:{n:'Race is close',c:'#ff4fa3',i:'flame',r:[['Legs','Feet up when you can. No long walks or sightseeing.'],['Sleep','The night before the night before matters most.']]},
+  race:{n:'After the race',c:'#ff4fa3',i:'flag',r:[['Today','Walk, eat, celebrate. Ice bath not needed.'],['Next 7 days','Easy walking and a few short easy jogs only. No hard running for a week.']]}
+ },
+ prime:{
+  long:'Long run tomorrow: carb-rich dinner, lay out kit and gels, lights out 30 min earlier.',
+  key:'Key session tomorrow: no extra miles today, carbs at dinner, 7.5 h+ sleep.',
+  easy:'Easy run tomorrow. Nothing special, just a normal night.',
+  rest:'Rest tomorrow. A good night to catch up on sleep.',
+  carb:'Carb-up tomorrow: simple, familiar meals. Keep the legs up.',
+  race:'Race tomorrow: early carb-rich dinner, kit out, alarm set. Nerves are normal and cost nothing.'
+ },
+ kit:[['i-sleep','Sleep is the big one','7.5–9 h. Sleep does more for your legs than any gadget. Same bedtime most nights.'],['i-stretch','10-min reset','After hard days: calf stretch, hamstring stretch, hip flexor lunge, 1 min each side, slow breathing.'],['i-calf','Protect the calves','Soreness that fades in a warm-up is normal. Tightness that gets worse on a run: stop, walk home, tell your coach.'],['i-wave','Hot and cold','Cold days: get out of wet kit fast and take a warm shower. Hot days: cool shower and shade after runs.'],['i-heart','Read the trend','One tired day means little. Three in a week means ease off and sleep more.']]
+};
+function rScore(c){if(!c)return null;let s=c.pct!=null?c.pct:c.zone==='green'?80:c.zone==='yellow'?50:20;const why=[];
+ const ky=dkey(new Date(mid(now).getTime()-DAY+3600e3)),yr=RUNS[ky];if(yr&&(yr.calf||yr.ham)){s=Math.min(s,33);why.push([(yr.calf?'Calf':'Hamstring')+' flagged yesterday',ZC.red])}
+ if(yr&&yr.feel&&yr.feel<=2&&s>=34){s=Math.min(s,50);why.push(['Yesterday\'s run felt hard',ZC.yellow])}
+ return{s:Math.max(0,Math.min(100,Math.round(s))),why}}
+function renderRec(){const d=mid(now)<PSTART?PSTART:mid(now),k=dkey(now),c=CHK[k],s=session(d);
+ const R=rScore(c),z=R?zoneOf(R.s):null,col=z?ZC[z]:'#9fb6c9',C=2*Math.PI*48;
+ $('rRing').innerHTML='<circle cx="60" cy="60" r="48" fill="none" stroke="#121c33" stroke-width="10"/>'+(R?'<circle cx="60" cy="60" r="48" fill="none" stroke="'+col+'" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-R.s/100)).toFixed(1)+'" style="filter:drop-shadow(0 0 6px '+col+')"/>':'')+'<text x="60" y="58" text-anchor="middle" fill="#eaf4ff" font-size="26" font-weight="700">'+(!R?'–':c.pct!=null?c.pct+'%':{green:'GO',yellow:'EASE',red:'REST'}[z])+'</text><text x="60" y="76" text-anchor="middle" fill="#9fb6c9" font-size="9" letter-spacing="1.5">TODAY</text>';
+ const v=!R?['How do you feel?','One tap below. It\'s the same check-in as the Run tab, so you only answer once a day.']:z==='green'?['Ready to train','Follow the plan as written.']:z==='yellow'?['Train smart',guidance('yellow',s,d)]:['Recharge first',guidance('red',s,d)];
+ $('rVerd').style.setProperty('--z',col);$('rVerd').innerHTML='<b>'+v[0]+'</b><span>'+esc(v[1])+'</span><small>Today: '+esc(s?s.text:'Rest')+' · 📍 '+locOf(d)+'</small>';
+ $('rSig').innerHTML=R&&R.why.length?R.why.map(w=>'<span style="--z:'+w[1]+'">'+esc(w[0])+'</span>').join(''):'';
+ const y=new Date(d.getTime()-DAY+3600e3),yk=dkey(mid(y)),yr=RUNS[yk],yt=fuelType(y),tt=fuelType(d),nt=fuelType(new Date(d.getTime()+DAY+3600e3));
+ const card=(t,title,extra)=>{const f=RC.after[t];return '<div class="ftd" style="--z:'+f.c+'"><h4>'+ic(f.i)+' '+title+'</h4>'+f.r.map(x=>'<div class="fr"><i>'+x[0]+'</i><div>'+x[1]+'</div></div>').join('')+(extra?'<div class="eve">'+extra+'</div>':'')+'</div>'};
+ let h='';
+ if(mid(y)>=PSTART&&(yt==='long'||yt==='key'||yt==='race')&&!(yr&&yr.status==='skipped'))h+=card(yt,'Yesterday · '+RC.after[yt].n.toLowerCase(),yr&&yr.km?'You logged '+esc(yr.km)+' km'+(yr.pace?' at '+esc(yr.pace)+'/km':'')+'. Still feel it today? Keep today easy.':'');
+ h+=card(tt,'Today · '+RC.after[tt].n.toLowerCase(),'🌙 '+RC.prime[nt]);
+ $('rCards').innerHTML=h;
+ /* 7-day trend */
+ let g='',n=0,red=0,lowS=0;const bw=30,X=i=>22+i*40;[25,50,75].forEach(p=>{const yy=100-p*.88;g+='<line x1="16" x2="296" y1="'+yy+'" y2="'+yy+'" stroke="rgba(159,216,255,.08)"/>'});
+ for(let i=0;i<7;i++){const dd=new Date(mid(now).getTime()-(6-i)*DAY+3600e3),kk=dkey(mid(dd)),x=CHK[kk];const lab=DN[(dd.getDay()+6)%7];
+  if(x){n++;const p=x.pct!=null?x.pct:x.zone==='green'?80:x.zone==='yellow'?50:20,hh=Math.max(4,p*.88);if(x.zone==='red')red++;
+   g+='<rect class="b" x="'+X(i)+'" y="'+(100-hh)+'" width="'+bw+'" height="'+hh+'" rx="4" fill="'+ZC[x.zone]+'" opacity=".85"><title>'+lab+': '+(x.pct!=null?x.pct+'%':x.zone)+'</title></rect>'+'<text x="'+(X(i)+bw/2)+'" y="'+(96-hh)+'" fill="#eaf4ff" font-size="8" text-anchor="middle">'+(x.pct!=null?x.pct:FEEL[x.zone])+'</text>'}
+  else g+='<rect x="'+X(i)+'" y="96" width="'+bw+'" height="4" rx="2" fill="#121c33"/>';
+  const rr=RUNS[kk];g+='<text x="'+(X(i)+bw/2)+'" y="110" fill="'+(kk===dkey(now)?'#eaf4ff':'#7f8fb5')+'" font-size="8" text-anchor="middle">'+lab+'</text>'+(rr&&rr.km?'<text x="'+(X(i)+bw/2)+'" y="119" fill="#a493ff" font-size="7" text-anchor="middle">'+Math.round(rr.km)+' km</text>':'')}
+ g+='<line x1="16" x2="296" y1="100" y2="100" stroke="rgba(159,216,255,.25)"/>';
+ $('rTrend').innerHTML=g;
+ $('rTrendTxt').textContent=n<3?'Tap how you feel a few mornings and your week shows up here, with the km you ran under each day.':red>=3?red+' tired mornings this week: keep runs easy and protect sleep until you feel good again.':'You\'re absorbing the training well.';
+ $('rKit').innerHTML=RC.kit.map(x=>'<div class="cc2"><svg><use href="#'+x[0]+'"/></svg><b>'+x[1]+'</b><span>'+x[2]+'</span></div>').join('')}
 document.getElementById('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;setMode(b.dataset.m)};
-function setMode(m){document.body.classList.toggle('fuel',m==='fuel');[...document.querySelectorAll('#mode button')].forEach(x=>x.classList.toggle('on',x.dataset.m===m));try{localStorage.setItem('demoMode',m)}catch(e){}window.scrollTo(0,0)}
-function renderAll(){renderPlan();renderWeek();renderSel();renderProgress();renderChk();renderFuel()}
+function setMode(m){document.body.classList.toggle('fuel',m==='fuel');document.body.classList.toggle('rec',m==='rec');[...document.querySelectorAll('#mode button')].forEach(x=>x.classList.toggle('on',x.dataset.m===m));try{localStorage.setItem('demoMode',m)}catch(e){}window.scrollTo(0,0)}
+function renderAll(){renderPlan();renderWeek();renderSel();renderProgress();renderChk();renderFuel();renderRec()}
 /* ---------- boot ---------- */
+function sampleChk(){const o={},Z=['green','green','yellow','green','red','yellow','green'];for(let i=1;i<=6;i++){const d=mid(new Date(mid(now).getTime()-i*DAY+3600e3));if(d<PSTART)continue;const k=dkey(d);o[k]={date:k,zone:Z[i]}}return o}
 function sampleRuns(){const o={};let z=7;const rnd=()=>((z=z*9301+49297)%233280)/233280;for(let d=new Date(PSTART);d<mid(now);d=new Date(d.getTime()+DAY)){const ss=session(d);if(!ss||ss.run===false)continue;const k=dkey(d);const r=rnd();o[k]={date:k,week:wOf(d)+1,status:r<.88?'done':(r<.96?'partial':'skipped'),planned:ss.text,plannedKm:estKm(d),km:estKm(d),calf:false,ham:false,at:d.toISOString()};const q=/×|pace|5K|Tempo|test|last/i.test(ss.text),pg=(d-PSTART)/(86400000*120),sec=Math.round(q&&isKey(ss.text)&&tgt(ss.text)?tgt(ss.text)-3-pg*4+(rnd()-.5)*4:326-pg*8+(rnd()-.5)*6);if(o[k].status!=='skipped')o[k].pace=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}return o}
-RUNS=Object.assign(sampleRuns(),lsGet());CHK=ckGet();renderAll();try{if(localStorage.getItem('demoMode')==='fuel')setMode('fuel')}catch(e){}setSync('Connecting…');
+RUNS=Object.assign(sampleRuns(),lsGet());CHK=Object.assign(sampleChk(),ckGet());renderAll();try{if(localStorage.getItem('demoMode')==='fuel')setMode('fuel')}catch(e){}setSync('Connecting…');
 (async()=>{let done=false;const t=setTimeout(()=>{if(!done){done=true;setSync('Saved on this phone. Tap "Send this week to your coach" below so they see it.')}},10000);
  try{throw 0;db=await claude.use('db');}catch(e){db=null}
  if(!db){if(!done){done=true;clearTimeout(t);setSync('Saved on this phone. Tap "Send this week to your coach" below so they see it.')}return}

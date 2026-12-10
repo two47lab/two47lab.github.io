@@ -12,6 +12,8 @@ nav .links a{color:var(--mu);font-size:14px;text-decoration:none;margin-left:14p
 h1{font:600 clamp(32px,9vw,46px)/1.05 Unb,sans-serif;letter-spacing:-.035em;margin:30px 0 0;text-wrap:balance}h1 em,h2 em{font-style:normal;color:var(--bl)}
 h2{font:600 23px/1.15 Unb,sans-serif;letter-spacing:-.03em;margin:0 0 14px}
 h3{font:600 17px/1.2 Unb,sans-serif;letter-spacing:-.02em;margin:0}
+.tri{margin:26px 0 -18px;font:600 12px/1 SG,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}.tri span{color:var(--bl)}.tri span+span{color:#b9c8ff}.tri span:last-child{color:var(--vi)}
+.rc3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}.rc3 div{border:1px solid var(--ln);border-radius:12px;padding:8px;text-align:center;font-size:13px;background:#020a0f}.rc3 b{display:block;font-size:14px}
 .lead{color:var(--mu);margin:12px 0 20px;font-size:16px}
 .cta,.go{display:block;text-align:center;padding:15px;border-radius:14px;background:var(--bl);color:#04121f;font-weight:700;font-size:16px;text-decoration:none;border:0;width:100%;font-family:inherit;cursor:pointer}
 .cta2,.go.alt{display:block;text-align:center;padding:14px;border-radius:14px;border:1px solid rgba(159,216,255,.35);background:transparent;color:#dcefff;font-size:15px;text-decoration:none;margin-top:10px;font-weight:500}
