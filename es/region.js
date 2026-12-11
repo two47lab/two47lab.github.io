@@ -1,0 +1,7 @@
+/* Regional prices (Jorge approved Dec 11): plan / Coach */
+(function(){var P={us:['$39','$99','USD','EE.UU.'],eu:['29 €','79 €','EUR','España y Europa'],la:['$25','$59','USD','Latinoamérica']};
+function set(r){if(!P[r])r='us';document.querySelectorAll('.p39').forEach(function(e){e.textContent=P[r][0]});document.querySelectorAll('.p99').forEach(function(e){e.textContent=P[r][1]});document.querySelectorAll('.cur').forEach(function(e){e.textContent=P[r][2]});document.querySelectorAll('.rg button').forEach(function(b){b.classList.toggle('on',b.dataset.r==r)});document.querySelectorAll('input[name="Region"]').forEach(function(e){e.value=P[r][3]+' ('+P[r][0]+' plan / '+P[r][1]+' Coach)'});try{localStorage.setItem('two47-region',r)}catch(_){}}
+var r;try{r=localStorage.getItem('two47-region')}catch(_){}
+if(!r){var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}r=(/^Europe\//.test(z)||z=='Atlantic/Canary')?'eu':(/^America\//.test(z)&&!/New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Indiana|Kentucky|Boise|Puerto_Rico|Menominee|North_Dakota|Juneau|Sitka|Nome|Adak|Metlakatla|Yakutat/.test(z))?'la':'us'}
+document.querySelectorAll('.rg').forEach(function(g){g.innerHTML='<span>¿Dónde corres?</span><button type="button" data-r="us">EE.UU.</button><button type="button" data-r="eu">España y Europa</button><button type="button" data-r="la">Latinoamérica</button>'});
+document.querySelectorAll('.rg button').forEach(function(b){b.onclick=function(){set(b.dataset.r)}});set(r)})();
