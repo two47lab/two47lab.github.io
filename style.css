@@ -66,3 +66,5 @@ label.ck{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14
 
 .lang,.lg{font:600 12px/1 "Space Grotesk",sans-serif;letter-spacing:.1em;color:#9fd8ff!important;border:1px solid rgba(159,216,255,.4);border-radius:20px;padding:6px 10px;text-decoration:none}
 .lang{position:absolute;top:18px;right:18px;z-index:9;background:rgba(4,7,12,.6)}
+
+.coach{border-color:rgba(164,147,255,.55)!important;background:linear-gradient(180deg,rgba(164,147,255,.10),rgba(164,147,255,.02))!important;position:relative}.pn.coach .bdg{position:static;display:inline-block}.coach .bdg{background:#a493ff;color:#0b0820}
