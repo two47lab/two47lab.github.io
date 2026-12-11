@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apply for Coach · 2:47 Lab</title><meta name="claude:search" content="Intake form for a personalized race plan: race, date, goal time, recent result, weekly training and injuries. On submit it prepares the answers to copy and send by direct message.">
+<link rel="icon" href="apple-touch-icon.png"><link rel="stylesheet" href="style.css"></head><body><div class="w">
+<a class="top" href="index.html"><svg class="logo" viewBox="0 0 132 30" role="img" aria-label="2:47 Lab"><text x="0" y="24" font-family="Unb,sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">2</text><rect x="19" y="8" width="3.2" height="5" rx="1.6" fill="#9fd8ff"/><rect x="19" y="17" width="3.2" height="5" rx="1.6" fill="#9fd8ff"/><text x="25" y="24" font-family="Unb,sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">47</text><line x1="66" y1="5" x2="66" y2="25" stroke="#9fd8ff" stroke-opacity=".5"/><text x="73" y="21" font-family="SG,sans-serif" font-weight="500" font-size="13" fill="#9fd8ff" letter-spacing="3.5">LAB</text></svg></a>
+<h1>Apply for <em>Coach</em></h1>
+<p class="lead" id="ld">$99 a month. Your personal plan, a weekly check-in with a 2:47 marathoner (1:16 half) who adjusts it every week, a 20-minute video call each month and a race-week call. Apply in 3 minutes and we reply within a day.</p>
+<form id="f" class="pn" onsubmit="return go(event)">
+<h2>You</h2>
+<label>First name</label><input name="Name" required>
+<label>Instagram handle or email (where we send your plan)</label><input name="Contact" required>
+<h2 style="margin-top:20px">The race</h2>
+<label>Race name</label><input name="Race" placeholder="e.g. Miami Half" required>
+<div class="row"><div><label>Race date</label><input name="Date" type="date" required></div>
+<div><label>Distance</label><select name="Distance"><option>10K</option><option selected>Half marathon</option><option>Marathon</option><option>Other</option></select></div></div>
+<label>Goal time</label><input name="Goal" placeholder="e.g. 1:39:59" required>
+<h2 style="margin-top:20px">Where you are now</h2>
+<label>Most recent race or time trial (distance, time, when)</label><input name="Recent" placeholder="e.g. 10K in 47:10, October">
+<div class="row"><div><label>Km per week now</label><input name="Weekly km" inputmode="numeric"></div>
+<div><label>Longest run, last month (km)</label><input name="Longest run km" inputmode="numeric"></div></div>
+<label>Days you can run (and your long-run day)</label><input name="Days" placeholder="e.g. Tue Thu Sat Sun, long run Sun">
+<label>Injuries or niggles, now or last 6 months</label><textarea name="Injuries" placeholder="None, or where and how bad"></textarea>
+<div class="row"><div><label>Watch</label><select name="Watch"><option>Apple Watch</option><option>Garmin</option><option>Coros</option><option>Other</option><option>None</option></select></div>
+<div><label>Units</label><select name="Units"><option>km</option><option>miles</option></select></div></div>
+<h2 style="margin-top:20px">Coaching</h2>
+<label>What do you want from a coach?</label><textarea name="Coaching goal" placeholder="e.g. someone to keep me honest, help with pacing, get back after an injury"></textarea>
+<label>Interested in in-person runs in Miami ($40 a session, optional)?</label><select name="In-person Miami"><option>No, online only</option><option>Yes, I'm in Miami</option><option>Maybe later</option></select>
+<label>Best day for your weekly check-in</label><select name="Check-in day"><option>Sunday</option><option>Monday</option><option>Any day</option></select>
+<h2 style="margin-top:20px">How you found us</h2>
+<label>Who sent you?</label><select name="Source"><option value="">Choose one</option><option>A friend</option><option>Instagram</option><option>Run club or group run</option><option>Running store</option><option>Coach or pacer</option><option>Google or search</option><option>Other</option></select>
+<label>Partner code (optional)</label><input name="Partner code" id="pc" autocapitalize="characters" autocomplete="off" placeholder="e.g. BRICKELL">
+<label>Anything else (heat, treadmill, travel, strength work)</label><textarea name="Notes"></textarea>
+<label class="ck"><input type="checkbox" required> I'm healthy enough to train for this race, or have checked with my doctor, and I've read the <a href="terms.html">health notice and terms</a>.</label>
+<button class="go" type="submit">Send my application</button>
+</form>
+<div id="done" style="display:none">
+<div class="pn" id="sent" style="display:none;border-color:rgba(164,147,255,.5)"><h2>Got it ✓</h2><p class="mu" style="margin:0">Your answers reached us. We'll message you within a day. Sending them by DM too makes it even faster.</p></div>
+<div class="pn"><h2>Last step</h2><p class="mu" style="margin:0 0 12px">Copy your answers and send them to us by Instagram DM. We reply within a day. If there's a spot, we send Zelle or Venmo details privately. You only pay once we've said yes.</p>
+<button class="go" onclick="cp()">1 · Copy my answers</button>
+<a class="go alt" href="https://ig.me/m/two47lab">2 · Open DM to @two47lab</a>
+<p class="sm" id="cpn"></p></div>
+<div class="out" id="out"></div>
+</div>
+<p class="foot"><a href="index.html#plans">Plans</a> · <a href="terms.html">Terms &amp; refunds</a></p>
+</div>
+<script src="config.js?v=3"></script>
+<script>
+let txt='';
+function go(e){e.preventDefault();const d=new FormData(e.target);txt='2:47 Lab COACH application ($99/mo)\n';for(const[k,v]of d.entries()){if(v&&v!=='on')txt+=k+': '+v+'\n'}txt+='Health + terms: agreed\n';
+const beta=false;const F=window.TWO47_FORM_URL;if(F){const body={_subject:'COACH APPLICATION: '+(d.get('Name')||'')+' · '+(d.get('Race')||'')+(d.get('Partner code')?' · code '+d.get('Partner code'):''),source:'coach',summary:txt};for(const[k,v]of d.entries()){if(v!=='on')body[k]=v}fetch(F,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(r.ok)document.getElementById('sent').style.display='block'}).catch(()=>{})}
+const o=document.getElementById('out');o.textContent=txt;o.style.display='block';e.target.style.display='none';document.getElementById('done').style.display='block';try{localStorage.setItem('two47-intake',txt)}catch(_){}scrollTo(0,0);return false}
+function cp(){navigator.clipboard.writeText(txt).then(()=>{document.getElementById('cpn').textContent='Copied. Now open the DM and paste.'},()=>{document.getElementById('cpn').textContent='Copy failed: press and hold the text below to copy it.'})}
+
+try{var pc=document.getElementById('pc');if(window.TWO47_CODE&&pc&&!pc.value)pc.value=window.TWO47_CODE}catch(_){}
+</script>
+</body></html>
