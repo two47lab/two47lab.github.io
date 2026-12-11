@@ -68,3 +68,4 @@ label.ck{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14
 .lang{position:absolute;top:18px;right:18px;z-index:9;background:rgba(4,7,12,.6)}
 
 .coach{border-color:rgba(164,147,255,.55)!important;background:linear-gradient(180deg,rgba(164,147,255,.10),rgba(164,147,255,.02))!important;position:relative}.pn.coach .bdg{position:static;display:inline-block}.coach .bdg{background:#a493ff;color:#0b0820}
+.rg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.rg span{width:100%;color:#9fb6c9;font-size:14px}.rg button{flex:1;background:transparent;border:1px solid rgba(159,216,255,.35);color:#9fd8ff;border-radius:99px;padding:9px 4px;font:500 13px SG,sans-serif;min-width:0}.rg button.on{background:#9fd8ff;color:#04121f}.cur{font-style:normal}
