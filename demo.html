@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Live demo · 2:47 Lab plan dashboard</title><meta name="claude:search" content="Interactive demo of a running plan dashboard with sample data: today's session ring, weekly progress, one-tap logging and predicted finish.">
-<style>@font-face{font-family:Unbounded;src:url(fonts/unbounded.woff2) format("woff2");font-weight:200 900}@font-face{font-family:"Space Grotesk";src:url(fonts/spacegrotesk.woff2) format("woff2");font-weight:300 700}</style><link rel="icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="demo.webmanifest"><meta name="theme-color" content="#04070c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="2:47 Lab"><script src="pwa.js" defer></script>
+<style>@font-face{font-family:Unbounded;src:url(fonts/unbounded.woff2) format("woff2");font-weight:200 900}@font-face{font-family:"Space Grotesk";src:url(fonts/spacegrotesk.woff2) format("woff2");font-weight:300 700}</style><link rel="icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="demo.webmanifest"><meta name="theme-color" content="#04070c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="2:47 Lab"><script src="pwa.js" defer></script><script src="units.js"></script>
 <style>
 :root{--bg:#04070c;--pn:rgba(10,22,30,.72);--ln:rgba(159,216,255,.18);--cy:#9fd8ff;--cy2:#cfeaff;--li:#a493ff;--am:#ffb547;--pk:#ff4fa3;--tx:#eaf4ff;--mu:#9fb6c9;--gl:0 0 18px rgba(159,216,255,.35)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -189,7 +189,7 @@ body{font-family:"Space Grotesk",-apple-system,system-ui,sans-serif}h1,.cc b,.ch
 <symbol id="i-sleep" viewBox="0 0 24 24"><path d="M3 18h18M5 18v-5h14v5M7 13v-2h4v2" fill="none" stroke="#7fb6ff" stroke-width="1.8"/><path d="M15 3h4l-4 4h4" fill="none" stroke="#7fb6ff" stroke-width="1.5"/></symbol>
 <symbol id="i-shoe" viewBox="0 0 24 24"><path d="M3 17h18v-2c0-1-1-2-3-2l-5-1-3-4-3 1-1 3-3 1z M3 17v2h18v-2" fill="none" stroke="#cfeaff" stroke-width="1.7" stroke-linejoin="round"/></symbol>
 </defs></svg>
-<div class="top mono"><span>2:47 | LAB · DEMO</span><span class="live"><i></i><span id="wkTag">WEEK –/17</span></span></div>
+<div class="top mono"><span>2:47 | LAB · DEMO</span><span class="live"><span data-units></span><i></i><span id="wkTag">WEEK –/17</span></span></div>
 <div class="mode" id="mode"><button type="button" data-m="run" class="on">⚡ AI Run</button><button type="button" data-m="fuel">🍽 AI Fuel</button><button type="button" data-m="rec">🔋 AI Recharge</button></div>
 <h1>Your Half Marathon<br><span>Sub-1:45</span></h1>
 <p class="sub">Your plan from Thu Dec 10 to race day, Sun Apr 4. Log each run and watch your progress build.</p>
@@ -433,14 +433,14 @@ function step(n){const d=new Date(sel.getTime()+n*DAY+3600e3);const m=mid(d);con
 $('dPrev').onclick=()=>step(-1);$('dNext').onclick=()=>step(1);
 $('fFeel').onclick=e=>{const b=e.target.closest('button');if(!b)return;feel=+b.dataset.v;[...$('fFeel').children].forEach(x=>x.classList.toggle('on',x===b))};
 function build(status,km,pace){const s=session(sel),r={date:dkey(sel),week:wOf(sel)+1,status,planned:s?s.text:'Rest',plannedKm:estKm(sel),calf:$('fCalf').checked,ham:$('fHam').checked,at:new Date().toISOString()};
- const fk=parseFloat($('fKm').value),ft=t2s($('fTime').value),hr=parseInt($('fHr').value,10),note=$('fNote').value.trim();
+ const fk=T47U.toKm(parseFloat($('fKm').value)),ft=t2s($('fTime').value),hr=parseInt($('fHr').value,10),note=$('fNote').value.trim();
  if(km!=null)r.km=km;else if(!isNaN(fk))r.km=fk;else if(status==='done'&&r.plannedKm)r.km=r.plannedKm;else if(status==='skipped')r.km=0;
  if(pace)r.pace=pace;else if(ft&&r.km)r.pace=s2p(ft/r.km);
  if(ft)r.time=$('fTime').value.trim();if(!isNaN(hr))r.hr=hr;if(feel)r.feel=feel;if(note)r.note=note.slice(0,140);const wp=parseInt($('fRec').value,10),ck=CHK[r.date];if(!isNaN(wp)&&wp>=0&&wp<=100)r.rec=wp;else if(ck&&ck.pct!=null)r.rec=ck.pct;if(ck)r.zone=ck.zone;else if(r.rec!=null)r.zone=zoneOf(r.rec);return r}
 document.querySelectorAll('.q').forEach(b=>b.onclick=()=>{const s=b.dataset.s;
  if(s==='partial'){$('partBox').classList.remove('hide');$('pKm').focus();return}
  save(build(s));b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')});
-$('pSave').onclick=()=>{const k=parseFloat($('pKm').value),p=$('pPace').value.trim();const r=build('partial',isNaN(k)?null:k,p2s(p)?p:null);save(r);$('pSave').classList.add('flash')};
+$('pSave').onclick=()=>{const k=T47U.toKm(parseFloat($('pKm').value)),p=T47U.paceToKm($('pPace').value.trim());const r=build('partial',isNaN(k)?null:k,p2s(p)?p:null);save(r);$('pSave').classList.add('flash')};
 function clearForm(){['fKm','fTime','fHr','fNote','pKm','pPace','fRec'].forEach(i=>$(i).value='');$('fCalf').checked=false;$('fHam').checked=false;feel=null;[...$('fFeel').children].forEach(x=>x.classList.remove('on'))}
 function lsGet(){try{const o=JSON.parse(localStorage.getItem('demoRuns')||'{}');Object.keys(o).forEach(k=>{if(k<'2026-12-10')delete o[k]});return o}catch(e){return{}}}
 function lsSet(){try{localStorage.setItem('demoRuns',JSON.stringify(RUNS));return true}catch(e){return false}}
@@ -455,7 +455,7 @@ function renderProgress(){
  const act=Array(17).fill(0);list.forEach(r=>{if(r.week>=1&&r.week<=17&&r.km)act[r.week-1]+=r.km});
  // load chart
  const X=i=>12+i*(316/16),mx=70,Y=v=>136-v/mx*120;let g='';
- for(let v=20;v<=60;v+=20)g+='<line x1="0" x2="340" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#18223d" stroke-dasharray="2 4"/><text x="2" y="'+(Y(v)-2)+'" fill="#7f8fb5" font-size="8">'+v+'</text>';
+ for(let v=20;v<=60;v+=20)g+='<line x1="0" x2="340" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#18223d" stroke-dasharray="2 4"/><text x="2" y="'+(Y(v)-2)+'" fill="#7f8fb5" font-size="8">'+T47U.d(v)+'</text>';
  const pts=W.map((w,i)=>X(i)+','+Y(w[2])).join(' ');
  g+='<polygon points="'+X(0)+',136 '+pts+' '+X(16)+',136" fill="rgba(159,216,255,.12)"/><polyline points="'+pts+'" fill="none" stroke="#9fd8ff" stroke-width="1.5"/>';
  act.forEach((k,i)=>{if(k>0)g+='<rect x="'+(X(i)-5)+'" y="'+Y(Math.min(k,mx))+'" width="10" height="'+(136-Y(Math.min(k,mx)))+'" rx="2" fill="'+(i===cur?'#ff4fa3':'#a493ff')+'"/>'});
@@ -467,7 +467,7 @@ function renderProgress(){
  if(cur>=0&&cur<17){const a=new Date(start.getTime()+cur*7*DAY);for(let i=0;i<7;i++){const d=new Date(a.getTime()+i*DAY);if(d<=now){const s=session(d);if(s&&s.run)planTo+=estKm(d)||0}}}
  const kmDone=act.reduce((a,b)=>a+b,0),runs=list.filter(r=>r.status!=='skipped').length,hit=list.filter(r=>r.status==='done').length,calf=list.filter(r=>r.calf||r.ham).length;
  let due=0;for(let d=new Date('2026-12-10T00:00:00');d<=now&&d<=race;d=new Date(d.getTime()+DAY+3600e3)){d=mid(d);const s=session(d);if(s&&s.run)due++}
- $('stats').innerHTML='<div><b>'+Math.round(kmDone)+'<small style="font-size:11px;color:var(--mu)">/'+Math.round(planTo)+'</small></b><span>km vs plan</span></div><div><b>'+hit+'<small style="font-size:11px;color:var(--mu)">/'+due+'</small></b><span>sessions hit</span></div><div><b class="'+(calf?'warn':'')+'">'+calf+'</b><span>calf/ham flags</span></div>';
+ $('stats').innerHTML='<div><b>'+T47U.d(kmDone)+'<small style="font-size:11px;color:var(--mu)">/'+T47U.d(planTo)+'</small></b><span>km vs plan</span></div><div><b>'+hit+'<small style="font-size:11px;color:var(--mu)">/'+due+'</small></b><span>sessions hit</span></div><div><b class="'+(calf?'warn':'')+'">'+calf+'</b><span>calf/ham flags</span></div>';
 
  // calf alert: 2 flags in last 7 days
  const wkF=k=>list.filter(r=>r[k]&&(now-new Date(r.date+'T12:00:00'))<7*DAY).length,rc=wkF('calf'),rh=wkF('ham');
@@ -536,7 +536,7 @@ function renderTop(list,act,pred){
  $('ccIc').innerHTML=ic(kind(today.text));$('ccName').textContent=nm.length>22?nm.slice(0,20)+'…':nm;
  $('ringTxt').textContent=done+' of '+planned+' sessions this week'+(done&&done===planned?' 🔥':'');
  // dials
- const wk=act[wi]||0;$('cKm').textContent=Math.round(wk)+'/'+W[wi][2];dset('cKm',wk/W[wi][2]);
+ const wk=act[wi]||0;$('cKm').textContent=T47U.d(wk)+'/'+T47U.d(W[wi][2]);dset('cKm',wk/W[wi][2]);
  const runDays=[];for(let d=new Date('2026-12-10T12:00:00');mid(d)<=mid(now);d=new Date(d.getTime()+DAY)){const x=session(d);if(x&&x.run&&!x.opt)runDays.push(dkey(d))}
  let st=0;for(let k=runDays.length-1;k>=0;k--){const r=RUNS[runDays[k]];if(r&&r.status!=='skipped')st++;else if(runDays[k]===tk&&!r)continue;else break}
  $('cStreak').textContent=st;dset('cStreak',st/10);
