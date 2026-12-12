@@ -17,9 +17,10 @@
     return t
       .replace(/(\d{1,2}):(\d\d)(?:\s?[–-]\s?(\d{1,2}):(\d\d))?\s?\/\s?km\b/g,function(_,a,b,c,d){return pr(a,b,c,d)+'/mi';})
       .replace(/(\d+)(?:\s?[–-]\s?(\d+))?\s?s\/km\b/g,function(_,a,b){return Math.round(a*K)+(b?'–'+Math.round(b*K):'')+' s/mi';})
-      .replace(/\b(at|@|then|them to) (\d):(\d\d)(?:\s?[–-]\s?(\d):(\d\d))?(?![\d:\/]|\s?\/|\s?[AaPp]\.?[Mm]\b)/g,function(_,w,a,b,c,d){return w+' '+pr(a,b,c,d)+'/mi';})
+      .replace(/\b(at|@|then|them to) (\d):(\d\d)(?:\s?[–-]\s?(\d):(\d\d))?(?![\d:\/–-]|\s?\/|\s?[AaPp]\.?[Mm]\b)/g,function(_,w,a,b,c,d){return w+' '+pr(a,b,c,d)+'/mi';})
       .replace(/^(\s*)(\d):(\d\d)[–-](\d):(\d\d)(\s*)$/,function(_,s1,a,b,c,d,s2){return s1+pr(a,b,c,d)+'/mi'+s2;})
       .replace(/\b(\d):(\d\d) race pace/g,function(_,a,b){return pc(a,b)+'/mi race pace';})
+      .replace(/(\d+) seconds per km\b/g,function(_,a){return Math.round(a*K)+' seconds per mi';})
       .replace(/\blast (\d+)(?= at)/g,function(_,a){return 'last '+f1(a/K)+' mi';})
       .replace(/(\d+(?:\.\d+)?)\s?[–-]\s?(\d+(?:\.\d+)?)\s?km\b/g,function(_,a,b){return Math.round(a/K/10)*10+'–'+Math.round(b/K/10)*10+' mi';})
       .replace(/(\d+(?:\.\d+)?)\s?km\b/g,function(_,a){return f1(a/K)+' mi';})
