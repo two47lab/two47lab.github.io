@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Live demo · 2:47 Lab plan app</title><meta name="claude:search" content="Interactive demo of the 2:47 Lab running plan app with sample data: Run, Fuel, AI Recharge and Progress tabs, one-tap logging, a spoken pre-run brief and run debrief, predicted finish.">
-<style>@font-face{font-family:Unbounded;src:url(/fonts/unbounded.woff2) format("woff2");font-weight:200 900}@font-face{font-family:"Space Grotesk";src:url(/fonts/spacegrotesk.woff2) format("woff2");font-weight:300 700}</style><link rel="icon" href="/apple-touch-icon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/demo.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="2:47 Lab"><script src="/pwa.js" defer></script><script src="/units.js"></script><script src="/config.js?v=3"></script>
+<style>@font-face{font-family:Unbounded;src:url(/fonts/unbounded.woff2) format("woff2");font-weight:200 900}@font-face{font-family:"Space Grotesk";src:url(/fonts/spacegrotesk.woff2) format("woff2");font-weight:300 700}</style><link rel="icon" href="/apple-touch-icon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/demo.webmanifest"><meta name="theme-color" content="#06070b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="2:47 Lab"><script src="/pwa.js" defer></script><script src="/units.js"></script><script src="/config.js?v=3"></script>
 <style>
 :root{--bg:#04070c;--pn:rgba(10,22,30,.72);--ln:rgba(159,216,255,.18);--cy:#9fd8ff;--cy2:#cfeaff;--li:#a493ff;--am:#6a98bd;--pk:#c9c0ff;--tx:#eaf4ff;--mu:#9fb6c9;--gl:0 0 18px rgba(159,216,255,.35)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -222,7 +222,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 .hsh .bdy{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 14px 24px;flex:1}
 .hsh .bdy>.pn{background:none;border:0;padding:0;margin:0;backdrop-filter:none}.hsh .bdy>.pn>h2:first-of-type,.hsh .bdy>.pn>.crn{display:none}
 body.hlock{overflow:hidden}
-</style><link rel="stylesheet" href="/plan-app.css?v=1"></head><body><div class="w">
+</style><link rel="stylesheet" href="/plan-app.css?v=2"></head><body><div class="w">
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-easy" viewBox="0 0 24 24"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z M5 19l8-8" fill="none" stroke="#9fd8ff" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="none" stroke="#a493ff" stroke-width="1.8" stroke-linejoin="round"/></symbol>
@@ -640,7 +640,7 @@ function renderTop(list,act,pred){
 /* ---------- morning feel check-in ---------- */
 let CHK={};
 const zoneOf=p=>p>=67?'green':p>=34?'yellow':'red';
-const ZC={green:'#a493ff',yellow:'#6a98bd',red:'#3d5a73'};/* feel ramp: Good = brand violet (most intense), OK = mid blue, Tired = faint blue */
+const ZC={green:'#a493ff',yellow:'#6e96ff',red:'#96aad7'};/* feel ramp: Good = brand violet (most intense), OK = mid blue, Tired = faint blue */
 function ckGet(){try{return JSON.parse(localStorage.getItem('kbChk')||'{}')}catch(e){return{}}}
 function ckSet(){if(PREVIEW)return;try{localStorage.setItem('kbChk',JSON.stringify(CHK))}catch(e){}}
 function nextEasy(d){const wi=wOf(d);for(let i=1;i<=4;i++){const x=new Date(d.getTime()+i*DAY);if(wOf(x)!==wi)break;const s=session(x);if(s&&s.run&&!isKey(s.text))return DN[(x.getDay()+6)%7]}return null}
@@ -901,5 +901,6 @@ $('hF').onclick=e=>{const b=e.target.closest('button');if(!b)return;HF=b.dataset
 $('hist').onclick=e=>{const r=e.target.closest('.hr');if(!r)return;HOPEN[r.dataset.k]=!HOPEN[r.dataset.k];r.classList.toggle('open')};
 const _rA=renderAll;renderAll=function(){_rA();renderHist();renderNext()};renderHist();renderNext();
 </script>
-<script src="/plan-app.js?v=1"></script>
+
+<script src="/plan-app.js?v=2"></script>
 </body></html>
