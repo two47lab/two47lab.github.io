@@ -14,7 +14,7 @@ var phl=[].map.call(document.querySelectorAll('.phl span'),function(s){return s.
 /* ---------- skeleton ---------- */
 var TABS=[['run','Run'],['fuel','Fuel'],['rec','Recharge'],['prog','Progress']],P={};
 TABS.forEach(function(t){var s=H('section','a2tab');s.id='a2-'+t[0];P[t[0]]=s;W0.appendChild(s)});
-function hdr(tab,glowY,glowA){return'<div class="a2glow" style="background:radial-gradient(circle at 50% '+glowY+'px,rgba('+glowA+') 0,rgba(6,7,11,0) '+(glowY>250?230:250)+'px)"></div><div class="a2hd"><b>2:47 LAB</b><span class="a2wk"></span></div>'}
+function hdr(tab,glowY,glowA){return'<div class="a2glow" style="background:radial-gradient(circle at 50% '+glowY+'px,rgba('+glowA+') 0,rgba(6,7,11,0) '+(glowY>250?230:250)+'px)"></div><div class="a2hd"><div class="a2hl"><b>2:47 LAB</b><span data-units></span></div><span class="a2wk"></span></div>'}
 P.run.innerHTML=hdr('run',320,'40,32,80,.85')+'<p class="a2d a2date"></p><h1 class="a2t">'+E(raceTxt)+'</h1><p class="a2t v">'+E(goalTxt)+'</p>'+
  '<svg class="a2ring" id="a2Ring" viewBox="-119 -119 238 238"></svg><p class="a2q">How do you feel today?</p><div class="a2feel" id="a2Feel">'+
  [['green','Good',VI],['yellow','OK',BL],['red','Tired',FB]].map(function(x){return'<button type="button" data-z="'+x[0]+'" style="--c:'+x[2]+'">'+x[1]+'</button>'}).join('')+'</div>'+

@@ -2,8 +2,8 @@
    Pages: network first (live updates show at once when online), cached copy when offline.
    Fonts, icons, scripts: served from cache, refreshed in the background.
    Bump V when this file changes; old caches are deleted on activate. */
-var V='two47-v6';
-var CORE=['/demo.html','/pwa.js','/units.js','/plan-app.css?v=3','/plan-app.js?v=3','/share.js?v=1','/fonts/inter.woff2','/apple-touch-icon.png','/icons/icon-192.png','/icons/icon-512.png'];
+var V='two47-v7';
+var CORE=['/demo.html','/pwa.js','/units.js','/plan-app.css?v=4','/plan-app.js?v=4','/share.js?v=1','/fonts/inter.woff2','/apple-touch-icon.png','/icons/icon-192.png','/icons/icon-512.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(V).then(function(c){return Promise.all(CORE.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}));
 });
