@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find your plan in 60 seconds · 2:47 Lab</title><meta name="claude:search" content="Five-question quiz that recommends a running plan: free race planner, a 39 dollar personal plan, or monthly coaching. Dark blue and violet design.">
+<meta name="description" content="Five quick taps and we'll match you with the right plan: free race planner, a $39 personal plan or a coach.">
+<link rel="icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="style.css"></head><body><div class="w">
+<a class="top" href="index.html"><svg class="logo" viewBox="0 0 132 30" role="img" aria-label="2:47 Lab"><text x="0" y="24" font-family="Unb,sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">2</text><rect x="19" y="8" width="3.2" height="5" rx="1.6" fill="#9fd8ff"/><rect x="19" y="17" width="3.2" height="5" rx="1.6" fill="#9fd8ff"/><text x="25" y="24" font-family="Unb,sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">47</text><line x1="66" y1="5" x2="66" y2="25" stroke="#9fd8ff" stroke-opacity=".5"/><text x="73" y="21" font-family="SG,sans-serif" font-weight="500" font-size="13" fill="#9fd8ff" letter-spacing="3.5">LAB</text></svg></a>
+<div id="qa">
+<div class="qbar"><i id="bar"></i></div><p class="qstep" id="step"></p>
+<h1 id="q" style="font-size:clamp(26px,7.5vw,36px);margin-top:10px"></h1>
+<div class="qz" id="opts" style="margin-top:20px"></div>
+<button class="qback" type="button" id="back">‹ Back</button>
+<p class="sm" style="text-align:left">Takes about 60 seconds. <a href="intake.html" style="color:var(--mu2)">Skip to the intake</a></p>
+</div>
+<div id="res" style="display:none">
+<p class="tri" style="margin-bottom:0"><span>Your</span> · <span>plan</span> · <span>match</span></p>
+<h1 id="rt"></h1><p class="lead" id="rl"></p>
+<div class="pn" id="rp"></div>
+<a class="go" id="rgo" href="intake.html"></a><a class="go alt" id="ralt" href="planner.html"></a>
+<button class="qback" type="button" id="again">Start the quiz again</button>
+</div>
+<p class="foot"><a href="index.html">Home</a> · <a href="plan.html">Race plans</a> · <a href="terms.html">Terms &amp; refunds</a></p>
+</div>
+<script src="config.js?v=3"></script>
+<script>
+(function(){
+var Q=[
+ {k:'race',q:'What are you training for?',o:[['5K'],['10K'],['Half marathon'],['Marathon'],['Not sure yet','Just want to run better']]},
+ {k:'exp',q:'How long have you been running?',o:[['Just starting','Under 6 months'],['A while','6 months to 2 years'],['Years','2+ years, raced before']]},
+ {k:'when',q:'When is your race?',o:[['In the next 8 weeks'],['2 to 5 months away'],['More than 5 months away'],['No race picked yet']]},
+ {k:'days',q:'How many days a week can you run?',o:[['2 or 3'],['4'],['5 or more']]},
+ {k:'help',q:'How much help do you want?',o:[['Just the numbers','Paces, splits and fueling, I’ll do the rest'],['A plan built for me','Every week to race day, on my phone'],['A coach in my corner','Someone checking in and adjusting every week']]}
+],A={},i=0;
+try{var d0=new URLSearchParams(location.search).get('d');if(d0){Q[0].o.forEach(function(o){if(o[0].toLowerCase()===d0.toLowerCase())A.race=o[0]});if(A.race)i=1}}catch(e){}
+function $(x){return document.getElementById(x)}
+function ask(){var q=Q[i];$('bar').style.width=(i/Q.length*100)+'%';$('step').textContent='QUESTION '+(i+1)+' OF '+Q.length;$('q').textContent=q.q;
+ $('opts').innerHTML=q.o.map(function(o,j){return'<button type="button" data-j="'+j+'">'+o[0]+(o[1]?'<small>'+o[1]+'</small>':'')+'</button>'}).join('');$('back').style.visibility=i?'visible':'hidden'}
+$('opts').onclick=function(e){var b=e.target.closest('button');if(!b)return;A[Q[i].k]=Q[i].o[+b.dataset.j][0];i++;if(i<Q.length)ask();else result()};
+$('back').onclick=function(){if(i>0){i--;ask()}};
+$('again').onclick=function(){A={};i=0;$('res').style.display='none';$('qa').style.display='block';ask();scrollTo(0,0)};
+function result(){$('bar').style.width='100%';
+ var r=A.race==='Not sure yet'?'your next race':A.race,dist=r==='your next race'?'':r.replace('Half marathon','half marathon').replace(/^Marathon$/,'marathon'),soon=A.when==='In the next 8 weeks',coach=A.help==='A coach in my corner',diy=A.help==='Just the numbers',
+  wk=A.days==='2 or 3'?'3 runs a week':A.days==='4'?'4 runs a week':'5 runs a week',lvl=A.exp==='Just starting'?'starting from where you are today':A.exp==='A while'?'built on the base you have':'with the sessions that move a PR';
+ var notes='Quiz: '+[A.race,A.exp,A.when,A.days+' days',A.help].join(' · '),
+  dsel=/^(10K|Half marathon|Marathon)$/.test(A.race)?A.race:'Other',q='?dist='+encodeURIComponent(dsel)+'&days='+encodeURIComponent(A.days)+'&quiz='+encodeURIComponent(notes),
+  t,l,p,go,goT,alt,altT;
+ if(coach){t='Coach, <em>$99 a month</em>';l='You want someone in your corner. Coach is your personal plan plus a weekly check-in with a 2:47 marathoner who adjusts it every week.';
+  p=['Your '+(dist||'race')+' plan, '+wk+', '+lvl,'A weekly check-in by Instagram DM, plan adjusted by hand','A 20-minute video call every month and a race-week call','Train, Fuel and AI Recharge in the app'];go='coach.html'+q;goT='Apply for a Coach spot';alt='plan.html';altT='Or the $39 plan on your own'}
+ else if(diy||soon){t=soon&&!diy?'Start with the <em>free planner</em>':'The <em>free race planner</em>';
+  l=soon?'Your race is close, so the most useful thing now is race paces, fueling and a pacing card. The $39 plan works best with 8 or more weeks to go, so keep it for your next race.':'You want the numbers. The free planner gives you race splits, training paces, a gel plan and a taper for your date.';
+  p=['Race splits and training paces','Gel and fueling plan','Taper for your race date','A race-day pacing card for your phone'];go='planner.html';goT='Open the free planner';alt='plan.html';altT='See the $39 personal plan'}
+ else{t='Personal race plan, <em>$39</em>';l='A plan built for '+(dist?'your '+dist:'your next race')+', '+wk+', '+lvl+'. One payment, no subscription.';
+  p=['Week by week to race day, on your phone','One tap to log, and today’s run adjusts to how you feel','What to eat before, during and after each session','Workouts ready for your watch, full refund for 7 days'];go='intake.html'+q;goT='Reserve your plan';alt='coach.html'+q;altT='Want a coach? See Coach, $99/mo'}
+ if(A.race==='Not sure yet'&&!coach)l+=' Not sure which race? Tell us in the intake and we’ll suggest one.';
+ $('rt').innerHTML=t;$('rl').textContent=l;$('rp').innerHTML='<h2>What you get</h2><ul class="ck" style="margin:0">'+p.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>';
+ $('rgo').href=go;$('rgo').textContent=goT;$('ralt').href=alt;$('ralt').textContent=altT;$('qa').style.display='none';$('res').style.display='block';scrollTo(0,0);
+ try{localStorage.setItem('two47-quiz',notes)}catch(e){}}
+ask()})();
+</script>
+</body></html>

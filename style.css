@@ -69,3 +69,14 @@ label.ck{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14
 
 .coach{border-color:rgba(164,147,255,.55)!important;background:linear-gradient(180deg,rgba(164,147,255,.10),rgba(164,147,255,.02))!important;position:relative}.pn.coach .bdg{position:static;display:inline-block}.coach .bdg{background:#a493ff;color:#0b0820}
 .rg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.rg span{width:100%;color:#9fb6c9;font-size:14px}.rg button{flex:1;background:transparent;border:1px solid rgba(159,216,255,.35);color:#9fd8ff;border-radius:99px;padding:9px 4px;font:500 13px SG,sans-serif;min-width:0}.rg button.on{background:#9fd8ff;color:#04121f}.cur{font-style:normal}
+
+/* Dec 13: quiz, challenge, Sunday email */
+.sg{display:flex;gap:8px;margin-top:10px}.sg input{flex:1}.sg button{width:auto;flex:none;padding:11px 16px;border-radius:12px;background:var(--vi);color:#0b0820;font:700 15px SG,sans-serif;border:0;cursor:pointer}.sg button:disabled{opacity:.5}
+.sgm{font-size:12.5px;color:var(--mu2);margin:8px 0 0}.sgok{color:var(--tx);margin:6px 0 0}
+.qz{display:grid;gap:9px;margin-top:6px}.qz button{display:block;width:100%;text-align:left;padding:15px 16px;border-radius:14px;border:1px solid var(--ln);background:var(--pn);color:var(--tx);font:500 16px SG,sans-serif;cursor:pointer}.qz button small{display:block;color:var(--mu2);font-size:13px;margin-top:2px}
+.qz button:active,.qz button:focus-visible{border-color:var(--vi);outline:0}
+.qbar{height:4px;border-radius:2px;background:rgba(159,216,255,.12);margin:26px 0 0;overflow:hidden}.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bl),var(--vi));transition:width .3s}
+.qstep{font-size:12px;letter-spacing:.06em;color:var(--mu2);margin:12px 0 0}
+.qback{background:none;border:0;color:var(--mu);font:14px SG,sans-serif;padding:12px 0;cursor:pointer}
+.crg{display:block;width:220px;height:220px;margin:24px auto 0}
+.cdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.cdays span{aspect-ratio:1;border-radius:8px;background:rgba(255,255,255,.04);display:grid;place-items:center;font-size:11px;color:var(--mu2)}.cdays span.on{background:var(--vi);color:#0b0820;font-weight:700}.cdays span.t{outline:1px solid var(--bl)}

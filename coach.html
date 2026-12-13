@@ -51,6 +51,8 @@ const beta=false;const F=window.TWO47_FORM_URL;if(F){const body={_subject:'COACH
 const o=document.getElementById('out');o.textContent=txt;o.style.display='block';e.target.style.display='none';document.getElementById('done').style.display='block';try{localStorage.setItem('two47-intake',txt)}catch(_){}scrollTo(0,0);return false}
 function cp(){navigator.clipboard.writeText(txt).then(()=>{document.getElementById('cpn').textContent='Copied. Now open the DM and paste.'},()=>{document.getElementById('cpn').textContent='Copy failed: press and hold the text below to copy it.'})}
 
+/* quiz answers (quiz.html) prefill distance and days, and travel with the intake in a hidden field */
+try{var qp=new URLSearchParams(location.search),fm=document.getElementById('f'),qd=qp.get('dist'),qy=qp.get('days'),qz=qp.get('quiz');if(fm){if(qd&&fm.Distance)fm.Distance.value=qd;if(qy&&fm.Days&&!fm.Days.value)fm.Days.value=qy+' days a week';if(qz){var hq=document.createElement('input');hq.type='hidden';hq.name='Quiz';hq.value=qz.slice(0,300);fm.appendChild(hq)}}}catch(_){}
 try{var pc=document.getElementById('pc');if(window.TWO47_CODE&&pc&&!pc.value)pc.value=window.TWO47_CODE}catch(_){}
 </script>
 </body></html>
