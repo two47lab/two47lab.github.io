@@ -155,3 +155,8 @@ body.app2 .qbar,body.app2 .nav{display:none!important}
 .a2c p.a2cn{margin-top:8px;color:var(--mu)}.a2cn b{color:var(--vi);font-weight:600}
 .a2cl{display:block;margin-top:10px;font-size:11.33px;color:var(--bl);text-decoration:none}
 .a2share .hcard{margin-top:10px}
+/* KM | MI switch in the header (Jorge, Dec 13) */
+.a2hl{display:flex;align-items:center;gap:10px}
+body.app2 .t47u{margin:0;border:1px solid var(--ln);border-radius:999px}
+body.app2 .t47u button{font-size:9.33px;letter-spacing:.04em;padding:2px 7px;color:var(--mu)}
+body.app2 .t47u button.on{background:rgba(164,147,255,.18);color:var(--vi);font-weight:600}
