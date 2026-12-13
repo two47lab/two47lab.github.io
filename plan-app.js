@@ -43,6 +43,8 @@ mv($i('a2MoreRec'),'#rCards');
 mv($i('a2MoreProg'),'#hOpen');
 var fp=H('button','hcard','<b>Full plan</b><span>All '+NW+' weeks, day by day</span><i>›</i>');fp.type='button';fp.setAttribute('data-open','plan');$i('a2MoreProg').appendChild(fp);
 mv($i('a2MoreProg'),'#blk','.note','.small');
+/* ---------- share tiles + monthly challenge (Dec 13) ---------- */
+var shx=H('div','a2more a2share','<h4>Share and challenge</h4><div class="a2c" id="a2Ch"></div><button type="button" class="hcard" id="a2WkTile"><b id="a2WkTileB">Share your week</b><span id="a2WkTileS"></span><i>›</i></button>');P.prog.appendChild(shx);
 var sb=$i('sendBtn');if(!sb||getComputedStyle(sb).display==='none')$i('a2Send').style.display='none';
 /* ---------- tabs ---------- */
 var KEY='two47-tab';
@@ -137,7 +139,26 @@ function prog(){var list=Object.keys(RUNS).map(function(k){return RUNS[k]}).sort
  $i('a2Wk').innerHTML=[['Done',U(km)+' of '+U(W[wi][2])+' km'],['Key runs',keys.join('\u00a0\u00a0')||'–'],['Felt',top?'Mostly '+ZN[top]:'–'],['Next',nx||'Race day']].map(function(r){return'<div class="a2r"><i>'+r[0]+'</i><span>'+E(r[1])+'</span></div>'}).join('');
  if(sb)$i('a2Send').href=sb.getAttribute('href')}
 $i('a2Send').onclick=function(){if(sb&&typeof renderProgress==='function')try{renderProgress();this.href=sb.getAttribute('href')}catch(e){}};
-function a2(){[head,run,fuel,rec,prog].forEach(function(f){try{f()}catch(e){if(window.console)console.warn('plan-app',e)}})}
+/* share tiles: loads share.js on first use so plan pages need no new script tag */
+function tile(o){if(window.T47Tile)return T47Tile.share(o);var sc=document.createElement('script');sc.src='/share.js?v=1';sc.onload=function(){T47Tile.share(o)};document.head.appendChild(sc)}
+(function(){var sc=document.createElement('script');sc.src='/share.js?v=1';sc.async=true;document.head.appendChild(sc)})();
+var MON=['January','February','March','April','May','June','July','August','September','October','November','December'],CGOAL=12;
+function runsDone(fn){return Object.keys(RUNS).filter(function(k){var r=RUNS[k];return r&&(r.status==='done'||r.status==='partial')&&fn(r.date||k)})}
+function shareWk(){var wi=wkIdx(),days=wkDays(wi),plan=0,done=0;days.forEach(function(d){var s=session(d),L=RUNS[dkey(d)];if(s&&s.run){plan++;if(L&&(L.status==='done'||L.status==='partial'))done++}});
+ var full=plan>0&&done>=plan,w=full?wi:wi-1;if(mid(now)<PSTART||w<0)return null;
+ var dd=wkDays(w),n=0,pk=W[w][2];dd.forEach(function(d){var L=RUNS[dkey(d)];if(L&&(L.status==='done'||L.status==='partial'))n++});if(!n)return null;
+ return{w:w,km:kmOf(w),pk:pk,n:n}}
+function chal(){var y=now.getFullYear(),m=now.getMonth(),pre=('0'+(m+1)).slice(-2),key=y+'-'+pre,n=runsDone(function(d){return String(d).slice(0,7)===key}).length,mn=MON[m],ul=window.T47U?T47U.unit:'km';
+ var f=Math.min(1,n/CGOAL),el=$i('a2Ch');
+ el.innerHTML='<h3>'+mn+' challenge · '+CGOAL+' runs</h3><p>Any run counts, any pace. '+(n>=CGOAL?'Done! You ran '+n+' times in '+mn+'.':(CGOAL-n)+' to go this month.')+'</p>'+
+  '<div class="a2cb"><i style="width:'+(f*100).toFixed(0)+'%"></i></div><p class="a2cn"><b>'+Math.min(n,99)+'</b> / '+CGOAL+' runs</p>'+
+  (n>=CGOAL?'<button type="button" class="a2go" id="a2ChT" style="margin-top:12px">Share your finish tile</button>':'')+
+  '<a class="a2cl" href="/challenge.html">Friends can join free</a>';
+ var b=$i('a2ChT');if(b)b.onclick=function(){tile({top:mn+' challenge',ringLabel:mn,big:n+' / '+CGOAL,sub:'runs this month',frac:1,stats:[[n,'runs'],[U(runsDone(function(d){return String(d).slice(0,7)===key}).reduce(function(t,k){return t+(+RUNS[k].km||0)},0)),ul+' in '+mn.slice(0,3)],[$i('a2Str').textContent||'0','day streak']],line:'Challenge done · '+CGOAL+' runs in '+mn,file:'two47-'+mn.toLowerCase()+'-challenge'})};
+ var x=shareWk(),wb=$i('a2WkTile');wb.style.display=x?'':'none';
+ if(x){$i('a2WkTileB').textContent='Week '+(x.w+1)+' done · share it';$i('a2WkTileS').textContent='A picture for Instagram or Messages';
+  wb.onclick=function(){tile({top:'Week '+(x.w+1)+' of '+NW,ringLabel:'Week '+(x.w+1),big:'Done',sub:U(x.km)+' of '+U(x.pk)+' '+ul,frac:Math.min(1,x.km/x.pk),stats:[[U(x.km),ul],[x.n,x.n===1?'run':'runs'],[$i('a2Str').textContent||'0','day streak']],line:'Week '+(x.w+1)+' done',file:'two47-week-'+(x.w+1)})}}}
+function a2(){[head,run,fuel,rec,prog,chal].forEach(function(f){try{f()}catch(e){if(window.console)console.warn('plan-app',e)}})}
 try{var _ra=renderAll;renderAll=function(){_ra();a2()}}catch(e){}
 try{renderAll()}catch(e){a2()}
 })();
