@@ -534,12 +534,15 @@ document.querySelectorAll('.q').forEach(b=>b.onclick=()=>{const s=b.dataset.s;
 $('pSave').onclick=()=>{const k=T47U.toKm(parseFloat($('pKm').value)),p=T47U.paceToKm($('pPace').value.trim());const r=build('partial',isNaN(k)?null:k,p2s(p)?p:null);save(r);afterLog(r);$('pSave').classList.add('flash')};
 function clearForm(){['fKm','fTime','fHr','fNote','pKm','pPace','fRec'].forEach(i=>$(i).value='');$('fCalf').checked=false;$('fHam').checked=false;feel=null;[...$('fFeel').children].forEach(x=>x.classList.remove('on'))}
 /* ---------- splits + Save details (Dec 15) ---------- */
-function repsOf(t){const m=/(\d+)\s*×\s*([\d.]+)\s*(km|min|s)\b/.exec(t||'');if(!m||+m[1]<2||+m[1]>20)return null;const a=/ at (\d{1,2}:\d\d)/.exec(t);return{n:+m[1],v:+m[2],u:m[3],tp:a?a[1]:''}}
+function repsOf(t){t=t||'';const a=/ at (\d{1,2}:\d\d)/.exec(t),tp=a?a[1]:'';let m=/(\d+)\s*×\s*([\d.]+)\s*(km|m|min|s)\b/.exec(t);
+ if(m&&+m[1]>=2&&+m[1]<=20){const n=+m[1],v=+m[2];return m[3]==='m'?{n,v:v/1000,u:'km',tp,lbl:n+' × '+v+' m'}:{n,v,u:m[3],tp,lbl:n+' × '+v+' '+m[3]}}
+ m=/^(?:Tempo|Race sim)\s*:?\s*([\d.]+)\s*km at/.exec(t)||/last (\d+)(?: km)? at (\d{1,2}:\d\d)/.exec(t);
+ if(m){const n=Math.round(+m[1]);if(n>=2&&n<=21)return{n,v:1,u:'km',tp:m[2]||tp,lbl:(m[2]?'last '+n+' km':n+' km')+', per km'}}return null}
 const dP=s=>s2p(T47U.mi?s*1.609344:s);
 let REP=null;
 function renderSplits(L){const s=session(sel),b=$('splitBox');REP=s&&s.run?repsOf(s.text):null;if(!REP){b.innerHTML='';b.classList.add('hide');return}
  const o=(L&&L.splits)||[],ph=REP.u==='min'?REP.v+':00':REP.u==='s'?'0:'+String(REP.v).padStart(2,'0'):REP.tp&&p2s(REP.tp)?s2p(p2s(REP.tp)*REP.v):'';
- let h='<label>Splits · '+REP.n+' × '+REP.v+' '+REP.u+'</label><div class="spl"><span></span><span>Time</span><span>Pace /km</span></div>';
+ let h='<label>Splits · '+REP.lbl+'</label><div class="spl"><span></span><span>Time</span><span>Pace /km</span></div>';
  for(let i=0;i<REP.n;i++){const x=o[i]||{};h+='<div class="spl"><b>'+(i+1)+'</b><input data-f="t" inputmode="numeric" placeholder="'+ph+'" value="'+esc(x.t||'')+'"><input data-f="p" inputmode="numeric" placeholder="'+(REP.tp&&p2s(REP.tp)?dP(p2s(REP.tp)):'3:50')+'" value="'+(x.d&&!!x.mi===!!T47U.mi?esc(x.d):x.p&&p2s(x.p)?dP(p2s(x.p)):'')+'"></div>'}
  b.innerHTML=h;b.classList.remove('hide')}
 $('splitBox').addEventListener('input',e=>{const i=e.target;if(!REP||REP.u!=='km'||!i.dataset.f)return;const row=i.parentNode,t=row.querySelector('[data-f=t]'),p=row.querySelector('[data-f=p]');
