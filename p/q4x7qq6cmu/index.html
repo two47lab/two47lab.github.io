@@ -129,6 +129,7 @@ pre{white-space:pre-wrap;background:#020a0f;border:1px solid var(--ln);border-ra
 .fg{margin-bottom:10px}.fg label,.tog{display:block;font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.12em;margin-bottom:5px}
 input,select{width:100%;background:#020a0f;border:1px solid var(--ln);color:var(--tx);border-radius:12px;padding:11px 10px;font-size:16px;font-family:inherit}
 input:focus,select:focus{outline:none;border-color:var(--cy);box-shadow:var(--gl)}
+.spl{display:grid;grid-template-columns:22px 1fr 1fr;gap:8px;align-items:center;margin-bottom:6px}.spl span{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.12em}.spl b{color:#a493ff;font-size:14px;text-align:center}.spl input{padding:9px 10px;font-size:15px}#splitBox{margin-bottom:10px}#splitBox>label{display:block;font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px}#dSave{margin-top:6px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .eff{display:flex;align-items:center;gap:6px;margin:8px 0 2px;font-size:13px;color:var(--mu)}.eff span{flex:1.4}.eff button{flex:1;font-family:inherit;font-size:13px;padding:7px 0;border-radius:12px;border:1px solid var(--ln);background:#020a0f;color:var(--tx)}.eff button.on{border-color:var(--cy);box-shadow:0 0 12px -4px var(--cy)}
 .rbm{margin:8px 0 2px;font-size:13.5px;padding:9px 12px;border-radius:12px;border:1px solid rgba(164,147,255,.4);background:rgba(164,147,255,.08)}
@@ -315,11 +316,13 @@ body.hlock{overflow:hidden}
 <div id="effBox" class="eff hide"><span>How hard did it feel?</span><button type="button" data-e="1">Easy</button><button type="button" data-e="2">Right</button><button type="button" data-e="3">Hard</button></div><div id="rbMsg" class="rbm hide"></div><div id="debrief"></div>
 <label class="tog"><input type="checkbox" id="fCalf"><span></span>Calf feels tight</label><label class="tog"><input type="checkbox" id="fHam"><span></span>Hamstring feels tight</label>
 <div id="partBox" class="hide"><div class="g3"><div class="fg"><label>Km</label><input id="pKm" inputmode="decimal" placeholder="8"></div><div class="fg"><label>Pace /km</label><input id="pPace" inputmode="numeric" placeholder="4:50"></div><div class="fg"><label>&nbsp;</label><button type="button" class="go sm" id="pSave">Save</button></div></div></div>
-<details class="more"><summary>Add details (optional)</summary>
+<details class="more" id="dMore"><summary>Add details: splits, time, HR</summary>
+<div id="splitBox" class="hide"></div>
 <div class="g3"><div class="fg"><label>Km</label><input id="fKm" inputmode="decimal" placeholder="10.0"></div><div class="fg"><label>Time</label><input id="fTime" inputmode="numeric" placeholder="55:30"></div><div class="fg"><label>Avg HR</label><input id="fHr" inputmode="numeric" placeholder="138"></div></div><input id="fRec" type="hidden">
 <div class="fg"><label>How did it feel?</label><div class="feel" id="fFeel"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div></div>
 <div class="fg"><label>Note</label><input id="fNote" maxlength="140" placeholder="Hot and humid, felt strong"></div>
-<p class="tip">Fill these in before tapping a button above, and they're saved with it. Distance, time and heart rate are in the Fitness app on your iPhone.</p></details>
+<button type="button" class="go" id="dSave">Save details</button>
+<p class="tip">Tap Objective done, then fill in what you have and tap Save details. Already logged? Change anything and Save again. Splits, distance, time and heart rate are in the Fitness app on your iPhone.</p></details>
 <p class="tip" id="sync">Connecting…</p>
 </div>
 
@@ -509,14 +512,14 @@ function renderSel(){const s=session(sel),t=dkey(sel)===dkey(now);
  $('effBox').classList.add('hide');$('rbMsg').classList.add('hide');
  const L=RUNS[dkey(sel)];document.querySelectorAll('.q').forEach(b=>b.classList.toggle('sel',!!L&&b.dataset.s===L.status));
  $('partBox').classList.add('hide');}
-function step(n){const d=new Date(sel.getTime()+n*DAY+3600e3);const m=mid(d);const lim=mid(now)<new Date('2026-12-14T00:00:00')?new Date('2026-12-14T00:00:00'):mid(now);if(m<new Date('2026-12-14T00:00:00')||m>lim)return;sel=m;renderSel()}
+function step(n){const d=new Date(sel.getTime()+n*DAY+3600e3);const m=mid(d);const lim=mid(now)<new Date('2026-12-14T00:00:00')?new Date('2026-12-14T00:00:00'):mid(now);if(m<new Date('2026-12-14T00:00:00')||m>lim)return;sel=m;renderSel();fillForm(RUNS[dkey(sel)])}
 $('dPrev').onclick=()=>step(-1);$('dNext').onclick=()=>step(1);
 $('fFeel').onclick=e=>{const b=e.target.closest('button');if(!b)return;feel=+b.dataset.v;[...$('fFeel').children].forEach(x=>x.classList.toggle('on',x===b))};
 function build(status,km,pace){const s=session(sel),old=RUNS[dkey(sel)],r={date:dkey(sel),week:wOf(sel)+1,status,planned:s?s.text:'Rest',plannedKm:estKm(sel),calf:$('fCalf').checked,ham:$('fHam').checked,at:new Date().toISOString()};
  const fk=T47U.toKm(parseFloat($('fKm').value)),ft=t2s($('fTime').value),hr=parseInt($('fHr').value,10),note=$('fNote').value.trim();
  if(km!=null)r.km=km;else if(!isNaN(fk))r.km=fk;else if(status==='done'&&r.plannedKm)r.km=r.plannedKm;else if(status==='skipped')r.km=0;
- if(pace)r.pace=pace;else if(ft&&r.km)r.pace=s2p(ft/r.km);
- if(ft)r.time=$('fTime').value.trim();if(!isNaN(hr))r.hr=hr;if(feel)r.feel=feel;if(note)r.note=note.slice(0,140);if(old&&old.eff&&status!=='skipped')r.eff=old.eff;const wp=parseInt($('fRec').value,10),ck=CHK[r.date];if(!isNaN(wp)&&wp>=0&&wp<=100)r.rec=wp;else if(ck&&ck.pct!=null)r.rec=ck.pct;if(ck)r.zone=ck.zone;else if(r.rec!=null)r.zone=zoneOf(r.rec);return r}
+ if(pace)r.pace=pace;else if(ft&&r.km)r.pace=s2p(ft/r.km);else if(old&&old.pace&&old.km===r.km&&status!=='skipped')r.pace=old.pace;
+ if(ft)r.time=$('fTime').value.trim();if(!isNaN(hr))r.hr=hr;if(feel)r.feel=feel;if(note)r.note=note.slice(0,140);if(old&&old.eff&&status!=='skipped')r.eff=old.eff;const wp=parseInt($('fRec').value,10),ck=CHK[r.date];if(!isNaN(wp)&&wp>=0&&wp<=100)r.rec=wp;else if(ck&&ck.pct!=null)r.rec=ck.pct;if(ck)r.zone=ck.zone;else if(r.rec!=null)r.zone=zoneOf(r.rec);const sp=status==='skipped'?null:readSplits();if(sp)r.splits=sp;return r}
 function afterLog(r){const eb=$('effBox'),m=$('rbMsg');eb.classList.add('hide');m.classList.add('hide');
  if((r.status==='done'||r.status==='partial')&&r.planned&&!/^Rest/.test(r.planned)){eb.dataset.k=r.date;[...eb.querySelectorAll('button')].forEach(x=>x.classList.toggle('on',+x.dataset.e===r.eff));eb.classList.remove('hide')}
  if(r.status==='skipped'){const d=new Date(r.date+'T12:00:00'),b=baseSession(d);if(b&&b.run&&canMove(b.text)){const t=r.moved?new Date(r.moved+'T12:00:00'):null;
@@ -524,12 +527,39 @@ function afterLog(r){const eb=$('effBox'),m=$('rbMsg');eb.classList.add('hide');
 $('effBox').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=RUNS[$('effBox').dataset.k];if(!r)return;r.eff=+b.dataset.e;save(r);afterLog(r);DEB=r.date;renderVoice();say('post')};
 document.querySelectorAll('.q').forEach(b=>b.onclick=()=>{const s=b.dataset.s;
  if(s==='partial'){$('partBox').classList.remove('hide');$('pKm').focus();return}
- const r=build(s);if(s==='skipped'){const bs=baseSession(sel);if(bs&&bs.run&&canMove(bs.text)){const t=pickMove(sel);if(t)r.moved=dkey(t)}}save(r);afterLog(r);b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')});
+ const r=build(s);if(s==='skipped'){const bs=baseSession(sel);if(bs&&bs.run&&canMove(bs.text)){const t=pickMove(sel);if(t)r.moved=dkey(t)}}save(r);afterLog(r);if(s!=='skipped')$('dMore').open=true;b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')});
 $('pSave').onclick=()=>{const k=T47U.toKm(parseFloat($('pKm').value)),p=T47U.paceToKm($('pPace').value.trim());const r=build('partial',isNaN(k)?null:k,p2s(p)?p:null);save(r);afterLog(r);$('pSave').classList.add('flash')};
 function clearForm(){['fKm','fTime','fHr','fNote','pKm','pPace','fRec'].forEach(i=>$(i).value='');$('fCalf').checked=false;$('fHam').checked=false;feel=null;[...$('fFeel').children].forEach(x=>x.classList.remove('on'))}
+/* ---------- splits + Save details (Dec 15) ---------- */
+function repsOf(t){t=t||'';const a=/ at (\d{1,2}:\d\d)/.exec(t),tp=a?a[1]:'';let m=/(\d+)\s*×\s*([\d.]+)\s*(km|m|min|s)\b/.exec(t);
+ if(m&&+m[1]>=2&&+m[1]<=20){const n=+m[1],v=+m[2];return m[3]==='m'?{n,v:v/1000,u:'km',tp,lbl:n+' × '+v+' m'}:{n,v,u:m[3],tp,lbl:n+' × '+v+' '+m[3]}}
+ m=/^(?:Tempo|Race sim)\s*:?\s*([\d.]+)\s*km at/.exec(t)||/last (\d+)(?: km)? at (\d{1,2}:\d\d)/.exec(t);
+ if(m){const n=Math.round(+m[1]);if(n>=2&&n<=21)return{n,v:1,u:'km',tp:m[2]||tp,lbl:(m[2]?'last '+n+' km':n+' km')+', per km'}}return null}
+const dP=s=>s2p(T47U.mi?s*1.609344:s);
+let REP=null;
+function renderSplits(L){const s=session(sel),b=$('splitBox');REP=s&&s.run?repsOf(s.text):null;if(!REP){b.innerHTML='';b.classList.add('hide');return}
+ const o=(L&&L.splits)||[],ph=REP.u==='min'?REP.v+':00':REP.u==='s'?'0:'+String(REP.v).padStart(2,'0'):REP.tp&&p2s(REP.tp)?s2p(p2s(REP.tp)*REP.v):'';
+ let h='<label>Splits · '+REP.lbl+'</label><div class="spl"><span></span><span>Time</span><span>Pace /km</span></div>';
+ for(let i=0;i<REP.n;i++){const x=o[i]||{};h+='<div class="spl"><b>'+(i+1)+'</b><input data-f="t" inputmode="numeric" placeholder="'+ph+'" value="'+esc(x.t||'')+'"><input data-f="p" inputmode="numeric" placeholder="'+(REP.tp&&p2s(REP.tp)?dP(p2s(REP.tp)):'3:50')+'" value="'+(x.d&&!!x.mi===!!T47U.mi?esc(x.d):x.p&&p2s(x.p)?dP(p2s(x.p)):'')+'"></div>'}
+ b.innerHTML=h;b.classList.remove('hide')}
+$('splitBox').addEventListener('input',e=>{const i=e.target;if(!REP||REP.u!=='km'||!i.dataset.f)return;const row=i.parentNode,t=row.querySelector('[data-f=t]'),p=row.querySelector('[data-f=p]');
+ if(i===t){const s=t2s(t.value);if(s&&(!p.value||p.dataset.a)){p.value=dP(s/REP.v);p.dataset.a=1}}
+ else{delete p.dataset.a;const s=p2s(T47U.paceToKm(p.value.trim()));if(s&&(!t.value||t.dataset.a)){t.value=s2p(s*REP.v);t.dataset.a=1}}});
+function readSplits(){if(!REP)return null;const out=[];let any=false;
+ [...$('splitBox').querySelectorAll('.spl')].slice(1).forEach(row=>{const tv=row.querySelector('[data-f=t]').value.trim(),pd=row.querySelector('[data-f=p]').value.trim(),pv=T47U.paceToKm(pd),x={};
+  if(t2s(tv))x.t=tv;if(p2s(pv)){x.p=pv;if(T47U.mi){x.d=pd;x.mi=1}}else if(x.t&&REP.u==='km')x.p=s2p(t2s(x.t)/REP.v);if(x.t||x.p)any=true;out.push(x)});
+ while(out.length&&!out[out.length-1].t&&!out[out.length-1].p)out.pop();return any?out:null}
+function splitTxt(r){return r.splits&&r.splits.length?'Splits '+r.splits.map(x=>x.p?x.p+'/km':x.t).join(' · '):''}
+function fillForm(L){const km=L&&L.km!=null&&L.status!=='skipped'?(T47U.mi?Math.round(L.km/1.609344*100)/100:L.km):'';
+ $('fKm').value=km||'';$('fKm').dataset.v=String(km||'');$('fTime').value=L&&L.time||'';$('fHr').value=L&&L.hr||'';$('fNote').value=L&&L.note||'';
+ feel=L&&L.feel||null;[...$('fFeel').children].forEach(x=>x.classList.toggle('on',+x.dataset.v===feel));
+ if(L){$('fCalf').checked=!!L.calf;$('fHam').checked=!!L.ham}renderSplits(L)}
+$('dSave').onclick=()=>{const k=dkey(sel),old=RUNS[k],st=old?old.status:'done',same=$('fKm').value!==''&&$('fKm').value===$('fKm').dataset.v,r=build(st);if(same&&old&&old.km!=null){r.km=old.km;if(r.time&&t2s(r.time))r.pace=s2p(t2s(r.time)/r.km)}if(old&&old.moved)r.moved=old.moved;save(r);afterLog(r);
+ document.querySelectorAll('.q').forEach(b=>b.classList.toggle('sel',b.dataset.s===st));const d=$('dSave');d.textContent='Saved ✓';d.classList.add('flash');setTimeout(()=>{d.textContent='Save details';d.classList.remove('flash')},1800)};
+setTimeout(()=>fillForm(RUNS[dkey(sel)]),0);
 function lsGet(){try{const o=JSON.parse(localStorage.getItem('jgRuns')||'{}');Object.keys(o).forEach(k=>{if(k<'2026-12-14')delete o[k]});return o}catch(e){return{}}}
 function lsSet(){if(PREVIEW)return true;try{localStorage.setItem('jgRuns',JSON.stringify(RUNS));return true}catch(e){return false}}
-async function save(r){r.pending=true;RUNS[r.date]=r;lsSet();t47q(r.date);clearForm();renderAll();
+async function save(r){r.pending=true;RUNS[r.date]=r;lsSet();t47q(r.date);clearForm();renderAll();fillForm(RUNS[dkey(sel)]);
  if(db&&mode==='db'){try{const c=Object.assign({},r);delete c.pending;await db.collection('runs').doc(r.date).set(c);delete r.pending;lsSet();setSync('Saved ✓')}catch(e){mode='local';setSync('Saved on this phone. Your runs stay on this phone.')}}
  else setSync('Saved on this phone. Your runs stay on this phone.')}
 async function del(k){delete RUNS[k];lsSet();renderAll();if(db&&mode==='db'){try{await db.collection('runs').doc(k).delete()}catch(e){}}}
@@ -571,11 +601,11 @@ function renderProgress(){
  else p+='<text x="150" y="60" fill="#7f8fb5" font-size="11" text-anchor="middle">Add a pace when you log, and your trend shows here</text>';
  $('paceSvg').innerHTML=p;
  // logs
- $('logs').innerHTML=list.slice(-10).reverse().map(r=>'<div class="lg">'+ic(r.status==='done'?'target':r.status==='partial'?'wave':'moon')+'<div>'+esc(new Date(r.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))+' · '+(r.status==='done'?'<span class="ok">Done</span>':r.status==='partial'?'<span class="warn">Partly</span>':'Skipped')+(r.calf?' · <span class="warn">calf</span>':'')+(r.ham?' · <span class="warn">hamstring</span>':'')+(r.zone?' · <span style="color:'+ZC[r.zone]+'">●'+(r.rec!=null?esc(r.rec)+'%':'')+'</span>':'')+'<small>'+esc(r.planned)+(r.note?' · '+esc(r.note):'')+'</small></div><div class="r">'+(r.km?esc(r.km)+' km':'')+(r.pace?'<small>'+esc(r.pace)+'/km</small>':'')+'</div><button class="x" data-k="'+esc(r.date)+'" aria-label="Delete">×</button></div>').join('')||'<p class="tip">No runs logged yet. Tap ✓ after your first session.</p>';
+ $('logs').innerHTML=list.slice(-10).reverse().map(r=>'<div class="lg">'+ic(r.status==='done'?'target':r.status==='partial'?'wave':'moon')+'<div>'+esc(new Date(r.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))+' · '+(r.status==='done'?'<span class="ok">Done</span>':r.status==='partial'?'<span class="warn">Partly</span>':'Skipped')+(r.calf?' · <span class="warn">calf</span>':'')+(r.ham?' · <span class="warn">hamstring</span>':'')+(r.zone?' · <span style="color:'+ZC[r.zone]+'">●'+(r.rec!=null?esc(r.rec)+'%':'')+'</span>':'')+'<small>'+esc(r.planned)+(splitTxt(r)?' · '+esc(splitTxt(r)):'')+(r.note?' · '+esc(r.note):'')+'</small></div><div class="r">'+(r.km?esc(r.km)+' km':'')+(r.pace?'<small>'+esc(r.pace)+'/km</small>':'')+'</div><button class="x" data-k="'+esc(r.date)+'" aria-label="Delete">×</button></div>').join('')||'<p class="tip">No runs logged yet. Tap ✓ after your first session.</p>';
  renderTop(list,act,pred);
  // send
  const wi=Math.max(0,Math.min(15,cur)),wl=list.filter(r=>r.week===wi+1);
- const body='Two47 Lab check-in, week '+(wi+1)+'/16 ('+W[wi][0]+')\n'+(wl.length?wl.map(r=>DN[(new Date(r.date+'T12:00:00').getDay()+6)%7]+': '+(r.status==='done'?'✓':r.status==='partial'?'◐':'✕')+' '+r.planned+(r.km?' | '+r.km+' km':'')+(r.pace?' @ '+r.pace:'')+(r.hr?' | HR '+r.hr:'')+(r.feel?' | feel '+r.feel+'/5':'')+(r.zone?' | morning: '+FEEL[r.zone]:'')+(r.calf?' | CALF TIGHT':'')+(r.ham?' | HAMSTRING TIGHT':'')+(r.note?' | '+r.note:'')).join('\n'):'No runs logged yet')+'\nTotal: '+Math.round(act[wi])+'/'+W[wi][2]+' km';
+ const body='Two47 Lab check-in, week '+(wi+1)+'/16 ('+W[wi][0]+')\n'+(wl.length?wl.map(r=>DN[(new Date(r.date+'T12:00:00').getDay()+6)%7]+': '+(r.status==='done'?'✓':r.status==='partial'?'◐':'✕')+' '+r.planned+(r.km?' | '+r.km+' km':'')+(r.pace?' @ '+r.pace:'')+(r.hr?' | HR '+r.hr:'')+(splitTxt(r)?' | '+splitTxt(r):'')+(r.feel?' | feel '+r.feel+'/5':'')+(r.zone?' | morning: '+FEEL[r.zone]:'')+(r.calf?' | CALF TIGHT':'')+(r.ham?' | HAMSTRING TIGHT':'')+(r.note?' | '+r.note:'')).join('\n'):'No runs logged yet')+'\nTotal: '+Math.round(act[wi])+'/'+W[wi][2]+' km';
  $('sendBtn').href='sms:&body='+encodeURIComponent(body);
 }
 $('logs').onclick=e=>{const b=e.target.closest('.x');if(b)del(b.dataset.k)};
@@ -833,7 +863,7 @@ function t47q(k){return;var o=t47ob();o[k]=1;t47obSet(o);var r=RUNS[k];clearTime
 function t47line(r){var c=CHK[r.date]||{},F={green:'Good',yellow:'OK',red:'Tired'},E={1:'Easy',2:'Right',3:'Hard'};
  var st=r.status==='done'?'Done':r.status==='partial'?'Partly':'Skipped';
  return {_subject:'Jorge logged a run: '+r.date+' · '+st+' · '+(r.planned||''),
-  date:r.date,status:st,planned:r.planned||'',km:r.km!=null?r.km:'',pace_per_km:r.pace||'',time:r.time||'',avg_hr:r.hr||'',
+  date:r.date,status:st,planned:r.planned||'',km:r.km!=null?r.km:'',pace_per_km:r.pace||'',time:r.time||'',splits:splitTxt(r),avg_hr:r.hr||'',
   effort:E[r.eff]||'',morning_feel:F[c.zone]||F[r.zone]||'',feel_1to5:r.feel||'',calf_tight:r.calf?'YES':'',hamstring_tight:r.ham?'YES':'',
   moved_to:r.moved||'',note:r.note||'',source:'Two47 Lab plan (Jorge)'}}
 var t47busy=false;
@@ -916,7 +946,7 @@ function renderHist(){const el=$('hist');const today=dkey(now);
    const st=r.status==='done'?'<span class="st">✓</span>':r.status==='partial'?'<span class="st p">◐</span>':'<span class="st s">✕</span>';
    return '<div class="hr'+(HOPEN[r.date]?' open':'')+'" data-k="'+esc(r.date)+'">'+st+'<div>'+esc(new Date(r.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))+(bst?'<span class="htag best">★ fastest</span>':'')+(r.eff?'<span class="htag">'+E[r.eff]+'</span>':'')+((r.calf||r.ham)?'<span class="htag w">'+(r.calf?'calf':'hamstring')+'</span>':'')+'<small>'+(z&&ZC[z]?'<span class="hdot" style="background:'+ZC[z]+'"></span>'+FEEL[z]+' morning · ':'')+esc(r.planned||'')+'</small></div>'+
    '<div class="r">'+(r.km?esc(r.km)+' km':(r.status==='skipped'?'<small>skipped</small>':''))+(r.pace?'<small>'+esc(r.pace)+'/km</small>':'')+'</div>'+
-   '<div class="hd">'+([r.time?'Time '+esc(r.time):'',r.hr?'Avg HR '+esc(r.hr):'',r.feel?'Felt '+FE[r.feel]:'',r.moved?'Moved to '+esc(r.moved):'',r.note?'“'+esc(r.note)+'”':''].filter(Boolean).join(' · ')||'No extra details logged.')+'</div></div>'}).join('')+'</div>'}).join('')||'<p class="tip">No runs of this kind yet.</p>'}
+   '<div class="hd">'+([r.time?'Time '+esc(r.time):'',r.hr?'Avg HR '+esc(r.hr):'',r.feel?'Felt '+FE[r.feel]:'',r.moved?'Moved to '+esc(r.moved):'',splitTxt(r)?esc(splitTxt(r)):'',r.note?'“'+esc(r.note)+'”':''].filter(Boolean).join(' · ')||'No extra details logged.')+'</div></div>'}).join('')+'</div>'}).join('')||'<p class="tip">No runs of this kind yet.</p>'}
 $('hF').onclick=e=>{const b=e.target.closest('button');if(!b)return;HF=b.dataset.f;[...$('hF').children].forEach(x=>x.classList.toggle('on',x===b));renderHist()};
 $('hist').onclick=e=>{const r=e.target.closest('.hr');if(!r)return;HOPEN[r.dataset.k]=!HOPEN[r.dataset.k];r.classList.toggle('open')};
 const _rA=renderAll;renderAll=function(){_rA();renderHist();renderNext()};renderHist();renderNext();
