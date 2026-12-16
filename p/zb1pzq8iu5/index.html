@@ -536,7 +536,7 @@ function clearForm(){['fKm','fTime','fHr','fNote','pKm','pPace','fRec'].forEach(
 function repsOf(t){t=t||'';const a=/ at (\d{1,2}:\d\d)/.exec(t),tp=a?a[1]:'';let m=/(\d+)\s*×\s*([\d.]+)\s*(km|m|min|s)\b/.exec(t);
  if(m&&+m[1]>=2&&+m[1]<=20){const n=+m[1],v=+m[2];return m[3]==='m'?{n,v:v/1000,u:'km',tp,lbl:n+' × '+v+' m'}:{n,v,u:m[3],tp,lbl:n+' × '+v+' '+m[3]}}
  m=/^(?:Tempo|Race sim)\s*:?\s*([\d.]+)\s*km at/.exec(t)||/last (\d+)(?: km)? at (\d{1,2}:\d\d)/.exec(t);
- if(m){const n=Math.round(+m[1]);if(n>=2&&n<=21)return{n,v:1,u:'km',tp:m[2]||tp,lbl:(m[2]?'last '+n+' km':n+' km')+', per km'}}return null}
+ if(m){const k=+m[1],M=T47U.mi,n=Math.round(M?k/1.609344:k);if(n>=2&&n<=21)return{n,v:M?1.609344:1,u:'km',tp:m[2]||tp,lbl:(m[2]?'last '+k+' km':k+' km')+(M?', per mile':', per km')}}return null}
 const dP=s=>s2p(T47U.mi?s*1.609344:s);
 let REP=null;
 function renderSplits(L){const s=session(sel),b=$('splitBox');REP=s&&s.run?repsOf(s.text):null;if(!REP){b.innerHTML='';b.classList.add('hide');return}
