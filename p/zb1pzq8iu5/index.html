@@ -411,12 +411,12 @@ body.hlock{overflow:hidden}
 <p style="margin:0;font-size:13.5px">Unsure whether to run? Paste this into ChatGPT or Claude on your phone:</p>
 <pre>I'm training for the Key Biscayne Half on April 4, 2027, goal under 1:45 (4:58/km). Today's plan: [session]. Last night I slept [h] hours, I feel [1–5], legs [1–5], calf: [fine / tight], hamstring: [fine / tight]. Should I run as planned, run easy, or rest? One sentence why. If two things are worse than normal, pick the easier option.</pre></div>
 
-<p class="small">TWO47 LAB · coach plan prepared by Jorge with the Two47 Lab team · updated Dec 14, 2026. Training guidance, not medical advice: check with your doctor before starting a new training plan. Stop and see a doctor for chest pain, dizziness or unusual shortness of breath. Fueling follows published guidance of about 30–60 g of carbs per hour (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4008807/">Jeukendrup 2014</a>).</p>
+<p class="small">TWO47 LAB · coach plan prepared by Jorge with the Two47 Lab team · updated Dec 15, 2026. Training guidance, not medical advice: check with your doctor before starting a new training plan. Stop and see a doctor for chest pain, dizziness or unusual shortness of breath. Fueling follows published guidance of about 30–60 g of carbs per hour (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4008807/">Jeukendrup 2014</a>).</p>
 </div>
 <script>
 const W=[
-["Easy restart · starts Tue",1,35,1,[["Tue","Easy 6 km"],["Wed","Rest. Day 1: calf + hamstring routine, 20 min"],["Thu","Easy 8 km + 6 strides","KB Strides"],["Sat","Long run 13 km easy"],["Sun","Easy 8 km"]]],
-["Holiday week · back to rhythm",1,49,0,[["Tue","Tempo: 3 × 10 min at 4:50–4:55, 2 min easy","KB Tempo 3×10min"],["Wed","Easy 8 km"],["Thu","Easy 8 km + 6 strides","KB Strides"],["Sat","Long run 15 km"],["Sun","Easy 8 km"]]],
+["Easy restart · starts Tue",1,24,1,[["Tue","Easy 5 km"],["Wed","Rest. Day 1: calf + hamstring routine, 20 min"],["Thu","Easy 5 km"],["Sat","Easy 8 km"],["Sun","Easy 6 km"]]],
+["Holiday week · building back",1,38,1,[["Tue","Easy 6 km + 4 strides","KB Strides"],["Wed","Easy 6 km"],["Thu","Easy 7 km"],["Sat","Long run 12 km easy"],["Sun","Easy 7 km"]]],
 ["Threshold",1,54,0,[["Tue","4 × 1.6 km at 4:50–4:55, 90 s easy","KB Threshold 4×1.6K"],["Wed","Easy 10 km"],["Thu","Easy 8 km + 6 strides","KB Strides"],["Sat","Long run 16 km"],["Sun","Easy 9 km"]]],
 ["Longer reps",1,55,0,[["Tue","3 × 2 km at 4:50–4:55, 2 min easy","KB Threshold 3×2K"],["Wed","Easy 10 km"],["Thu","Easy 9 km + strides","KB Strides"],["Sat","Long run 16 km, last 4 at 5:05","KB Long Finish"],["Sun","Easy 9 km"]]],
 ["Speed",2,57,0,[["Tue","8 × 800 m at 4:30–4:38, 2 min easy","KB 8×800"],["Wed","Easy 10 km"],["Thu","Steady 10 km","KB Steady"],["Sat","Long run 17 km"],["Sun","Easy 9 km"]]],
@@ -503,7 +503,7 @@ function renderWeek(){
   h+='<div class="dy'+(s&&isKey(t)?' key':'')+(k===today?' today':'')+'"><div class="nd">'+ic(s?kind(t):'moon')+(L?'<b style="position:absolute;right:-4px;top:-4px;font-size:13px;color:'+(L.status==='done'?'#a493ff':L.status==='partial'?'#6a98bd':'#3d5a73')+'">'+(L.status==='done'?'✓':L.status==='partial'?'◐':'✕')+'</b>':'')+'</div><div class="dl">'+DN[i]+'</div><div class="dt">'+esc(short)+'</div></div>'}
  $('tl').innerHTML=h;
  const s=session(now);
- $('focus').innerHTML=mid(now)<PSTART?'<b>Before your plan.</b> Nothing scheduled this week.<br><span style="color:var(--mu)">Week 1 starts <b>Tue Dec 22</b>: '+W[0][4][0][1]+'. The whole first week is easy, to ease back in.</span><br><a href="#" onclick="location.hash=\'preview\';location.reload();return false" style="display:inline-block;margin-top:6px;font-weight:600">See how the plan adapts to you →</a>':cur>LW?'<b>Race done.</b> Enjoy it.':
+ $('focus').innerHTML=mid(now)<PSTART?'<b>Before your plan.</b> Nothing scheduled this week.<br><span style="color:var(--mu)">Week 1 starts <b>Tue Dec 22</b>: '+W[0][4][0][1]+'. The first two weeks are all easy, to ease back in after being sick. Walk breaks are fine.</span><br><a href="#" onclick="location.hash=\'preview\';location.reload();return false" style="display:inline-block;margin-top:6px;font-weight:600">See how the plan adapts to you →</a>':cur>LW?'<b>Race done.</b> Enjoy it.':
   '<b>Today · '+DN[(now.getDay()+6)%7]+':</b> '+(s?esc(s.text):'Rest')+(s&&s.moved?' <span class="tag2">↪ moved from '+s.moved+'</span>':'')+(s&&s.swapped?'<br><span style="font-size:12.5px;color:var(--mu)">Swapped from: '+esc(s.swapped)+'. Back to normal after 3 quiet days.</span>':'')+(s&&s.adj?'<br><span style="font-size:12.5px;color:#cfc6ff">Paces '+(s.adj>0?'eased 5 s/km: your last key sessions felt hard.':'sharpened 3 s/km: your last key sessions felt easy.')+'</span>':'')+(s&&s.watch?' <span class="tag">'+esc(s.watch)+'</span>':'')+'<span class="loc">'+locOf(now)+'</span><br><span style="color:var(--mu)">Week '+(cur+1)+' · '+W[cur][0]+' · '+W[cur][2]+' km planned</span><br><span style="font-size:12.5px">'+wxTip(now,s)+'</span>';
 }
 /* ---------- logging ---------- */
@@ -837,8 +837,8 @@ if(location.hash==='#voice-list')window.__voiceList=voiceList;
 function renderAll(){renderPlan();renderWeek();renderSel();renderProgress();renderChk();renderFuel();renderRec();renderRecap();renderVoice()}
 /* ---------- boot ---------- */
 function previewData(){const R={},C={},P=(d,o)=>R[d]=Object.assign({date:d,week:wOf(new Date(d+'T12:00:00'))+1,at:d},o);
- P('2026-12-22',{status:'done',planned:'Easy 6 km',km:6});P('2026-12-24',{status:'done',planned:'Easy 8 km + 6 strides',km:8});P('2026-12-26',{status:'done',planned:'Long run 13 km easy',km:13});P('2026-12-27',{status:'done',planned:'Easy 8 km',km:8});
- P('2026-12-29',{status:'done',planned:'Tempo: 3 × 10 min at 4:50–4:55, 2 min easy',km:10,eff:3});P('2026-12-30',{status:'done',planned:'Easy 8 km',km:8});P('2026-12-31',{status:'done',planned:'Easy 8 km + 6 strides',km:8});P('2027-01-02',{status:'done',planned:'Long run 15 km',km:15});P('2027-01-03',{status:'done',planned:'Easy 8 km',km:8});
+ P('2026-12-22',{status:'done',planned:'Easy 5 km',km:5});P('2026-12-24',{status:'done',planned:'Easy 5 km',km:5});P('2026-12-26',{status:'done',planned:'Easy 8 km',km:8});P('2026-12-27',{status:'done',planned:'Easy 6 km',km:6});
+ P('2026-12-29',{status:'done',planned:'Easy 6 km + 4 strides',km:6});P('2026-12-30',{status:'done',planned:'Easy 6 km',km:6});P('2026-12-31',{status:'done',planned:'Easy 7 km',km:7});P('2027-01-02',{status:'done',planned:'Long run 12 km easy',km:12});P('2027-01-03',{status:'done',planned:'Easy 7 km',km:7});
  P('2027-01-05',{status:'done',planned:'4 × 1.6 km at 4:50–4:55, 90 s easy',km:11,eff:3});P('2027-01-06',{status:'done',planned:'Easy 10 km',km:10});P('2027-01-09',{status:'done',planned:'Long run 16 km',km:16});P('2027-01-10',{status:'done',planned:'Easy 9 km',km:9});
  P('2027-01-12',{status:'skipped',planned:'3 × 2 km at 4:55–5:00, 2 min easy',km:0,moved:'2027-01-13'});
  ['2027-01-11','2027-01-12','2027-01-13'].forEach((d,i)=>C[d]={date:d,zone:['green','yellow','green'][i]});return[R,C]}
