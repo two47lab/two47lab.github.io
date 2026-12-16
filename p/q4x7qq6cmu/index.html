@@ -557,6 +557,9 @@ function fillForm(L){const km=L&&L.km!=null&&L.status!=='skipped'?(T47U.mi?Math.
 $('dSave').onclick=()=>{const k=dkey(sel),old=RUNS[k],st=old?old.status:'done',same=$('fKm').value!==''&&$('fKm').value===$('fKm').dataset.v,r=build(st);if(same&&old&&old.km!=null){r.km=old.km;if(r.time&&t2s(r.time))r.pace=s2p(t2s(r.time)/r.km)}if(old&&old.moved)r.moved=old.moved;save(r);afterLog(r);
  document.querySelectorAll('.q').forEach(b=>b.classList.toggle('sel',b.dataset.s===st));const d=$('dSave');d.textContent='Saved ✓';d.classList.add('flash');setTimeout(()=>{d.textContent='Save details';d.classList.remove('flash')},1800)};
 setTimeout(()=>fillForm(RUNS[dkey(sel)]),0);
+/* ---------- auto colon in time/pace fields (Dec 16) ---------- */
+document.addEventListener('input',e=>{const i=e.target;if(!i.matches||!i.matches('#splitBox input,#fTime,#pPace'))return;const d=i.value.replace(/\D/g,'').slice(0,6);
+ const v=d.length<3?d:d.length<5?d.slice(0,-2)+':'+d.slice(-2):d.slice(0,-4)+':'+d.slice(-4,-2)+':'+d.slice(-2);if(v!==i.value)i.value=v},true);
 function lsGet(){try{const o=JSON.parse(localStorage.getItem('jgRuns')||'{}');Object.keys(o).forEach(k=>{if(k<'2026-12-14')delete o[k]});return o}catch(e){return{}}}
 function lsSet(){if(PREVIEW)return true;try{localStorage.setItem('jgRuns',JSON.stringify(RUNS));return true}catch(e){return false}}
 async function save(r){r.pending=true;RUNS[r.date]=r;lsSet();t47q(r.date);clearForm();renderAll();fillForm(RUNS[dkey(sel)]);
