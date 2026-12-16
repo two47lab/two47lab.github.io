@@ -562,6 +562,7 @@ setTimeout(()=>fillForm(RUNS[dkey(sel)]),0);
 /* ---------- auto colon in time/pace fields (Dec 16) ---------- */
 document.addEventListener('input',e=>{const i=e.target;if(!i.matches||!i.matches('#splitBox input,#fTime,#pPace'))return;const d=i.value.replace(/\D/g,'').slice(0,6);
  const v=d.length<3?d:d.length<5?d.slice(0,-2)+':'+d.slice(-2):d.slice(0,-4)+':'+d.slice(-4,-2)+':'+d.slice(-2);if(v!==i.value)i.value=v},true);
+function rPace(r){const s=(r&&r.splits||[]).map(x=>p2s(x.p)).filter(Boolean);return s.length?s2p(s.reduce((a,b)=>a+b,0)/s.length):r&&r.pace}
 function lsGet(){try{const o=JSON.parse(localStorage.getItem('kbRuns')||'{}');Object.keys(o).forEach(k=>{if(k<dkey(PSTART))delete o[k]});return o}catch(e){return{}}}
 function lsSet(){if(PREVIEW)return true;try{localStorage.setItem('kbRuns',JSON.stringify(RUNS));return true}catch(e){return false}}
 async function save(r){r.pending=true;RUNS[r.date]=r;lsSet();t47q(r.date);clearForm();renderAll();fillForm(RUNS[dkey(sel)]);
@@ -623,7 +624,7 @@ function predict(list){
  const logged=dueDays.filter(k=>RUNS[k]&&k!==dkey(now)||RUNS[k]),done=dueDays.filter(k=>RUNS[k]&&RUNS[k].status==='done').length,part=dueDays.filter(k=>RUNS[k]&&RUNS[k].status==='partial').length;
  const dueN=dueDays.filter(k=>k!==dkey(now)||RUNS[k]).length,cons=dueN?(done+part*.5)/dueN:1;
  // pace on key sessions vs target (s/km, + = slower)
- const q=list.filter(r=>r.pace&&p2s(r.pace)&&isKey(r.planned)&&!/^Long|^Steady/.test(r.planned)&&tgt(r.planned)).map(r=>p2s(r.pace)-tgt(r.planned));
+ const q=list.filter(r=>p2s(rPace(r))&&isKey(r.planned)&&!/^Long|^Steady/.test(r.planned)&&tgt(r.planned)).map(r=>p2s(rPace(r))-tgt(r.planned));
  const qd=q.length?q.reduce((a,b)=>a+b,0)/q.length:0;
  const ez=list.filter(r=>r.pace&&p2s(r.pace)&&/^Easy/.test(r.planned)).map(r=>p2s(r.pace));const ezAvg=ez.length?ez.reduce((a,b)=>a+b,0)/ez.length:null;
  let pred,src;const tt=list.filter(r=>/5K test|time trial/i.test(r.planned)&&r.time).pop(),ts=tt?t2s(tt.time):null;
@@ -813,7 +814,7 @@ function debriefSay(st,dv,e){const v=verdict(dv),p=[st==='part'?'Partly done, an
  return p.filter(Boolean).join(' ')}
 function briefParts(){const s=session(briefDay());return{say:briefSay(),note:s&&s.run?'Plan: '+s.text+'.':''}}
 function debriefParts(r){const pl=r.planned||'',k=kind(pl);let dv=null;
- if(r.pace&&isKey(pl)&&!/^Long run|^Easy|^RACE/.test(pl)&&k!=='clock'){const a=p2s(r.pace),b=tgt(pl);if(a&&b)dv=Math.round(a-b)}
+ if(rPace(r)&&isKey(pl)&&!/^Long run|^Easy|^RACE/.test(pl)&&k!=='clock'){const a=p2s(rPace(r)),b=tgt(pl);if(a&&b)dv=Math.round(a-b)}
  return{say:debriefSay(r.status==='partial'?'part':'done',dv,r.eff===3?'hard':r.eff===1?'easy':'right'),note:(dv!=null&&Math.abs(dv)>4?(dv>0?'+':'−')+Math.abs(dv)+' s/km vs target. ':'')+'Next: '+nextRun(new Date(r.date+'T12:00:00'))+'.'}}
 function compose(kind){const r=RAD[kind],run=kind==='post'&&DEB?RUNS[DEB]:null;
  const key=kind==='pre'?dkey(now)+'|'+(zoneNow()||'')+'|'+JSON.stringify(session(briefDay())||{})+'|'+(VP?1:0):JSON.stringify(run||{})+'|'+(VP?1:0);if(r.key===key)return r;
@@ -941,7 +942,7 @@ function renderHist(){const el=$('hist');const today=dkey(now);
  $('hMini').textContent=ran.length?ran.length+' runs · '+T47U.d(tot)+' '+T47U.unit+(ran[0]&&ran[0].km?' · last: '+T47U.conv(ran[0].km+' km'):''):'Your past runs show here';
  $('hSum').innerHTML='<div><b>'+ran.length+'</b><span>runs</span></div><div><b>'+T47U.d(tot)+'</b><span>'+T47U.unit+' total</span></div><div><b>'+(lng?T47U.conv(Math.round(lng*10)/10+' km').replace(/ (km|mi)$/,''):'–')+'</b><span>longest</span></div><div><b>'+(avg?T47U.conv(avg+'/km').replace(/\/(km|mi)$/,''):'–')+'</b><span>easy pace</span></div>';
  if(!all.length){el.innerHTML='<p class="tip">Your runs show up here after you log them.</p>';return}
- const best={};ran.forEach(r=>{const t=hType(r.planned),p=p2s(r.pace);if(t==='easy'||!p)return;if(!best[t]||p<best[t].p)best[t]={p,d:r.date}});
+ const best={};ran.forEach(r=>{const t=hType(r.planned),p=p2s(rPace(r));if(t==='easy'||!p)return;if(!best[t]||p<best[t].p)best[t]={p,d:r.date}});
  const L=all.filter(r=>HF==='all'||hType(r.planned)===HF||(HF==='key'&&hType(r.planned)==='race'));
  const E={1:'Easy',2:'Right',3:'Hard'},FE=['','1/5','2/5','3/5','4/5','5/5'],wk=r=>r.week||(wOf(new Date(r.date+'T12:00:00'))+1);
  const wks={};L.forEach(r=>{(wks[wk(r)]=wks[wk(r)]||[]).push(r)});
