@@ -43,6 +43,16 @@ ul{margin:6px 0 0;padding-left:18px}li{margin:5px 0}
 .warn{color:var(--wa)}
 .bm{width:20px;height:20px;vertical-align:-5px;margin-right:6px;filter:drop-shadow(0 0 4px rgba(62,240,255,.6))}@font-face{font-family:Unb;src:url(../fonts/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}@font-face{font-family:SG;src:url(../fonts/spacegrotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}body{font-family:SG,-apple-system,system-ui,sans-serif}h1,.st b,.tp b{font-family:Unb,SG,sans-serif;letter-spacing:-.02em}
 #cardbox .cbtn{width:100%;padding:13px;border:0;border-radius:12px;background:var(--ac);color:#04121f;font:700 15px SG,system-ui,sans-serif}#card{margin-top:4px}.pc{border-radius:18px;padding:16px;background:linear-gradient(160deg,#13203a,#0b0d1c);border:1px solid rgba(159,216,255,.35)}.pc .hd{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;color:var(--ac)}.pc .g{font:600 30px Unb,SG,sans-serif;letter-spacing:-.02em;margin:6px 0 0}.pc .p{color:var(--mu);font-size:13px;margin-bottom:10px}.pc table td{padding:5px 2px}.pc ul{margin:8px 0 0;padding-left:16px;font-size:13px;color:#cfe0f0}
+/* Dec 17: laptop / desktop layout. Phones (under 960px wide) are unchanged. */
+@media (min-width:960px){
+body{padding:28px 48px 80px}
+.w{max-width:1180px;display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:stretch}
+.w>*{grid-column:1/-1}
+.w>.pn:has(h2){grid-column:auto}
+.w>.pn.kit{grid-column:1/-1}
+h1{font-size:44px;margin-top:14px}.lead{font-size:17px;max-width:720px}
+.pn{padding:20px}
+}
 </style><link rel="alternate" hreflang="en" href="https://two47lab.github.io/planner.html"><link rel="alternate" hreflang="es" href="https://two47lab.github.io/es/planner.html"></head><body><a class="lang" lang="en" href="../planner.html" onclick="this.href+=location.search">EN</a><div class="w">
 <div class="k"><a href="index.html" style="display:inline-block"><svg class="logo" viewBox="0 0 132 30" role="img" aria-label="2:47 Lab"><text x="0" y="24" font-family="Unb,sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">2</text><rect x="19" y="8" width="3.2" height="5" rx="1.6" fill="#9fd8ff"/><rect x="19" y="17" width="3.2" height="5" rx="1.6" fill="#9fd8ff"/><text x="25" y="24" font-family="Unb,sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">47</text><line x1="66" y1="5" x2="66" y2="25" stroke="#9fd8ff" stroke-opacity=".5"/><text x="73" y="21" font-family="SG,sans-serif" font-weight="500" font-size="13" fill="#9fd8ff" letter-spacing="3.5">LAB</text></svg></a></div>
 <h1>Planificador de ritmo, nutrición y descarga</h1>
