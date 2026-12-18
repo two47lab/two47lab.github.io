@@ -2,24 +2,23 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Find your plan in 60 seconds · 2:47 Lab</title><meta name="claude:search" content="Five-question quiz that recommends a running plan: free race planner, a 39 dollar personal plan, or monthly coaching. Dark blue and violet design.">
 <meta name="description" content="Five quick taps and we'll match you with the right plan: free race planner, a $39 personal plan or a coach.">
-<link rel="icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="fonts/taste/font.css"><link rel="stylesheet" href="taste.css?v=1"></head><body class="quiz"><div class="wrap quizw">
-<nav class="top" aria-label="Main"><a class="home" rel="home" href="index.html"><svg class="logo" viewBox="0 0 132 30" role="img" aria-label="2:47 Lab"><text x="0" y="24" font-family="Unb,sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">2</text><rect x="19" y="8" width="3.2" height="5" rx="1.6" fill="#9fd8ff"/><rect x="19" y="17" width="3.2" height="5" rx="1.6" fill="#9fd8ff"/><text x="25" y="24" font-family="Unb,sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">47</text><line x1="66" y1="5" x2="66" y2="25" stroke="#9fd8ff" stroke-opacity=".5"/><text x="73" y="21" font-family="SG,sans-serif" font-weight="500" font-size="13" fill="#9fd8ff" letter-spacing="3.5">LAB</text></svg>
-</a><a href="index.html#plans">Plans</a><a href="planner.html">Free planner</a></nav>
+<link rel="icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="style.css?v=3"></head><body><div class="w quiz" data-desk>
+<a class="top" href="index.html"><svg class="logo" viewBox="0 0 132 30" role="img" aria-label="2:47 Lab"><text x="0" y="24" font-family="Unb,sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">2</text><rect x="19" y="8" width="3.2" height="5" rx="1.6" fill="#9fd8ff"/><rect x="19" y="17" width="3.2" height="5" rx="1.6" fill="#9fd8ff"/><text x="25" y="24" font-family="Unb,sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">47</text><line x1="66" y1="5" x2="66" y2="25" stroke="#9fd8ff" stroke-opacity=".5"/><text x="73" y="21" font-family="SG,sans-serif" font-weight="500" font-size="13" fill="#9fd8ff" letter-spacing="3.5">LAB</text></svg></a>
 <div id="qa">
-<div class="qtop"><div class="qbar"><i id="bar"></i></div><p class="qstep" id="step"></p></div>
-<h1 class="t" id="q"></h1>
-<div class="qz" id="opts"></div>
-<div class="qfoot"><button class="qback" type="button" id="back">‹ Back</button>
-<p class="note">Takes about 60 seconds. <a href="intake.html">Skip to the intake</a></p></div>
+<div class="qbar"><i id="bar"></i></div><p class="qstep" id="step"></p>
+<h1 id="q" style="font-size:clamp(26px,7.5vw,36px);margin-top:10px"></h1>
+<div class="qz" id="opts" style="margin-top:20px"></div>
+<button class="qback" type="button" id="back">‹ Back</button>
+<p class="sm" style="text-align:left">Takes about 60 seconds. <a href="intake.html" style="color:var(--mu2)">Skip to the intake</a></p>
 </div>
 <div id="res" style="display:none">
-<div class="qbar"><i style="width:100%"></i></div><p class="qstep">Your match</p>
-<div class="two" style="align-items:start"><div><h1 class="t" id="rt"></h1><p class="lede" id="rl"></p></div>
-<div><div class="got" id="rp"></div>
-<div class="acts"><a class="btn" id="rgo" href="intake.html"></a><a class="btn ghost" id="ralt" href="planner.html"></a></div>
-<button class="qback" type="button" id="again">Start the quiz again</button></div></div>
+<p class="tri" style="margin-bottom:0"><span>Your</span> · <span>plan</span> · <span>match</span></p>
+<h1 id="rt"></h1><p class="lead" id="rl"></p>
+<div class="pn" id="rp"></div>
+<a class="go" id="rgo" href="intake.html"></a><a class="go alt" id="ralt" href="planner.html"></a>
+<button class="qback" type="button" id="again">Start the quiz again</button>
 </div>
-<p class="foot" style="margin-top:48px"><a href="index.html">Home</a> · <a href="plan.html">Race plans</a> · <a href="terms.html">Terms &amp; refunds</a></p>
+<p class="foot"><a href="index.html">Home</a> · <a href="plan.html">Race plans</a> · <a href="terms.html">Terms &amp; refunds</a></p>
 </div>
 <script src="config.js?v=3"></script>
 <script>
@@ -33,7 +32,7 @@ var Q=[
 ],A={},i=0;
 try{var d0=new URLSearchParams(location.search).get('d');if(d0){Q[0].o.forEach(function(o){if(o[0].toLowerCase()===d0.toLowerCase())A.race=o[0]});if(A.race)i=1}}catch(e){}
 function $(x){return document.getElementById(x)}
-function ask(){var q=Q[i];$('bar').style.width=(i/Q.length*100)+'%';$('step').textContent='Question '+(i+1)+' of '+Q.length;$('q').textContent=q.q;
+function ask(){var q=Q[i];$('bar').style.width=(i/Q.length*100)+'%';$('step').textContent='QUESTION '+(i+1)+' OF '+Q.length;$('q').textContent=q.q;
  $('opts').innerHTML=q.o.map(function(o,j){return'<button type="button" data-j="'+j+'">'+o[0]+(o[1]?'<small>'+o[1]+'</small>':'')+'</button>'}).join('');$('back').style.visibility=i?'visible':'hidden'}
 $('opts').onclick=function(e){var b=e.target.closest('button');if(!b)return;A[Q[i].k]=Q[i].o[+b.dataset.j][0];i++;if(i<Q.length)ask();else result()};
 $('back').onclick=function(){if(i>0){i--;ask()}};
@@ -52,7 +51,7 @@ function result(){$('bar').style.width='100%';
  else{t='Personal race plan, <em>$39</em>';l='A plan built for '+(dist?'your '+dist:'your next race')+', '+wk+', '+lvl+'. One payment, no subscription.';
   p=['Week by week to race day, on your phone','One tap to log, and today’s run adjusts to how you feel','What to eat before, during and after each session','Workouts ready for your watch, full refund for 7 days'];go='intake.html'+q;goT='Reserve your plan';alt='coach.html'+q;altT='Want a coach? See Coach, $99/mo'}
  if(A.race==='Not sure yet'&&!coach)l+=' Not sure which race? Tell us in the intake and we’ll suggest one.';
- $('rt').innerHTML=t;$('rl').textContent=l;$('rp').innerHTML='<h2>What you get</h2><ul>'+p.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>';
+ $('rt').innerHTML=t;$('rl').textContent=l;$('rp').innerHTML='<h2>What you get</h2><ul class="ck" style="margin:0">'+p.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>';
  $('rgo').href=go;$('rgo').textContent=goT;$('ralt').href=alt;$('ralt').textContent=altT;$('qa').style.display='none';$('res').style.display='block';scrollTo(0,0);
  try{localStorage.setItem('two47-quiz',notes)}catch(e){}}
 ask()})();
