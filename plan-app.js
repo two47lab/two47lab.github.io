@@ -1,4 +1,4 @@
-/* 2:47 Lab plan app v2 (Dec 13 2026). Draws Jorge's approved mockups (Run, Fuel, Recharge, Progress) from the
+/* 2:47 Lab plan app v2 (Dec 13 2026). Draws the approved mockups (Run, Fuel, Recharge, Progress) from the
    plan page's own data, and moves the page's working parts (logging, week, guides, units, history) below them.
    Load last, after the page's inline scripts. Logging, KM|MI, offline, coach emails and recorded voice keep
    running from the page's own code. Spec: agents/scout/ship/SCOUT-011/app2/mockup-spec.md */

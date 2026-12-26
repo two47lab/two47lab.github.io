@@ -866,15 +866,15 @@ function t47q(k){return;var o=t47ob();o[k]=1;t47obSet(o);var r=RUNS[k];clearTime
  if(r&&(r.eff||r.status==='skipped'))t47flush();else t47timer=setTimeout(t47flush,120000);}
 function t47line(r){var c=CHK[r.date]||{},F={green:'Good',yellow:'OK',red:'Tired'},E={1:'Easy',2:'Right',3:'Hard'};
  var st=r.status==='done'?'Done':r.status==='partial'?'Partly':'Skipped';
- return {_subject:'Jorge logged a run: '+r.date+' · '+st+' · '+(r.planned||''),
+ return {_subject:'Coach logged a run: '+r.date+' · '+st+' · '+(r.planned||''),
   date:r.date,status:st,planned:r.planned||'',km:r.km!=null?r.km:'',pace_per_km:r.pace||'',time:r.time||'',splits:splitTxt(r),avg_hr:r.hr||'',
   effort:E[r.eff]||'',morning_feel:F[c.zone]||F[r.zone]||'',feel_1to5:r.feel||'',calf_tight:r.calf?'YES':'',hamstring_tight:r.ham?'YES':'',
-  moved_to:r.moved||'',note:r.note||'',source:'Two47 Lab plan (Jorge)'}}
+  moved_to:r.moved||'',note:r.note||'',source:'Two47 Lab plan (Coach)'}}
 var t47busy=false;
 function t47flush(){clearTimeout(t47timer);if(t47busy||!window.TWO47_FORM_URL||!navigator.onLine)return;var o=t47ob(),ks=Object.keys(o);if(!ks.length)return;t47busy=true;
  Promise.all(ks.map(function(k){var r=RUNS[k];if(!r){delete o[k];return Promise.resolve()}
   return fetch(TWO47_FORM_URL,{method:'POST',keepalive:true,headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(t47line(r))})
-   .then(function(x){if(x.ok){delete o[k];try{setSync('Saved ✓ Jorge gets it by email.')}catch(e){}}}).catch(function(){})}))
+   .then(function(x){if(x.ok){delete o[k];try{setSync('Saved ✓ Your coach gets it by email.')}catch(e){}}}).catch(function(){})}))
  .then(function(){var n=t47ob();ks.forEach(function(k){if(!o[k])delete n[k]});t47obSet(n);t47busy=false});}
 addEventListener('online',t47flush);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')t47flush()});

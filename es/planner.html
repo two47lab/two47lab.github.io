@@ -165,7 +165,7 @@ $('units').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 calc();
 </script><script src="../config.js?v=3"></script>
 <script>
-// Formspree endpoint for the email list (Jorge creates a free form at formspree.io and pastes its URL here).
+// Formspree endpoint for the email list (create a free form at formspree.io and paste its URL here).
 const FORM_URL=window.TWO47_FORM_URL||"";
 function drawCard(){const c=window._card;if(!c)return;const e=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 document.getElementById('card').innerHTML='<div class="pc"><div class="hd"><span>2:47 LAB · TARJETA DE RITMOS</span><span>'+e(c.race)+'</span></div><div class="g">'+e(c.goal)+'</div><div class="p">Ritmo meta '+e(c.pace)+'</div><table>'+c.splits.map(r=>'<tr><td>'+e(r[0])+'</td><td>'+e(r[1])+'</td></tr>').join('')+'</table>'+(c.gels.length?'<ul>'+c.gels.map(g=>'<li>'+e(g)+'</li>').join('')+'</ul>':'')+'</div><p class="small" style="text-align:center">Haz captura de esta tarjeta. Si cambias tu meta arriba, se actualiza.</p>'}
