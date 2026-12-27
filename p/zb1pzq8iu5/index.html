@@ -247,7 +247,7 @@ body.hlock{overflow:hidden}
 <div class="top mono"><span>2:47 | LAB · COACH LINK</span><span class="live"><span data-units></span><i></i><span id="wkTag">WEEK –/15</span></span></div>
 <div class="mode" id="mode"><button type="button" data-m="run" class="on">AI Run</button><button type="button" data-m="fuel">AI Fuel</button><button type="button" data-m="rec">AI Recharge</button></div>
 <h1>Key Biscayne Half<br><span>Sub-1:45</span></h1>
-<p class="sub">Your plan from Tue Dec 22 to race day, Sun Apr 4. Log each run and watch your progress build.</p>
+<p class="sub">Your plan from Sun Dec 27 to race day, Sun Apr 4. Log each run and watch your progress build.</p>
 
 <div class="exec" id="exec"></div>
 <div class="recap" id="recap"></div>
@@ -415,12 +415,12 @@ body.hlock{overflow:hidden}
 </div>
 <script>
 const W=[
-["Easy restart · starts Tue",1,24,1,[["Tue","Easy 5 km"],["Wed","Rest. Day 1: calf + hamstring routine, 20 min"],["Thu","Easy 5 km"],["Sat","Easy 8 km"],["Sun","Easy 6 km"]]],
-["Holiday week · building back",1,38,1,[["Tue","Easy 6 km + 4 strides","KB Strides"],["Wed","Easy 6 km"],["Thu","Easy 7 km"],["Sat","Long run 12 km easy"],["Sun","Easy 7 km"]]],
+["Day 1 · starts Sunday",1,6,1,[["Sun","Easy 6 km"]]],
+["Building back · first faster reps",1,42,1,[["Tue","Easy 6 km + 6 strides","KB Strides 6K"],["Wed","Easy 6 km"],["Thu","4 × 5 min at 5:00–5:05, 2 min easy","KB Cruise 4×5min"],["Sat","Long run 13 km easy"],["Sun","Easy 8 km"]]],
 ["Threshold",1,54,0,[["Tue","4 × 1.6 km at 4:50–4:55, 90 s easy","KB Threshold 4×1.6K"],["Wed","Easy 10 km"],["Thu","Easy 8 km + 6 strides","KB Strides"],["Sat","Long run 16 km"],["Sun","Easy 9 km"]]],
-["Longer reps",1,55,0,[["Tue","3 × 2 km at 4:50–4:55, 2 min easy","KB Threshold 3×2K"],["Wed","Easy 10 km"],["Thu","Easy 9 km + strides","KB Strides"],["Sat","Long run 16 km, last 4 at 5:05","KB Long Finish"],["Sun","Easy 9 km"]]],
-["Speed",2,57,0,[["Tue","8 × 800 m at 4:30–4:38, 2 min easy","KB 8×800"],["Wed","Easy 10 km"],["Thu","Steady 10 km","KB Steady"],["Sat","Long run 17 km"],["Sun","Easy 9 km"]]],
-["Race pace arrives",2,60,0,[["Tue","2 × 5 km at 4:56–5:00, 3 min easy","KB HM Pace 2×5K"],["Wed","Easy 10 km"],["Thu","Easy 10 km + strides","KB Strides"],["Sat","Long run 18 km, last 5 at 5:00","KB Long Finish"],["Sun","Easy 10 km"]]],
+["Longer reps",1,56,0,[["Tue","3 × 2 km at 4:50–4:55, 2 min easy","KB Threshold 3×2K"],["Wed","Easy 10 km"],["Thu","Easy 9 km + strides","KB Strides"],["Sat","Long run 17 km, last 4 at 5:05","KB Long Finish"],["Sun","Easy 9 km"]]],
+["Speed",2,58,0,[["Tue","8 × 800 m at 4:30–4:38, 2 min easy","KB 8×800"],["Wed","Easy 10 km"],["Thu","Steady 10 km","KB Steady"],["Sat","Long run 18 km"],["Sun","Easy 9 km"]]],
+["Race pace arrives",2,61,0,[["Tue","2 × 5 km at 4:56–5:00, 3 min easy","KB HM Pace 2×5K"],["Wed","Easy 10 km"],["Thu","Easy 10 km + strides","KB Strides"],["Sat","Long run 19 km, last 5 at 5:00","KB Long Finish"],["Sun","Easy 10 km"]]],
 ["Lighter · 5K test",2,50,1,[["Tue","Easy 8 km + strides","KB Strides"],["Wed","Easy 8 km"],["Thu","Easy 6 km"],["Sat","5 km time trial, all out (on track: 22:45 or faster)","KB 5K Test"],["Sun","Long run 14 km easy"]]],
 ["Tempo",2,60,0,[["Tue","Tempo 8 km at 4:50–4:55","KB Tempo 8K"],["Wed","Easy 10 km"],["Thu","Steady 10 km","KB Steady"],["Sat","Long run 18 km, practice 1 gel"],["Sun","Easy 9 km"]]],
 ["Sharper",2,62,0,[["Tue","6 × 1 km at 4:35–4:42, 90 s easy","KB 6×1K"],["Wed","Easy 10 km"],["Thu","Easy 10 km + strides","KB Strides"],["Sat","Long run 19 km, last 6 at 5:00","KB Long Finish"],["Sun","Easy 10 km"]]],
@@ -432,7 +432,7 @@ const W=[
 ["Race week",4,33,1,[["Tue","3 × 1.6 km at 4:58, 2 min easy","KB Race Week 3×1.6K"],["Wed","Easy 6 km"],["Thu","Easy 5 km + 4 strides"],["Fri","Rest. Lay out kit, gels, bib"],["Sat","Shakeout 3 km very easy"],["Sun","RACE: Key Biscayne Half, under 1:45","KB Race Day"]]]
 ];const $=id=>document.getElementById(id);
 const DAY=864e5,start=new Date('2026-12-21T00:00:00'),race=new Date('2027-04-04T06:45:00');
-const PSTART=new Date('2026-12-22T00:00:00'),NW=W.length,LW=NW-1;
+const PSTART=new Date('2026-12-27T00:00:00'),NW=W.length,LW=NW-1;
 const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=(n,c)=>'<svg'+(c?' class="'+c+'"':'')+'><use href="#i-'+n+'"/></svg>';
@@ -488,13 +488,13 @@ function wxTip(d,s){const L=locOf(d),wi=wOf(d);
 /* ---------- static plan ---------- */
 function renderPlan(){
 
- $('wkTag').textContent=cur<0?'STARTS TUE DEC 22':cur>LW?'RACE DONE':'WEEK '+(cur+1)+'/'+NW;
+ $('wkTag').textContent=cur<0?'STARTS SUN DEC 27':cur>LW?'RACE DONE':'WEEK '+(cur+1)+'/'+NW;
 
  $('phase').innerHTML=W.map((w,i)=>'<div class="p'+w[1]+(i===cur?' now':'')+'"></div>').join('');
  $('weeks').innerHTML=W.map((w,i)=>{const a=new Date(start.getTime()+i*7*DAY),b=new Date(a.getTime()+6*DAY);
-  return '<details class="wk'+(i===cur?' cur':'')+(w[3]?' down':'')+(i<cur?' past':'')+'"'+((i===cur||(cur<0&&i===0))?' open':'')+'><summary><div class="wn">'+(i+1)+'</div><div class="wt"><b>'+w[0]+'</b><span>'+fmt(a)+' – '+fmt(b)+(w[3]?' · lighter week':'')+' · '+(locOf(new Date(a.getTime()+3*DAY))==='Miami'||locOf(b)==='Miami'?'Miami':'Boston')+'</span></div><div class="kmb">'+w[2]+' km<i style="width:'+Math.round(w[2]/63*60)+'px"></i></div></summary><div class="days">'+
+  return '<details class="wk'+(i===cur?' cur':'')+(w[3]?' down':'')+(i<cur?' past':'')+'"'+((i===cur||(cur<0&&i===0))?' open':'')+'><summary><div class="wn">'+(i+1)+'</div><div class="wt"><b>'+w[0]+'</b><span>'+(i?fmt(a)+' – ':'')+fmt(b)+(w[3]?' · lighter week':'')+' · '+(locOf(new Date(a.getTime()+3*DAY))==='Miami'||locOf(b)==='Miami'?'Miami':'Boston')+'</span></div><div class="kmb">'+w[2]+' km<i style="width:'+Math.round(w[2]/63*60)+'px"></i></div></summary><div class="days">'+
   w[4].map((d,k)=>{const dd=new Date(a.getTime()+DN.indexOf(d[0])*DAY),L=RUNS[dkey(dd)],ef=(i===cur)?session(dd):null,tx=ef&&ef.run&&ef.text!==d[1]?ef.text+(ef.moved?' <span class="tag2">↪ from '+ef.moved+'</span>':ef.swapped?' <span class="tag2">swapped</span>':ef.adj?' <span class="tag2">'+(ef.adj>0?'eased':'sharpened')+'</span>':''):(L&&L.moved?d[1]+' <span class="tag2">↪ moved</span>':d[1]);return '<div class="d"><i>'+d[0]+'</i>'+ic(kind(ef&&ef.run?ef.text:d[1]))+'<div>'+tx+(L?' <span class="'+(L.status==='done'?'ok':'warn')+'">'+(L.status==='done'?'✓':L.status==='partial'?'◐':'✕')+'</span>':'')+(d[2]?'<br><span class="tag">'+d[2]+'</span>':'')+'</div></div>'}).join('')+
-  (i<LW?'<div class="d"><i>'+(i?'Mon Fri':'Fri')+'</i>'+ic('calf')+'<div>'+(i?'Mon rest + calf and hamstring care. ':'')+'Fri calf and hamstring care, plus an easy 6 km only if your legs feel fresh</div></div>':'')+'</div></details>'}).join('');
+  (i&&i<LW?'<div class="d"><i>Mon Fri</i>'+ic('calf')+'<div>Mon rest + calf and hamstring care. Fri calf and hamstring care, plus an easy 6 km only if your legs feel fresh</div></div>':'')+'</div></details>'}).join('');
 }
 function renderWeek(){
  const pre=mid(now)<PSTART,wi=Math.min(LW,Math.max(0,cur)),a=new Date(start.getTime()+(pre?wOf(now):wi)*7*DAY),today=dkey(now);let h='';
@@ -503,7 +503,7 @@ function renderWeek(){
   h+='<div class="dy'+(s&&isKey(t)?' key':'')+(k===today?' today':'')+'"><div class="nd">'+ic(s?kind(t):'moon')+(L?'<b style="position:absolute;right:-4px;top:-4px;font-size:13px;color:'+(L.status==='done'?'#a493ff':L.status==='partial'?'#6a98bd':'#3d5a73')+'">'+(L.status==='done'?'✓':L.status==='partial'?'◐':'✕')+'</b>':'')+'</div><div class="dl">'+DN[i]+'</div><div class="dt">'+esc(short)+'</div></div>'}
  $('tl').innerHTML=h;
  const s=session(now);
- $('focus').innerHTML=mid(now)<PSTART?'<b>Before your plan.</b> Nothing scheduled this week.<br><span style="color:var(--mu)">Week 1 starts <b>Tue Dec 22</b>: '+W[0][4][0][1]+'. The first two weeks are all easy, to ease back in after being sick. Walk breaks are fine.</span><br><a href="#" onclick="location.hash=\'preview\';location.reload();return false" style="display:inline-block;margin-top:6px;font-weight:600">See how the plan adapts to you →</a>':cur>LW?'<b>Race done.</b> Enjoy it.':
+ $('focus').innerHTML=mid(now)<PSTART?'<b>Before your plan.</b> Nothing scheduled this week.<br><span style="color:var(--mu)">Week 1 starts <b>Sun Dec 27</b>: '+W[0][4][0][1]+'. The first two runs are easy, then your first faster reps on Thu Dec 31. Walk breaks are fine.</span><br><a href="#" onclick="location.hash=\'preview\';location.reload();return false" style="display:inline-block;margin-top:6px;font-weight:600">See how the plan adapts to you →</a>':cur>LW?'<b>Race done.</b> Enjoy it.':
   '<b>Today · '+DN[(now.getDay()+6)%7]+':</b> '+(s?esc(s.text):'Rest')+(s&&s.moved?' <span class="tag2">↪ moved from '+s.moved+'</span>':'')+(s&&s.swapped?'<br><span style="font-size:12.5px;color:var(--mu)">Swapped from: '+esc(s.swapped)+'. Back to normal after 3 quiet days.</span>':'')+(s&&s.adj?'<br><span style="font-size:12.5px;color:#cfc6ff">Paces '+(s.adj>0?'eased 5 s/km: your last key sessions felt hard.':'sharpened 3 s/km: your last key sessions felt easy.')+'</span>':'')+(s&&s.watch?' <span class="tag">'+esc(s.watch)+'</span>':'')+'<span class="loc">'+locOf(now)+'</span><br><span style="color:var(--mu)">Week '+(cur+1)+' · '+W[cur][0]+' · '+W[cur][2]+' km planned</span><br><span style="font-size:12.5px">'+wxTip(now,s)+'</span>';
 }
 /* ---------- logging ---------- */
@@ -563,7 +563,7 @@ setTimeout(()=>fillForm(RUNS[dkey(sel)]),0);
 document.addEventListener('input',e=>{const i=e.target;if(!i.matches||!i.matches('#splitBox input,#fTime,#pPace'))return;const d=i.value.replace(/\D/g,'').slice(0,6);
  const v=d.length<3?d:d.length<5?d.slice(0,-2)+':'+d.slice(-2):d.slice(0,-4)+':'+d.slice(-4,-2)+':'+d.slice(-2);if(v!==i.value)i.value=v},true);
 function rPace(r){const s=(r&&r.splits||[]).map(x=>p2s(x.p)).filter(Boolean);return s.length?s2p(s.reduce((a,b)=>a+b,0)/s.length):r&&r.pace}
-function lsGet(){try{const o=JSON.parse(localStorage.getItem('kbRuns')||'{}');Object.keys(o).forEach(k=>{if(k<dkey(PSTART))delete o[k]});return o}catch(e){return{}}}
+function lsGet(){try{const o=JSON.parse(localStorage.getItem('kbRuns')||'{}');Object.keys(o).forEach(k=>{if(k<'2026-12-22')delete o[k]});return o}catch(e){return{}}}
 function lsSet(){if(PREVIEW)return true;try{localStorage.setItem('kbRuns',JSON.stringify(RUNS));return true}catch(e){return false}}
 async function save(r){r.pending=true;RUNS[r.date]=r;lsSet();t47q(r.date);clearForm();renderAll();fillForm(RUNS[dkey(sel)]);
  if(db&&mode==='db'){try{const c=Object.assign({},r);delete c.pending;await db.collection('runs').doc(r.date).set(c);delete r.pending;lsSet();setSync('Synced ✓ Jorge can see it.')}catch(e){mode='local';setSync('Saved on this phone. Tap "Send this week to Jorge" below so he sees it.')}}
@@ -653,9 +653,9 @@ function renderTop(list,act,pred){
  if(cur>LW){$('ccTop').textContent='Race done';$('ccIc').innerHTML=ic('flag');$('ccName').textContent='Well run';$('ringTxt').textContent='';return}
  const today=s||{text:mid(now)<PSTART?'Before plan':'Rest',run:false};
  const nm=/^RACE/.test(today.text)?'Race day':today.text.split(/ at |[:,(+]|\. /)[0].trim().replace(/^(Easy|Steady|Long run)\s+.*$/,m=>m.split(' ').slice(0,m.startsWith('Long')?4:3).join(' ')).replace(/^Rest.*$/,'Rest day');
- $('ccTop').textContent=mid(now)<PSTART?'Starts Tue Dec 22':L&&L.status!=='skipped'?'Today · done ✓':'Today · '+DN[(now.getDay()+6)%7];
+ $('ccTop').textContent=mid(now)<PSTART?'Starts Sun Dec 27':L&&L.status!=='skipped'?'Today · done ✓':'Today · '+DN[(now.getDay()+6)%7];
  $('ccIc').innerHTML=ic(kind(today.text));$('ccName').textContent=nm.length>22?nm.slice(0,20)+'…':nm;
- $('ringTxt').textContent=mid(now)<PSTART?'Week 1 starts Tue Dec 22':done+' of '+planned+' sessions this week'+(done&&done===planned?'':'');
+ $('ringTxt').textContent=mid(now)<PSTART?'Week 1 starts Sun Dec 27':done+' of '+planned+' sessions this week'+(done&&done===planned?'':'');
  // dials
  const wk=act[wi]||0;if(mid(now)<PSTART){$('cKm').textContent='–';dset('cKm',0)}else{$('cKm').textContent=T47U.d(wk)+'/'+T47U.d(W[wi][2]);dset('cKm',wk/W[wi][2])}
  const runDays=[];for(let d=new Date(PSTART.getTime()+432e5);mid(d)<=mid(now);d=new Date(d.getTime()+DAY)){const x=session(d);if(x&&x.run&&!x.opt)runDays.push(dkey(d))}
@@ -715,8 +715,8 @@ function renderFuel(){const wi=Math.max(0,Math.min(LW,cur)),a=new Date(start.get
  for(let i=0;i<7;i++){const d=new Date(a.getTime()+i*DAY),t=fuelType(d),f=FU[t];h+='<div class="'+(dkey(d)===tk?'t':'')+'" style="--z:'+f.c+'">'+DN[i]+'<b>'+f.n.split(' ')[0]+'</b></div>'}
  $('fStrip').innerHTML=h;
  const d=mid(now)<PSTART?PSTART:mid(now),ss=session(d),ck=CHK[dkey(now)],wi2=Math.max(0,Math.min(LW,wOf(d)));
- $('fLink').innerHTML='<b>'+(mid(now)<PSTART?'Tue Dec 22':'Today')+':</b> '+esc(ss?ss.text:'Rest')+' <span class="loc">'+locOf(d)+'</span><br>Week '+(wi2+1)+': '+W[wi2][2]+' km planned'+(ck?' · Feeling <b style="color:'+ZC[ck.zone]+'">'+FEEL[ck.zone]+'</b>'+(ck.zone==='red'?': easy day, so eat normally, prioritise protein, water and sleep.':ck.zone==='yellow'?': keep the carbs before and after your run.':'')+'':'')+(locOf(d)==='Miami'?'<br>Miami: drink more, electrolytes on any run over 45 min.':'<br>Boston: you still sweat in the cold. Drink after every run.');
- $('fToday').innerHTML=(mid(now)<PSTART?'<p class="tip">First plan day, Tue Dec 22:</p>':'')+fuelCard(fuelType(d),d);
+ $('fLink').innerHTML='<b>'+(mid(now)<PSTART?'Sun Dec 27':'Today')+':</b> '+esc(ss?ss.text:'Rest')+' <span class="loc">'+locOf(d)+'</span><br>Week '+(wi2+1)+': '+W[wi2][2]+' km planned'+(ck?' · Feeling <b style="color:'+ZC[ck.zone]+'">'+FEEL[ck.zone]+'</b>'+(ck.zone==='red'?': easy day, so eat normally, prioritise protein, water and sleep.':ck.zone==='yellow'?': keep the carbs before and after your run.':'')+'':'')+(locOf(d)==='Miami'?'<br>Miami: drink more, electrolytes on any run over 45 min.':'<br>Boston: you still sweat in the cold. Drink after every run.');
+ $('fToday').innerHTML=(mid(now)<PSTART?'<p class="tip">First plan day, Sun Dec 27:</p>':'')+fuelCard(fuelType(d),d);
  $('fAll').innerHTML=Object.keys(FU).map(k=>fuelCard(k,new Date('2026-12-01T12:00:00'))).join('');}
 /* ---------- recharge module ---------- */
 const RC={
@@ -794,7 +794,7 @@ function sname(t){let m;const flag=/\(your (calf|hamstring) was flagged\)/.exec(
  if(m=/^Long run (\d+) km(.*)$/.exec(t)){const r=m[2];return'a long run of '+m[1]+' kilometres'+(/last (\d+)/.test(r)?', with the last '+/last (\d+)/.exec(r)[1]+' a bit quicker':/practice 1 gel/.test(r)?', practising one gel':/(\d) gels/.test(r)?', with '+/(\d) gels/.exec(r)[1]+' gels':'')}
  if(m=/^Tempo: (\d+) × (\d+) min/.exec(t))return'a tempo, '+m[1]+' by '+m[2]+' minutes';if(m=/^Tempo (\d+) km/.exec(t))return(m[1]==='8'||m[1]==='11'||m[1]==='18'?'an ':'a ')+m[1]+' kilometre tempo';
  if(m=/^Race sim: (\d+) km/.exec(t))return'a '+m[1]+' kilometre race simulation';if(m=/^(\d+) km time trial/.exec(t))return'a '+m[1]+' kilometre time trial';
- if(m=/^(\d+) × ([\d.]+) (km|m)/.exec(t))return m[1]+' by '+m[2]+' '+(m[3]==='km'?'kilometre':'metre')+' reps';
+ if(m=/^(\d+) × (\d+) min/.exec(t))return m[1]+' by '+m[2]+' minute reps';if(m=/^(\d+) × ([\d.]+) (km|m)/.exec(t))return m[1]+' by '+m[2]+' '+(m[3]==='km'?'kilometre':'metre')+' reps';
  if(m=/^Shakeout (\d+) km/.exec(t))return'a very easy '+m[1]+' kilometre shakeout';
  return t.replace(/\s*\(.*\)/,'').toLowerCase()}
 function briefSay(){const d=briefDay(),s=session(d),z=mid(now)<PSTART?null:zoneNow(),lead=dkey(d)===dkey(now)?'Today is ':'Your first run is ';
@@ -841,8 +841,8 @@ if(location.hash==='#voice-list')window.__voiceList=voiceList;
 function renderAll(){renderPlan();renderWeek();renderSel();renderProgress();renderChk();renderFuel();renderRec();renderRecap();renderVoice()}
 /* ---------- boot ---------- */
 function previewData(){const R={},C={},P=(d,o)=>R[d]=Object.assign({date:d,week:wOf(new Date(d+'T12:00:00'))+1,at:d},o);
- P('2026-12-22',{status:'done',planned:'Easy 5 km',km:5});P('2026-12-24',{status:'done',planned:'Easy 5 km',km:5});P('2026-12-26',{status:'done',planned:'Easy 8 km',km:8});P('2026-12-27',{status:'done',planned:'Easy 6 km',km:6});
- P('2026-12-29',{status:'done',planned:'Easy 6 km + 4 strides',km:6});P('2026-12-30',{status:'done',planned:'Easy 6 km',km:6});P('2026-12-31',{status:'done',planned:'Easy 7 km',km:7});P('2027-01-02',{status:'done',planned:'Long run 12 km easy',km:12});P('2027-01-03',{status:'done',planned:'Easy 7 km',km:7});
+ P('2026-12-27',{status:'done',planned:'Easy 6 km',km:6});
+ P('2026-12-29',{status:'done',planned:'Easy 6 km + 6 strides',km:6});P('2026-12-30',{status:'done',planned:'Easy 6 km',km:6});P('2026-12-31',{status:'done',planned:'4 × 5 min at 5:00–5:05, 2 min easy',km:9,eff:2});P('2027-01-02',{status:'done',planned:'Long run 13 km easy',km:13});P('2027-01-03',{status:'done',planned:'Easy 8 km',km:8});
  P('2027-01-05',{status:'done',planned:'4 × 1.6 km at 4:50–4:55, 90 s easy',km:11,eff:3});P('2027-01-06',{status:'done',planned:'Easy 10 km',km:10});P('2027-01-09',{status:'done',planned:'Long run 16 km',km:16});P('2027-01-10',{status:'done',planned:'Easy 9 km',km:9});
  P('2027-01-12',{status:'skipped',planned:'3 × 2 km at 4:55–5:00, 2 min easy',km:0,moved:'2027-01-13'});
  ['2027-01-11','2027-01-12','2027-01-13'].forEach((d,i)=>C[d]={date:d,zone:['green','yellow','green'][i]});return[R,C]}
