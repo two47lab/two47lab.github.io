@@ -1,4 +1,4 @@
-/* 2:47 Lab plan app v2 (Dec 13 2026): built to match Jorge's approved mockups screen for screen
+/* 2:47 Lab plan app v2 (Dec 13 2026): built to match the approved mockups screen for screen
    (agents/scout/ship/SCOUT-011/app2/mockup-spec.md; mockup px / 3 = CSS px at 390 wide).
    BG rgb(6,7,11) · panel rgb(18,19,28) · line rgb(40,42,58) · violet rgb(164,147,255) · blue rgb(110,150,255)
    faint blue rgb(150,170,215) · text rgb(236,238,246) · muted rgb(140,146,168). Inter only. No borders except
@@ -155,7 +155,7 @@ body.app2 .qbar,body.app2 .nav{display:none!important}
 .a2c p.a2cn{margin-top:8px;color:var(--mu)}.a2cn b{color:var(--vi);font-weight:600}
 .a2cl{display:block;margin-top:10px;font-size:11.33px;color:var(--bl);text-decoration:none}
 .a2share .hcard{margin-top:10px}
-/* KM | MI switch in the header (Jorge, Dec 13) */
+/* KM | MI switch in the header (Dec 13) */
 .a2hl{display:flex;align-items:center;gap:10px}
 body.app2 .t47u{margin:0;border:1px solid var(--ln);border-radius:999px}
 body.app2 .t47u button{font-size:9.33px;letter-spacing:.04em;padding:2px 7px;color:var(--mu)}
