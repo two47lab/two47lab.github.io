@@ -1,53 +1,51 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Formulario del plan · 2:47 Lab</title><meta name="claude:search" content="Formulario en español para un plan de carrera personalizado: carrera, fecha, meta, resultado reciente, entrenamiento y lesiones.">
+<title>Formulario del plan · 2:47 Lab</title><meta name="claude:search" content="Formulario corto en español para un plan de carrera personalizado: nombre, email, fecha, distancia y meta, más detalles opcionales.">
 <link rel="icon" href="../apple-touch-icon.png"><link rel="stylesheet" href="../style.css?v=3"><link rel="alternate" hreflang="en" href="https://two47lab.github.io/intake.html"><link rel="alternate" hreflang="es" href="https://two47lab.github.io/es/intake.html"></head><body><a class="lang" lang="en" href="../intake.html" onclick="this.href+=location.search">EN</a><div class="w split" data-desk>
 <div class="intro"><a class="top" href="index.html"><svg class="logo" viewBox="0 0 132 30" role="img" aria-label="2:47 Lab"><text x="0" y="24" font-family="Unb,sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">2</text><rect x="19" y="8" width="3.2" height="5" rx="1.6" fill="#9fd8ff"/><rect x="19" y="17" width="3.2" height="5" rx="1.6" fill="#9fd8ff"/><text x="25" y="24" font-family="Unb,sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">47</text><line x1="66" y1="5" x2="66" y2="25" stroke="#9fd8ff" stroke-opacity=".5"/><text x="73" y="21" font-family="SG,sans-serif" font-weight="500" font-size="13" fill="#9fd8ff" letter-spacing="3.5">LAB</text></svg></a>
 <h1>Tu <em>formulario</em> de plan</h1>
-<p class="lead" id="ld">3 minutos. Mientras más honestos los números, mejor el plan.</p></div><div class="main">
-<form id="f" class="pn" onsubmit="return go(event)"><input type="hidden" name="Region">
+<p class="lead" id="ld">Un minuto, más o menos. Solo pedimos lo necesario para empezar tu plan.</p></div><div class="main">
+<form id="f" class="pn" onsubmit="return go(event)"><input type="hidden" name="Region"><input type="hidden" name="Language" value="Spanish">
 <h2>Tú</h2>
-<label>Nombre</label><input name="Name" required>
-<label>Usuario de Instagram o email (adonde enviamos tu plan)</label><input name="Contact" required>
+<label for="i-n">Nombre</label><input id="i-n" name="Name" autocomplete="given-name" required>
+<label for="i-e">Email (adonde enviamos tu plan)</label><input id="i-e" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" required>
 <h2 style="margin-top:20px">La carrera</h2>
-<label>Nombre de la carrera</label><input name="Race" placeholder="ej. Medio Maratón de Miami" required>
-<div class="row"><div><label>Fecha</label><input name="Date" type="date" required></div>
-<div><label>Distancia</label><select name="Distance"><option>5K</option><option>10K</option><option selected value="Half marathon">Media maratón</option><option value="Marathon">Maratón</option><option value="First race">Mi primera carrera</option><option value="Other">Otra</option></select></div></div>
-<label>Tiempo meta</label><input name="Goal" placeholder="ej. 1:59:59, o terminar" required>
-<h2 style="margin-top:20px">Dónde estás hoy</h2>
-<label>Tu última carrera o prueba (distancia, tiempo, cuándo)</label><input name="Recent" placeholder="ej. 10K en 52:10, octubre">
-<div class="row"><div><label>Km por semana hoy</label><input name="Weekly km" inputmode="numeric"></div>
-<div><label>Tirada más larga del último mes (km)</label><input name="Longest run km" inputmode="numeric"></div></div>
-<label>Días que puedes correr (y tu día de tirada larga)</label><input name="Days" placeholder="ej. mar jue sáb dom, larga el domingo">
-<label>Lesiones o molestias, ahora o en los últimos 6 meses</label><textarea name="Injuries" placeholder="Ninguna, o dónde y qué tan fuerte"></textarea>
-<div class="row"><div><label>Reloj</label><select name="Watch"><option>Apple Watch</option><option>Garmin</option><option>Coros</option><option value="Other">Otro</option><option value="None">Ninguno</option></select></div>
-<div><label>Unidades</label><select name="Units"><option>km</option><option value="miles">millas</option></select></div></div>
-<h2 style="margin-top:20px">Cómo nos conociste</h2>
-<label>¿Quién te recomendó?</label><select name="Source"><option value="">Elige una opción</option><option>Un amigo</option><option>Instagram</option><option>Club o grupo de running</option><option>Tienda de running</option><option>Entrenador o pacer</option><option>Google o búsqueda</option><option>Otro</option></select>
-<label>Código de socio (opcional)</label><input name="Partner code" id="pc" autocapitalize="characters" autocomplete="off" placeholder="ej. DORAL">
-<input type="hidden" name="Language" value="Spanish"><label>País donde vives</label><input name="Country" placeholder="ej. EE. UU., México, España"><label>Algo más (calor, caminadora, viajes, fuerza)</label><textarea name="Notes"></textarea>
-<label class="ck"><input type="checkbox" required> Estoy en condiciones de entrenar para esta carrera, o lo consulté con mi médico, y leí el <a href="terms.html">aviso de salud y los términos</a>.</label>
-<button class="go" type="submit">Enviar mis respuestas</button>
+<label for="i-di">Distancia</label><select id="i-di" name="Distance"><option>5K</option><option>10K</option><option selected value="Half marathon">Media maratón</option><option value="Marathon">Maratón</option><option value="First race">Mi primera carrera</option><option value="Other">Otra</option></select>
+<label for="i-d">Fecha (puede ser aproximada)</label><input id="i-d" name="Date" type="date" required>
+<label for="i-g">Tiempo meta</label><input id="i-g" name="Goal" placeholder="ej. 1:59:59, o terminar" required>
+<label for="i-r">Nombre de la carrera (opcional)</label><input id="i-r" name="Race" placeholder="ej. Medio Maratón de Miami">
+<details style="margin-top:16px;border-top:1px solid var(--ln)"><summary>Agregar detalles o código de tu club (opcional)</summary>
+<p>Sáltalo si tienes prisa. Te podemos preguntar por email.</p>
+<label for="i-rc">Tu última carrera o prueba</label><input id="i-rc" name="Recent" placeholder="ej. 10K en 52:10, octubre">
+<label for="i-w">Distancia por semana hoy</label><input id="i-w" name="Weekly distance" placeholder="ej. 30 km o 20 millas">
+<label for="i-dy">Días que puedes correr</label><input id="i-dy" name="Days" placeholder="ej. mar jue sáb dom, larga el domingo">
+<label for="i-i">Lesiones, viajes o algo más que debamos saber</label><textarea id="i-i" name="Injuries and notes"></textarea>
+<label for="i-co">País donde vives</label><input id="i-co" name="Country" autocomplete="country-name" placeholder="ej. EE. UU., México, España">
+<label for="pc">Código de club o socio</label><input name="Partner code" id="pc" autocapitalize="characters" autocomplete="off" placeholder="ej. DORAL">
+</details>
+<label class="ck"><input type="checkbox" required style="flex:none;width:22px;height:22px;margin-top:0;padding:0;accent-color:#a493ff"><span>Estoy en condiciones de entrenar para esta carrera, o lo consulté con mi médico, y leí el <a href="terms.html">aviso de salud y los términos</a>.</span></label>
+<button class="go" id="sb" type="submit">Reservar mi plan</button>
+<p id="err" role="alert" style="display:none;margin:12px 0 0;font-size:14.5px">No se pudo enviar. Tus respuestas siguen aquí: revisa tu email y tu conexión, y vuelve a intentarlo. ¿Sigue sin funcionar? Escríbenos a <a href="https://ig.me/m/two47lab">@two47lab</a>.</p>
 </form>
-<div id="done" style="display:none">
-<div class="pn" id="sent" style="display:none;border-color:rgba(164,147,255,.5)"><h2>¡Recibido! ✓</h2><p class="mu" style="margin:0">Tus respuestas nos llegaron. Te escribimos en menos de un día. Si además nos las mandas por DM, es aún más rápido.</p></div>
-<div class="pn"><h2>Último paso</h2><p class="mu" style="margin:0 0 12px">Copia tus respuestas y envíanoslas por DM de Instagram. Te respondemos en menos de un día para confirmar tu plan y enviarte en privado la forma de pago.</p>
-<button class="go" onclick="cp()">1 · Copiar mis respuestas</button>
-<a class="go alt" href="https://ig.me/m/two47lab">2 · Abrir DM a @two47lab</a>
-<p class="sm" id="cpn"></p></div>
-<div class="out" id="out"></div>
+<div id="done" role="status" tabindex="-1" style="display:none;outline:0">
+<div class="pn" style="border-color:rgba(164,147,255,.5)"><h2>¡Recibido! ✓</h2><p class="mu" style="margin:0 0 10px">Gracias. Tus respuestas nos llegaron y no tienes que enviar nada más.</p><p class="mu" style="margin:0 0 10px">Te escribiremos a <b id="em" style="color:var(--tx);overflow-wrap:anywhere"></b><span id="nx"> en menos de un día para confirmar tu plan y enviarte en privado la forma de pago. Solo pagas cuando te hayamos dicho que sí.</span></p><p class="mu" style="margin:0">¿No lo ves? Revisa tu carpeta de spam.</p></div>
 </div>
 </div>
 <p class="foot"><a href="plan.html">Planes de carrera</a> · <a href="terms.html">Términos y reembolsos</a></p>
 </div>
 <script src="../config.js?v=3"></script>
 <script>
-let txt='';
-function go(e){e.preventDefault();const d=new FormData(e.target);txt=(location.search.indexOf('beta=1')>-1?'2:47 Lab TEST RUNNER application (ES)\n':'2:47 Lab race plan intake (ES)\n');for(const[k,v]of d.entries()){if(v&&v!=='on')txt+=k+': '+v+'\n'}txt+='Health + terms: agreed\n';
-const beta=location.search.indexOf('beta=1')>-1;const F=window.TWO47_FORM_URL;if(F){const body={_subject:(beta?'TEST RUNNER application (ES): ':'NEW PLAN RESERVATION (ES): ')+(d.get('Name')||'')+' · '+(d.get('Race')||'')+(d.get('Partner code')?' · code '+d.get('Partner code'):''),source:beta?'test-runner-es':'reserve-es',summary:txt};for(const[k,v]of d.entries()){if(v!=='on')body[k]=v}fetch(F,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(r.ok)document.getElementById('sent').style.display='block'}).catch(()=>{})}
-const o=document.getElementById('out');o.textContent=txt;o.style.display='block';e.target.style.display='none';document.getElementById('done').style.display='block';try{localStorage.setItem('two47-intake',txt)}catch(_){}scrollTo(0,0);return false}
-function cp(){navigator.clipboard.writeText(txt).then(()=>{document.getElementById('cpn').textContent='Copiado. Ahora abre el DM y pégalo.'},()=>{document.getElementById('cpn').textContent='No se pudo copiar: mantén presionado el texto de abajo para copiarlo.'})}
-if(location.search.indexOf('beta=1')>-1){document.querySelector('h1').innerHTML='Aplica como <em>corredor de prueba</em>';}
+const beta=location.search.indexOf('beta=1')>-1,$=i=>document.getElementById(i);let busy=false;
+/* "Got it" shows only once Formspree has accepted the answers; on failure the filled-in form stays with a retry message.
+   The reservation alert searches for these _subject prefixes. The email field also becomes the reply-to address. */
+function go(e){e.preventDefault();if(busy)return false;const f=e.target,d=new FormData(f),b=$('sb'),g=k=>(d.get(k)||'').trim();
+let txt=beta?'2:47 Lab TEST RUNNER application (ES)\n':'2:47 Lab race plan intake (ES)\n';const body={_subject:(beta?'TEST RUNNER application (ES): ':'NEW PLAN RESERVATION (ES): ')+g('Name')+' · '+(g('Race')||g('Distance'))+(g('Partner code')?' · code '+g('Partner code'):''),source:beta?'test-runner-es':'reserve-es',_replyto:g('email')};
+for(const k of d.keys()){const v=g(k);if(v&&v!=='on'){body[k]=v;txt+=k+': '+v+'\n'}}body.summary=txt+'Health + terms: agreed\n';
+busy=true;b.disabled=true;b.textContent="Enviando…";$('err').style.display='none';
+const F=window.TWO47_FORM_URL;(F?fetch(F,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(body)}):Promise.reject()).then(r=>{if(!r.ok)throw 0;
+$('em').textContent=g('email');if(beta)$('nx').textContent=" en menos de un día sobre tu solicitud.";f.style.display='none';$('done').style.display='block';scrollTo(0,0);$('done').focus({preventScroll:true})})
+.catch(()=>{busy=false;b.disabled=false;b.textContent="Intentar de nuevo";$('err').style.display='block'});return false}
+if(beta){$('sb').textContent="Enviar mi solicitud";document.querySelector('h1').innerHTML='Aplica como <em>corredor de prueba</em>';}
 try{var pc=document.getElementById('pc');if(window.TWO47_CODE&&pc&&!pc.value)pc.value=window.TWO47_CODE}catch(_){}
 </script>
 <script src="region.js?v=1"></script>

@@ -1,53 +1,50 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Race plan intake · 2:47 Lab</title><meta name="claude:search" content="Intake form for a personalized race plan: race, date, goal time, recent result, weekly training and injuries. On submit it prepares the answers to copy and send by direct message.">
+<title>Race plan intake · 2:47 Lab</title><meta name="claude:search" content="Short intake form for a personalized race plan: name, email, race date, distance and goal, plus optional training details.">
 <link rel="icon" href="apple-touch-icon.png"><link rel="stylesheet" href="style.css?v=3"><link rel="alternate" hreflang="en" href="https://two47lab.github.io/intake.html"><link rel="alternate" hreflang="es" href="https://two47lab.github.io/es/intake.html"></head><body><a class="lang" lang="es" href="es/intake.html" onclick="this.href+=location.search">ES</a><div class="w split" data-desk>
 <div class="intro"><a class="top" href="index.html"><svg class="logo" viewBox="0 0 132 30" role="img" aria-label="2:47 Lab"><text x="0" y="24" font-family="Unb,sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">2</text><rect x="19" y="8" width="3.2" height="5" rx="1.6" fill="#9fd8ff"/><rect x="19" y="17" width="3.2" height="5" rx="1.6" fill="#9fd8ff"/><text x="25" y="24" font-family="Unb,sans-serif" font-weight="700" font-size="24" fill="#fff" letter-spacing="-1">47</text><line x1="66" y1="5" x2="66" y2="25" stroke="#9fd8ff" stroke-opacity=".5"/><text x="73" y="21" font-family="SG,sans-serif" font-weight="500" font-size="13" fill="#9fd8ff" letter-spacing="3.5">LAB</text></svg></a>
 <h1>Your race plan <em>intake</em></h1>
-<p class="lead" id="ld">3 minutes. The more honest the numbers, the better the plan.</p></div><div class="main">
+<p class="lead" id="ld">About a minute. We only ask for what we need to start your plan.</p></div><div class="main">
 <form id="f" class="pn" onsubmit="return go(event)">
 <h2>You</h2>
-<label>First name</label><input name="Name" required>
-<label>Instagram handle or email (where we send your plan)</label><input name="Contact" required>
+<label for="i-n">First name</label><input id="i-n" name="Name" autocomplete="given-name" required>
+<label for="i-e">Email (where we send your plan)</label><input id="i-e" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" required>
 <h2 style="margin-top:20px">The race</h2>
-<label>Race name</label><input name="Race" placeholder="e.g. Miami Half" required>
-<div class="row"><div><label>Race date</label><input name="Date" type="date" required></div>
-<div><label>Distance</label><select name="Distance"><option>10K</option><option selected>Half marathon</option><option>Marathon</option><option>Other</option></select></div></div>
-<label>Goal time</label><input name="Goal" placeholder="e.g. 1:39:59" required>
-<h2 style="margin-top:20px">Where you are now</h2>
-<label>Most recent race or time trial (distance, time, when)</label><input name="Recent" placeholder="e.g. 10K in 47:10, October">
-<div class="row"><div><label>Km per week now</label><input name="Weekly km" inputmode="numeric"></div>
-<div><label>Longest run, last month (km)</label><input name="Longest run km" inputmode="numeric"></div></div>
-<label>Days you can run (and your long-run day)</label><input name="Days" placeholder="e.g. Tue Thu Sat Sun, long run Sun">
-<label>Injuries or niggles, now or last 6 months</label><textarea name="Injuries" placeholder="None, or where and how bad"></textarea>
-<div class="row"><div><label>Watch</label><select name="Watch"><option>Apple Watch</option><option>Garmin</option><option>Coros</option><option>Other</option><option>None</option></select></div>
-<div><label>Units</label><select name="Units"><option>km</option><option>miles</option></select></div></div>
-<h2 style="margin-top:20px">How you found us</h2>
-<label>Who sent you?</label><select name="Source"><option value="">Choose one</option><option>A friend</option><option>Instagram</option><option>Run club or group run</option><option>Running store</option><option>Coach or pacer</option><option>Google or search</option><option>Other</option></select>
-<label>Partner code (optional)</label><input name="Partner code" id="pc" autocapitalize="characters" autocomplete="off" placeholder="e.g. BRICKELL">
-<label>Anything else (heat, treadmill, travel, strength work)</label><textarea name="Notes"></textarea>
-<label class="ck"><input type="checkbox" required> I'm healthy enough to train for this race, or have checked with my doctor, and I've read the <a href="terms.html">health notice and terms</a>.</label>
-<button class="go" type="submit">Get my answers ready to send</button>
+<label for="i-di">Distance</label><select id="i-di" name="Distance"><option>5K</option><option>10K</option><option selected>Half marathon</option><option>Marathon</option><option value="First race">My first race</option><option>Other</option></select>
+<label for="i-d">Race date (a rough guess is fine)</label><input id="i-d" name="Date" type="date" required>
+<label for="i-g">Goal time</label><input id="i-g" name="Goal" placeholder="e.g. 1:39:59, or just finish" required>
+<label for="i-r">Race name (optional)</label><input id="i-r" name="Race" placeholder="e.g. Miami Half, or not sure yet">
+<details style="margin-top:16px;border-top:1px solid var(--ln)"><summary>Add training details or a club code (optional)</summary>
+<p>Skip this if you're in a hurry. We can ask by email.</p>
+<label for="i-rc">Most recent race or time trial</label><input id="i-rc" name="Recent" placeholder="e.g. 10K in 47:10, October">
+<label for="i-w">Distance per week now</label><input id="i-w" name="Weekly distance" placeholder="e.g. 30 km or 20 miles">
+<label for="i-dy">Days you can run</label><input id="i-dy" name="Days" placeholder="e.g. Tue Thu Sat Sun, long run Sun">
+<label for="i-i">Injuries, travel or anything else we should know</label><textarea id="i-i" name="Injuries and notes"></textarea>
+<label for="pc">Club or partner code</label><input name="Partner code" id="pc" autocapitalize="characters" autocomplete="off" placeholder="e.g. BRICKELL">
+</details>
+<label class="ck"><input type="checkbox" required style="flex:none;width:22px;height:22px;margin-top:0;padding:0;accent-color:#a493ff"><span>I'm healthy enough to train for this race, or have checked with my doctor, and I've read the <a href="terms.html">health notice and terms</a>.</span></label>
+<button class="go" id="sb" type="submit">Reserve my plan</button>
+<p id="err" role="alert" style="display:none;margin:12px 0 0;font-size:14.5px">That didn't go through. Your answers are still here, so please check your email address and connection, then try again. Still stuck? Message <a href="https://ig.me/m/two47lab">@two47lab</a>.</p>
 </form>
-<div id="done" style="display:none">
-<div class="pn" id="sent" style="display:none;border-color:rgba(164,147,255,.5)"><h2>Got it ✓</h2><p class="mu" style="margin:0">Your answers reached us. We'll message you within a day. Sending them by DM too makes it even faster.</p></div>
-<div class="pn"><h2>Last step</h2><p class="mu" style="margin:0 0 12px">Copy your answers and send them to us by Instagram DM. We reply within a day to confirm your plan and send Zelle or Venmo details privately.</p>
-<button class="go" onclick="cp()">1 · Copy my answers</button>
-<a class="go alt" href="https://ig.me/m/two47lab">2 · Open DM to @two47lab</a>
-<p class="sm" id="cpn"></p></div>
-<div class="out" id="out"></div>
+<div id="done" role="status" tabindex="-1" style="display:none;outline:0">
+<div class="pn" style="border-color:rgba(164,147,255,.5)"><h2>Got it ✓</h2><p class="mu" style="margin:0 0 10px">Thanks. Your answers reached us, and there's nothing else to send.</p><p class="mu" style="margin:0 0 10px">We'll email you at <b id="em" style="color:var(--tx);overflow-wrap:anywhere"></b><span id="nx"> within a day to confirm your plan and send the Zelle or Venmo details privately. You only pay once we've said yes.</span></p><p class="mu" style="margin:0">Don't see it? Check your spam folder.</p></div>
 </div>
 </div>
 <p class="foot"><a href="plan.html">Race plans</a> · <a href="terms.html">Terms &amp; refunds</a></p>
 </div>
 <script src="config.js?v=3"></script>
 <script>
-let txt='';
-function go(e){e.preventDefault();const d=new FormData(e.target);txt=(location.search.indexOf('beta=1')>-1?'2:47 Lab TEST RUNNER application\n':'2:47 Lab race plan intake\n');for(const[k,v]of d.entries()){if(v&&v!=='on')txt+=k+': '+v+'\n'}txt+='Health + terms: agreed\n';
-const beta=location.search.indexOf('beta=1')>-1;const F=window.TWO47_FORM_URL;if(F){const body={_subject:(beta?'TEST RUNNER application: ':'NEW PLAN RESERVATION: ')+(d.get('Name')||'')+' · '+(d.get('Race')||'')+(d.get('Partner code')?' · code '+d.get('Partner code'):''),source:beta?'test-runner':'reserve',summary:txt};for(const[k,v]of d.entries()){if(v!=='on')body[k]=v}fetch(F,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(r.ok)document.getElementById('sent').style.display='block'}).catch(()=>{})}
-const o=document.getElementById('out');o.textContent=txt;o.style.display='block';e.target.style.display='none';document.getElementById('done').style.display='block';try{localStorage.setItem('two47-intake',txt)}catch(_){}scrollTo(0,0);return false}
-function cp(){navigator.clipboard.writeText(txt).then(()=>{document.getElementById('cpn').textContent='Copied. Now open the DM and paste.'},()=>{document.getElementById('cpn').textContent='Copy failed: press and hold the text below to copy it.'})}
-if(location.search.indexOf('beta=1')>-1){document.querySelector('h1').innerHTML='Test runner <em>application</em>';}
+const beta=location.search.indexOf('beta=1')>-1,$=i=>document.getElementById(i);let busy=false;
+/* "Got it" shows only once Formspree has accepted the answers; on failure the filled-in form stays with a retry message.
+   The reservation alert searches for these _subject prefixes. The email field also becomes the reply-to address. */
+function go(e){e.preventDefault();if(busy)return false;const f=e.target,d=new FormData(f),b=$('sb'),g=k=>(d.get(k)||'').trim();
+let txt=beta?'2:47 Lab TEST RUNNER application\n':'2:47 Lab race plan intake\n';const body={_subject:(beta?'TEST RUNNER application: ':'NEW PLAN RESERVATION: ')+g('Name')+' · '+(g('Race')||g('Distance'))+(g('Partner code')?' · code '+g('Partner code'):''),source:beta?'test-runner':'reserve',_replyto:g('email')};
+for(const k of d.keys()){const v=g(k);if(v&&v!=='on'){body[k]=v;txt+=k+': '+v+'\n'}}body.summary=txt+'Health + terms: agreed\n';
+busy=true;b.disabled=true;b.textContent="Sending…";$('err').style.display='none';
+const F=window.TWO47_FORM_URL;(F?fetch(F,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(body)}):Promise.reject()).then(r=>{if(!r.ok)throw 0;
+$('em').textContent=g('email');if(beta)$('nx').textContent=" within a day about your application.";f.style.display='none';$('done').style.display='block';scrollTo(0,0);$('done').focus({preventScroll:true})})
+.catch(()=>{busy=false;b.disabled=false;b.textContent="Try again";$('err').style.display='block'});return false}
+if(beta){$('sb').textContent="Send my application";document.querySelector('h1').innerHTML='Test runner <em>application</em>';}
 /* quiz answers (quiz.html) prefill distance and days, and travel with the intake in a hidden field */
 try{var qp=new URLSearchParams(location.search),fm=document.getElementById('f'),qd=qp.get('dist'),qy=qp.get('days'),qz=qp.get('quiz');if(fm){if(qd&&fm.Distance)fm.Distance.value=qd;if(qy&&fm.Days&&!fm.Days.value)fm.Days.value=qy+' days a week';if(qz){var hq=document.createElement('input');hq.type='hidden';hq.name='Quiz';hq.value=qz.slice(0,300);fm.appendChild(hq)}}}catch(_){}
 try{var pc=document.getElementById('pc');if(window.TWO47_CODE&&pc&&!pc.value)pc.value=window.TWO47_CODE}catch(_){}
